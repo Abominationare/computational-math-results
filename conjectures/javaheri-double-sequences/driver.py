@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Parallel, checkpointed driver for search_sa.
 
-DS cases go to search (the depth-first search of search.c) on even passes, which handles them
-much better than search_sa, and to search_sa on odd passes; DR, DH and DSH go to search_sa.
+DS cases go to search_sa on even passes and to search (the depth-first search of search.c)
+on odd passes; DR, DH and DSH always go to search_sa.
 
 Works through groups in order of size (ORDERS below). For each order it first writes the
 Cayley tables with GAP (tables/<n>/<n>_<i>.txt, one file per group, export running a few
@@ -103,8 +103,8 @@ def main():
         limit = min(passes[pidx], deadline - time.time())
         if limit < 5: return False
         seed = base_seed + 1000 * pidx + 1
-        # DS: the DFS on even passes, the annealing search on odd passes; others: annealing
-        prog = args.ds_search if (prop == "DS" and pidx % 2 == 0) else "./search_sa"
+        # DS: the annealing search on even passes, the DFS on odd passes; others: annealing
+        prog = args.ds_search if (prop == "DS" and pidx % 2 == 1) else "./search_sa"
         p = subprocess.Popen([prog, f"tables/{n}/{n}_{i}.txt", str(n), str(i), prop, str(limit), str(seed)],
                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         running[p] = (n, i, prop, pidx, time.time(), limit)

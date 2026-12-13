@@ -97,6 +97,14 @@ The weak spot of the new search is the doubly sequenceable property (`DS`, the o
 
 The run (`run_pc.sh 0.5 28 "--retry-first --passes 120,600,3600"`) gave 487 of the 6,290 unsolved cases a second try of up to 120 s, and solved 56 of them: DR 16 of 113, DH 18 of 116, DSH 20 of 122, DS 2 of 136. By order: 3 of 6 below order 100, 17 of 61 for 100–149, 26 of 135 for 150–199, 10 of 261 for 200–249 and 0 of 24 for 250–255. Both verifiers accept all 56 (`certificates/certificates_65_255_run2.txt.gz`, SHA-256 of the unzipped file `4cb6bc8bd319bd48b376d4cf456372fd6265951edcd58532bb182a182b178053`). No further order became complete, so the totals are 4,052 sequences and the same 38 complete orders.
 
+### Third run: commutator-subgroup fix for DS (2026-12-13)
+
+For `DS` the derived values multiply, in order, to the last element g_L (the quotients telescope and g₁ = 1). In the abelianization G/G′ the target multiset (every element twice) sums to 0, so a `DS` sequence must end in an element of the commutator subgroup G′ (for abelian groups, the identity). `search_sa` ignored this, so most of its `DS` restarts could never reach cost 0. It now computes G′ from the table, puts an element of G′ last, and never moves an element outside G′ into the last place. With this change, `DS` for SmallGroup(131, 1), (199, 1), (150, 7) and (100, 1) was found within 30 s, where all searches had failed before. The driver now gives `DS` to `search_sa` on even passes and to `search.c` on odd passes.
+
+Both programs also have a `DSQ` mode, which looks for a sequencing (every element and quotient once) a₁, …, aₙ and prints the `DS` sequence (a₁, …, aₙ, aₙa₁, …, aₙaₙ): its quotients are those of the sequencing twice plus two identities. It works, and the verifiers accept its output, but finding sequencings was no easier for either search above order 100 (2 of 10 hard cases in 60 s), so the driver does not use it.
+
+The 30-minute run (`run_pc.sh 0.5 28 "--retry-first --passes 120,600,3600"`) retried 553 of the 6,234 open cases for up to 120 s each and solved 126: DS 65 of 189, DR 20 of 126, DH 23 of 106, DSH 18 of 132. By order: 6 of 7 for 50–99, 46 of 81 for 100–149, 52 of 154 for 150–199, 22 of 291 for 200–249, 0 of 20 for 250–255. Both verifiers accept all 126 (`certificates/certificates_65_255_run3.txt.gz`, SHA-256 of the unzipped file `db83582da0c529e1a0250c9be5fe3c30b6cf7714018506dff489ab6b365ff045`). Orders 113 and 139 (cyclic) became complete, so after three runs there are 4,178 sequences and 40 complete orders with 72 groups (`CheckCoverage` reports 0 missing for each); the 26 non-abelian groups listed above are unchanged.
+
 ### The search: `search_sa.c`
 
 Simulated annealing on arrangements of the multiset (every element of A twice). A move swaps two positions; the cost counts derived values (quotients or products) that fall outside A or occur more than twice, and cost 0 is a valid sequence. Moves are biased towards positions next to a bad derived value (min-conflicts), and each restart runs 30·L² moves with the temperature falling from 0.6 to 0.05. On the cases where `search.c` had stalled it did better in a test with a 30 s limit: D₉₈ (`DS`, `DR`, `DH`, `DSH`), SmallGroup(90, 3) (`DS`, `DR`, `DH`, `DSH`) and SmallGroup(100, 1) (`DS`, `DH`, `DSH`) were all solved, and SmallGroup(100, 1) `DR` was not.
@@ -132,7 +140,8 @@ coverage n..n: ..., 0 missing        (all 38 complete orders)
 | `driver.py`, `run_pc.sh` | Parallel, checkpointed runner for `search_sa.c`, and its tmux launcher |
 | `certificates/certificates_65_255_run1.txt.gz` | The 3,996 sequences of the first order-65-to-255 run, same line format. SHA-256 of the unzipped file `c2a0329666a9bd8c4684e857d55fbb0b9f5fe9fa4f87090ad259f2dc6e9f1372` |
 | `certificates/certificates_65_255_run2.txt.gz`, `certificates/attempts_run2.tsv` | The 56 sequences and the attempts log of the 30-minute retry run |
-| `certificates/coverage_65_255.tsv` | Both runs together, per order: number of groups, sequences found for each property, and whether the order is complete |
+| `certificates/certificates_65_255_run3.txt.gz`, `certificates/attempts_run3.tsv` | The 126 sequences and the attempts log of the third run |
+| `certificates/coverage_65_255.tsv` | All runs together, per order: number of groups, sequences found for each property, and whether the order is complete |
 | `certificates/attempts_run1.tsv` | Every try of the first run: order, id, property, pass, seconds, result |
 
 ## Limitations
