@@ -1,42 +1,56 @@
 # computational-math-results
 
-Computer searches on open math problems: conjecture checks, counterexamples, and improved constructions and bounds.
+Computer searches on open math problems: conjecture checks, counterexample searches, and constructions compared against published bounds.
+
+Last updated: 2026-12-13.
 
 > **Everything in this repository was generated and verified by AI, and has not been reviewed by a human.**
 > The searches, code, certificates and write-ups were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. Each result was checked by separately written AI code, as described in its folder. No human mathematician has reviewed any of it. Please treat every result as unreviewed, and check the verifier yourself before relying on it.
 
 ## Results
 
-| Problem | Folder | Status | Summary |
-|---|---|---|---|
-| Cazenave's open spectral-graph inequalities 6(ii), 6(iii), 6(iv-b), 7 ([arXiv:2611.03879](https://arxiv.org/abs/2611.03879), §7) | [conjectures/cazenave-spectral](conjectures/cazenave-spectral/) | **Checked**, no counterexample | All connected graphs with n ≤ 11 (about 1.02 billion), plus subcubic, sparse and blow-up families. Floating point with 50-digit re-checks of the tightest cases, so evidence rather than proof |
-| [Erdős #848](https://www.erdosproblems.com/848) (ab + 1 never squarefree, 7 mod 25 extremal) | [conjectures/erdos-848](conjectures/erdos-848/) | **Certified** for N ≤ 100,000, solver-checked to 500,000. **No win**: others already reach about 10⁹ or more | Independent cross-check with two separate checkers. Prior work and proof claims are credited in the folder |
+Results are described by what was computed and how it compares with published values, with the date each comparison was checked. Published values change, so a comparison is only as current as its date.
 
-Status words:
+| Problem | Folder | Computed | What was computed | Comparison with published results (checked on) |
+|---|---|---|---|---|
+| Cazenave's open spectral-graph inequalities 6(ii), 6(iii), 6(iv-b), 7 ([arXiv:2611.03879](https://arxiv.org/abs/2611.03879), §7) | [conjectures/cazenave-spectral](conjectures/cazenave-spectral/) | 2026-12-12 | No violation in all connected graphs with n ≤ 11 (about 1.02 billion), plus subcubic, sparse and blow-up families. Floating point, with 50-digit re-checks of the tightest cases, so no certificate | The paper reports n ≤ 9 (n ≤ 10 for Conj. 7) (2026-12-12) |
+| [Erdős #848](https://www.erdosproblems.com/848) (ab + 1 never squarefree) | [conjectures/erdos-848](conjectures/erdos-848/) | 2026-12-12 | Maximum equals the 7 (mod 25) count for all N ≤ 500,000. Certificate checked by two separate checkers for N ≤ 100,000 | Others report certificates to N ≈ 10⁹ and ≈ 4.29 × 10⁹, and several unrefereed proofs for all N (2026-12-13) |
 
-- **Counterexample**: a violating object is stored, with an independent checker.
-- **Certified**: a finite range is proved by a stored, machine-checkable certificate.
-- **Checked**: a search found no violation, without a certificate.
-- **Improved / matched**: for optimisation problems, our value beats or equals the published best.
-- **No win**: nothing beyond what was already known.
+Terms used in the result folders:
+
+- **Certificate**: a stored file that a separate checker program reads to confirm a finite range.
+- **Checked**: a search found no violation, but there is no certificate.
+- **Counterexample**: a stored object that violates the statement, with a separate checker.
+
+## Catalogue
+
+The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
+
+As of 2026-12-13 it holds 26 problems: 2 with results in this repository, 2 in progress, 3 untried and 19 dropped.
 
 ## Layout
 
 ```
+catalogue/        every scouted problem, with status and dates
 conjectures/      checks of conjectures and counterexample searches
   cazenave-spectral/
   erdos-848/
-optimisations/    record-style results: better constructions and bounds
+optimisations/    constructions compared against published best-known values
   _template/      copy this for a new optimisation result
 ```
 
-Each problem folder has its own README with the statement and source, what was searched, the result, how it was verified, prior work, and limitations.
+- **conjectures/** holds checks of open conjectures: exhaustive or structured searches, finite-range certificates, and counterexamples if any are found.
+- **optimisations/** holds constructions for quantities with a published best-known value (codes, colourings, graphs and so on), each compared with that value. It is empty so far.
+- **catalogue/** is the dated list of every scouted problem.
+
+Each problem folder has its own README with the statement and source, the dates, what was searched, the result, how it was verified independently, prior work, and limitations.
 
 ## Adding a result
 
 - **Conjecture check or counterexample:** add `conjectures/<problem-name>/` and follow the pattern in [conjectures/README.md](conjectures/README.md).
-- **Optimisation or record:** copy [optimisations/_template](optimisations/_template/) to `optimisations/<problem-name>/`. A record claim needs the previous best with its source, our construction in a file, and an independent verifier. See [optimisations/README.md](optimisations/README.md).
-- Add a row to the table above.
+- **Optimisation:** copy [optimisations/_template](optimisations/_template/) to `optimisations/<problem-name>/`. It needs the published best value with its source and date, our construction in a file, and an independent verifier. See [optimisations/README.md](optimisations/README.md).
+- Add a row to the table above and update the problem's entry in the [catalogue](catalogue/README.md).
+- Describe results factually: what was computed and how it compares with the published value. Don't use labels such as "record", "world record" or "win".
 - Keep files in git small (a few MB). Put large certificates in a GitHub release and link them with their SHA-256.
 
 ## Licence and citation

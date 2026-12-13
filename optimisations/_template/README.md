@@ -2,13 +2,15 @@
 
 > **AI-generated work.** Produced and checked by an AI system (Claude, by Anthropic). Not reviewed by a human. Please treat it as unreviewed.
 
-**Status:** improved / matched / no win
+| Computed | Published value checked |
+|---|---|
+| <YYYY-MM-DD> | <YYYY-MM-DD> |
 
 ## The problem
 
 One paragraph: what is being maximised or minimised, and over what.
 
-## Previous best
+## Published value
 
 | Value | Source | Checked on |
 |---|---|---|
@@ -19,6 +21,8 @@ One paragraph: what is being maximised or minimised, and over what.
 | Value | Construction file | Verified by |
 |---|---|---|
 | <value> | `construction.<ext>` | `verify.<ext>` |
+
+**Comparison:** <our value> is <larger than / equal to / smaller than> the published value <value> (<source>), by <difference>.
 
 ## How it was found
 
