@@ -23,6 +23,7 @@ Everything this project computed, newest first. "Compared with published" gives 
 
 | Computed | Problem | Folder | What was computed | Compared with published (checked on) |
 |---|---|---|---|---|
+| 2026-12-13 | Javaheri's Conjecture 1.3 (double sequences in groups, [arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2) | [conjectures/javaheri-double-sequences](conjectures/javaheri-double-sequences/) | Explicit doubly sequenceable, doubly R-sequenceable, doubly harmonious and doubly #-harmonious sequences for all 583 groups of order 4 to 64 (2,332 sequences), randomized search in C. Certified: every sequence accepted by a GAP verifier working on SmallGroup directly and by a Python verifier on the Cayley tables | Above the published computer check, which covers \|G\| ≤ 12 plus six dihedral and dicyclic groups up to order 36 (the paper, Prop. 5.1, v2 2026-11-10). Abelian groups were already proved in general, and the doubly sequenceable case follows from published sequenceability results for non-abelian orders 10–255 (DS10 v3). Checked 2026-12-13 |
 | 2026-12-13 | Javaheri's k-frames, Conjecture 4.10 of [arXiv:2208.14334](https://arxiv.org/abs/2208.14334) v5 | [conjectures/javaheri-k-frames](conjectures/javaheri-k-frames/) | k-frames (circular sequences of length 2ᵏ⁺² in (Z₂)ᵏ with conditions (F1)–(F4)) for every k from 1 to 11, by the doubling plus F₂ linear-system method the paper describes. Each stored frame is accepted by a separately written checker, so existence for these k is certified by a rerunnable finite check | The paper states frames exist for k ≤ 6 (Prop. 4.9, v5, 2026-11-09); k ≤ 6 here reproduces that, and k = 7 to 11 is beyond the range stated there. No later work found on arXiv, GitHub or Zenodo (2026-12-13) |
 | 2026-12-13 | van der Waerden numbers W(r,3), 18 ≤ r ≤ 24, lower bounds | [optimisations/vdw-w-r-3-products](optimisations/vdw-w-r-3-products/) | Z₃ products of colourings posted by Lodha and Ding, then tabu extension. Colourings with no monochromatic 3-term progression of lengths 6987 (r = 18), 7060 (19), 7245 (20), 8151 (21), 8248 (22), 12280 (23), 12416 (24). Two separate checkers. A SAT search over periodic cell colourings found nothing longer | r = 18, 21: equal to the published 6987 and 8151. r = 19, 20, 22: above the values 6987, 7188 and 8151 that the published tables give by the tripling rule (Lodha, Zenodo, 2026-12-11), by 73, 57 and 97. r = 23, 24: 5 above 12275 (Schubr, Zenodo, 2026-12-11) and 12411 (tripling of Lodha's 16-colouring). The values for r ≥ 18 are corollaries in those sources, not search targets (2026-12-13) |
 | 2026-12-13 | van der Waerden number W(15,3), lower bound | [optimisations/vdw-w-15-3](optimisations/vdw-w-15-3/) | A 15-colouring of {1, …, 2816} with no monochromatic 3-term progression: Z₃ product of Baur's W(10,3) > 938 colouring, plus 2 positions by tabu search. Two separate checkers | Below published values: 2820 follows from Amaru's 10-colouring (Zenodo, 2026-11-25; noted in [arXiv:2611.41715](https://arxiv.org/abs/2611.41715) v2), and W(15,3) > 4091 was posted by Ding (Zenodo, 2026-12-10). First compared only with the 2776 of arXiv:2611.41715 v1, which was out of date (2026-12-13) |
@@ -41,7 +42,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 40 entries: 6 attempted (4 with folders here, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 5 untried and 29 dropped.
+As of 2026-12-13 it holds 40 entries: 7 attempted (5 with folders here, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
 
 ## Layout
 
@@ -50,6 +51,7 @@ catalogue/        every scouted problem, with status and dates
 conjectures/      checks of conjectures and counterexample searches
   cazenave-spectral/
   erdos-848/
+  javaheri-double-sequences/
   javaheri-k-frames/
 optimisations/    constructions compared against published best-known values
   vdw-w-15-3/
