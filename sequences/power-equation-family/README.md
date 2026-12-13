@@ -116,7 +116,22 @@ The two factors come from the types (m, +) and (m, −). Each product F_m(w)F_m(
 | (3,7), (5,7), (7,7), (7,9) | 2, 4, 6 |
 | (2,5), (2,7), (5,6), (5,10), (6,7), (7,10) | 4 |
 
-Every other multiple of 2^{v₂(ab)+1} up to 200 has Δ(n) ≠ 0. These small exceptions are not explained here.
+Every other multiple of 2^{v₂(ab)+1} up to 200 has Δ(n) ≠ 0. The next paragraph explains these exceptions.
+
+**The small extra zeros (proved 2026-12-13).** Let p(x) be the least prime factor of x. Suppose a is odd. Then Δ(n) = 0 whenever n < p(a), and also whenever b is odd and n < p(b).
+
+*Proof.* Use the product from Step 3. Suppose n < p(a). Every divisor d > 1 of a is at least p(a) > n, so for 0 < c ≤ n/m the a-th roots of c cycles of length m admit only blocks of size 1. Hence A_m(c) is 1 if gcd(m, a) = 1, and 0 otherwise.
+
+- If A_m(c) = 0, then F_m = 1 up to degree n.
+- If A_m(c) = 1, then F_m is, up to degree n, the exponential generating function of the weighted set partitions counted by P_{m,0}. Writing w = y^{2^k}, that is exp(Σ_d y^d / (2md)), where d runs over the allowed block sizes. Every such d is 2^k times an odd number, so the exponent is an odd polynomial in w.
+
+In both cases F_m(w)·F_m(−w) ≡ 1 up to degree n, so [tⁿ] of the product is 0 for n ≥ 1. If b is also odd, the expression (1/|B|) Σ_g δ(g) r_a(g) r_b(g) from Step 1 is symmetric in a and b, so the same argument applies with the roles of a and b swapped. ∎
+
+For n ≤ 200, this rule predicts exactly the extra zeros listed in the table above, with none missing and none extra ([bd_extra.py](bd_extra.py), output in [check/bd_extra.txt](check/bd_extra.txt)). That the zeros stop there for every n > 200 is checked only up to n = 200, not proved.
+
+**Both exponents even.** Here the difference Δ(n) = N_D/|D_n| − N_B/|B_n| is nonzero for every n from 1 to 200 and every one of the 15 even pairs (checked). Its sign is not constant: it is negative except for (a, b) = (10, 10) at n = 20, where it is positive. So no argument based on the sign alone can work in general, and no proof is given for general even a, b. One case is proved:
+
+- *(a, b) = (2, 2): Δ(n) < 0 for every n ≥ 1.* By Result 2, N(2,2)/|H| is the number of real classes. In Weyl groups every class is real, so Δ(n) = #classes(D_n) − #classes(B_n). The classes of B_n are the bipartitions (λ, μ) of n, where μ holds the negative cycles. A class lies in D_n when ℓ(μ) is even, and it splits into two D_n-classes exactly when μ = ∅ and all parts of λ are even. So #classes(B_n) − #classes(D_n) = #{(λ, μ) : ℓ(μ) odd} − #{λ ⊢ n with all parts even}. The second set maps injectively into the first by λ ↦ (λ without its last part, (last part)). The first set also contains ((n − 1), (1)) when n is even, and (∅, (n)) when n is odd, and neither of these is in the image. So the difference is at least 1. ∎
 
 **Check.** [bd_difference.py](bd_difference.py) computes Δ(n) from the product in Step 3. That code was written separately from formula.py. Results ([check/bd_difference.txt](check/bd_difference.txt)):
 - Δ(n) equals the D_n minus B_n difference in the tables for all 30 pairs and 1 ≤ n ≤ 100. Those table values agree with brute force and GAP for n ≤ 8, and with the class sums for n ≤ 22.
@@ -139,7 +154,7 @@ Snapshot: [oeis/oeisdata](https://github.com/oeis/oeisdata), shallow clone of 20
 
 All 13 hits: the five x² = y² cases in the table above, A053529 (n!·p(n), the raw S_n x² = y² count), and the S_n cases already in the scouting run (A239837, A239838, A239839, A255515, A255516, A232207, A232219). No hit was to an entry outside these explanations. 527 sequences were not found in the snapshot; they are listed in [data/not_found.tsv](data/not_found.tsv), and all match details are in [data/match_results.json](data/match_results.json). "Not found" means not found in that snapshot by that matcher, as of 2026-12-13; it does not mean the sequence is new.
 
-**B_n versus D_n (proved 2026-12-13; see [Result 3](#result-3-when-the-b_n-and-d_n-counts-agree-proved)).** For every pair with a or b odd, the normalized B_n and D_n counts agree unless n is a multiple of 2^{v₂(ab)+1}. For example, for x³ = y⁸ they differ exactly at n = 16, 32, 48, …. When a and b are both even, they differ for every n with 1 ≤ n ≤ 100 (checked, not proved).
+**B_n versus D_n (proved 2026-12-13; see [Result 3](#result-3-when-the-b_n-and-d_n-counts-agree-proved)).** For every pair with a or b odd, the normalized B_n and D_n counts agree unless n is a multiple of 2^{v₂(ab)+1}. For example, for x³ = y⁸ they differ exactly at n = 16, 32, 48, …. When a and b are both even, they differ for every n with 1 ≤ n ≤ 200 (checked; proved only for x² = y²).
 
 ## Verification
 
@@ -169,7 +184,8 @@ Also: formula.py reproduces all 112 S_n and B_n sequences of the scouting run (w
 - **Checked by four methods:** all 2640 values in the brute-force range above. **By two exact methods** (formula and class sums): n ≤ 45 for S and A, ≤ 22 for B and D, ≤ 14 for G3, ≤ 11 for G4.
 - **One method only:** the remaining terms up to n = 100 in data/, from formula.py. The formula is proved and the arithmetic is exact, but these values rest on one implementation.
 - **Proved:** for a or b odd, the normalized B_n and D_n counts agree unless 2^{v₂(ab)+1} divides n (Result 3).
-- **Checked, not proved:** that B_n and D_n differ for every n ≤ 100 when a and b are both even, and the list of small exceptional zeros of Δ(n) for n ≤ 200.
+- **Proved:** the small extra zeros, that is Δ(n) = 0 when n < p(a) for an odd exponent a, and that Δ(n) < 0 for x² = y² and every n ≥ 1.
+- **Checked, not proved:** that B_n and D_n differ for every n ≤ 200 when a and b are both even (except for x² = y², where it is proved), and that the vanishing rule above accounts for all zeros of Δ(n) with n ≤ 200.
 - Nothing here is formally certified.
 
 ## Files
