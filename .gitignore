@@ -1,0 +1,31 @@
+# Build output
+*.o
+*.out
+a.out
+conjectures/cazenave-spectral/code/sweep
+conjectures/cazenave-spectral/code/sweep2
+conjectures/cazenave-spectral/code/blowup
+conjectures/erdos-848/solve
+conjectures/erdos-848/verify
+
+# Run output
+out/
+*.tmp
+
+# Large certificates: publish these as release assets instead
+*.bin.gz
+*.bin.xz
+c100000.bin
+c300000.bin
+c500000.bin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*~

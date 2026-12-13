@@ -1,0 +1,3 @@
+M=500000 mode=L n=52576 edges=632428192
+DONE M=500000 n=52576 violations=0 search_nodes=52576 cert_ints=1062294823
+time 286s

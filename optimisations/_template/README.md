@@ -1,0 +1,45 @@
+# <Problem name>
+
+> **AI-generated work.** Produced and checked by an AI system (Claude, by Anthropic). Not reviewed by a human. Please treat it as unreviewed.
+
+**Status:** improved / matched / no win
+
+## The problem
+
+One paragraph: what is being maximised or minimised, and over what.
+
+## Previous best
+
+| Value | Source | Checked on |
+|---|---|---|
+| <value> | <author, title, link> | <YYYY-MM-DD> |
+
+## Our value
+
+| Value | Construction file | Verified by |
+|---|---|---|
+| <value> | `construction.<ext>` | `verify.<ext>` |
+
+## How it was found
+
+Search method, parameters, run time and hardware.
+
+## Verification
+
+How `verify` works, and why it is independent of the search code (different language, library, or method; exact arithmetic where possible). Paste its output:
+
+```
+<output of the verifier>
+```
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `search.*` | The search |
+| `construction.*` | The result |
+| `verify.*` | Independent check |
+
+## Limitations
+
+What is not proved, precision issues, and anything a reader should double-check.
