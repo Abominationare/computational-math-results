@@ -6,6 +6,10 @@ This folder holds a search for counterexamples to the four inequalities that are
 
 > Tristan Cazenave, *Lemmas and Conjectures in Spectral Graph Theory*, arXiv:[2611.03879](https://arxiv.org/abs/2611.03879) (v1, November 2026).
 
+| Computed | Prior work checked |
+|---|---|
+| 2026-12-12 | 2026-12-12 |
+
 **Result: no counterexample was found to any of the four conjectures.**
 
 ## The conjectures
@@ -34,7 +38,7 @@ None of these searches found a violation.
 
 The number of connected graphs that nauty `geng -c` produced matches OEIS [A001349](https://oeis.org/A001349) (number of simple connected graphs on n unlabeled nodes) for every n checked, including a(10) = 11,716,571 and a(11) = 1,006,700,565.
 
-The paper reports exhaustive checks for n ≤ 9, and for n = 10 for Conjecture 7.
+The paper reports exhaustive checks for n ≤ 9, and for n = 10 for Conjecture 7. A float screening reported in trureturing issue #29416 (2026-11-12) also found no counterexample. Both were checked on 2026-12-12.
 
 ### Reductions used to skip eigenvalue computations
 

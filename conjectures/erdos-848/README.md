@@ -2,13 +2,17 @@
 
 > **AI-generated work.** The code, the computations and this README were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. The results were checked with independently written AI code, described under [Verification](#verification). No human mathematician has reviewed them. Please treat them as unreviewed.
 
-**Status: checked, and certified for N ≤ 100,000.** This is a small independent cross-check. It is **not** new: other people have already gone much further (see [Prior work](#prior-work)).
+| Computed | Prior work checked |
+|---|---|
+| 2026-12-12 | 2026-12-13 |
+
+**Summary:** certified for N ≤ 100,000 and checked by the solver for N ≤ 500,000. Others have published certificates for much larger N (see [Prior work](#prior-work)), so this is a small independent cross-check of the bottom of that range.
 
 ## The question
 
 [Erdős Problem #848](https://www.erdosproblems.com/848): for A ⊆ {1, …, N} such that ab + 1 is never squarefree for any a, b ∈ A (a = b included), is the largest possible |A| always the size of {n ≤ N : n ≡ 7 (mod 25)}?
 
-The class n ≡ 7 (mod 25) is itself valid, because 25 divides ab + 1 for any two members. So the question is whether anything beats it.
+The class n ≡ 7 (mod 25) is itself valid, because 25 divides ab + 1 for any two members. So the question is whether any valid set is larger.
 
 ## Result
 
@@ -20,7 +24,7 @@ For every N from 1 to 500,000, the maximum equals #{n ≤ N : n ≡ 7 (mod 25)}.
 
 ## Prior work
 
-This check covers far less than what others had already published, and it does not claim any priority. As of December 2026:
+This check covers far less than what others had already published. As checked on 2026-12-13:
 
 - [bzanghi/erdos-848](https://github.com/bzanghi/erdos-848) and [AstroCat93/erdos-848-verification](https://github.com/AstroCat93/erdos-848-verification) publish colouring certificates reported to cover N up to about 10⁹ and about 4.29 × 10⁹.
 - Several repositories and preprints claim a proof for **all** N (for example bzanghi's computer-assisted completion of Sawhney's theorem, and a number of others findable by searching GitHub for "erdos 848"). As far as we know, none of these is refereed yet.
