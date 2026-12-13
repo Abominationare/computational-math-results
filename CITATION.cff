@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  If you use these results or code, please cite this repository. All content was
+  generated and verified by an AI system (Claude, by Anthropic) and has not been
+  reviewed by a human.
+title: "computational-math-results: computer searches on open math problems"
+abstract: >-
+  Computer searches on open math problems: conjecture checks, counterexamples,
+  and improved constructions and bounds. AI-generated and AI-verified.
+type: software
+authors:
+  - alias: Abominationare
+  - name: "Claude (Anthropic)"
+repository-code: "https://github.com/abominationare/computational-math-results"
+license: MIT
+date-released: 2026-12-13
+keywords:
+  - computational mathematics
+  - conjectures
+  - counterexamples
+  - spectral graph theory
+  - Erdős problems

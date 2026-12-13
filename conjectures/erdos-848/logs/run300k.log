@@ -1,0 +1,3 @@
+M=300000 mode=L n=31551 edges=227641732
+DONE M=300000 n=31551 violations=0 search_nodes=31551 cert_ints=382410995
+time 74s
