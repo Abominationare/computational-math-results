@@ -11,9 +11,9 @@ Last updated: 2026-12-13.
 
 | Place | What it holds | Current contents |
 |---|---|---|
-| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 45 entries |
-| Problem folders (`conjectures/`, `optimisations/`, `sequences/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri double sequences, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24, OEIS scouting of four sequence families, A232219 and x⁴ = y⁴ |
-| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 14 entries |
+| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 46 entries |
+| Problem folders (`conjectures/`, `optimisations/`, `sequences/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri double sequences, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24, OEIS scouting of four sequence families, A232219 and x⁴ = y⁴, xᵃ = yᵇ in six permutation groups |
+| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 15 entries |
 
 The results log is a personal record of work done. It is not a list of new results: most entries are below or equal to published values, and an entry that is above a published value only says so as of the date checked.
 
@@ -23,6 +23,7 @@ Everything this project computed, newest first. "Compared with published" gives 
 
 | Computed | Problem | Folder | What was computed | Compared with published (checked on) |
 |---|---|---|---|---|
+| 2026-12-13 | Pairs (x, y) with xᵃ = yᵇ in S_n, A_n, B_n, D_n, Z₃ ≀ S_n, Z₄ ≀ S_n, 2 ≤ a ≤ b ≤ 10 | [sequences/power-equation-family](sequences/power-equation-family/) | Proved product formula over cycle types for Z_r ≀ S_n and its subgroups; 540 sequences (raw and divided by the group order) to n = 100. Formula, class sums, brute force and GAP character tables agree on 2,640 values (n ≤ 6–10); formula and class sums on 8,745 (n ≤ 11–45). Proved: N(2,2)/\|H\| is the number of real classes | OEIS snapshot 2026-12-13: 527 of 540 not found; the 13 hits are the known S_n entries and the x² = y² real-class counts (A000041, A053529, A000712, A234254, A002513, A029863), each explained in the folder. Literature checked 2026-12-13 (arXiv:2312.08904 v3, 1907.00548, 2611.38356 v2): no pair-count tables found |
 | 2026-12-13 | [OEIS A232219](https://oeis.org/A232219) and pairs (x, y) in S_n with x⁴ = y⁴ | [sequences/a232219-x4-y4](sequences/a232219-x4-y4/) | Literature check: the source paper defines A232219(n) as (1/n!) Σ δ(γ⁴σ⁴) over S_n², which is #{x⁴ = y⁴} / n! after y = γ⁻¹, so the equality found in scouting holds by definition. Terms for n ≤ 200 from the cycle-type formula; a character-theory computation agrees for n ≤ 32 and brute force over S_n for n ≤ 11 | Equal to all 13 published terms (OEIS A232219 and arXiv:1307.6490 v1, App. B); no published terms beyond n = 13 found. The identity is the paper's definition, not a new result (2026-12-13) |
 | 2026-12-13 | Javaheri's Conjecture 1.3, orders 65 to 255 (three runs, partial) | [conjectures/javaheri-double-sequences](conjectures/javaheri-double-sequences/) | 4-hour run of an annealing search over orders 65–255 (order 128 not reached). 3,996 sequences, all accepted by the GAP and the Python verifier. All four properties found for every group of 38 orders (70 groups, 26 of them non-abelian, e.g. D₉₈); the other orders are incomplete. Two 30-minute retry runs added 56 and 126 sequences (4,178 in all) and completed orders 113 and 139, giving 40 complete orders (72 groups). Certified for those 72 groups only | The published computer check covers \|G\| ≤ 12 plus six dihedral and dicyclic groups up to order 36 (arXiv:2511.19285 v2, Prop. 5.1, 2026-11-10; still the latest version on 2026-12-13). Abelian groups were already proved in general (same paper, Thm 3.7). Checked 2026-12-13 |
 | 2026-12-13 | Javaheri's Conjecture 1.3 (double sequences in groups, [arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2) | [conjectures/javaheri-double-sequences](conjectures/javaheri-double-sequences/) | Explicit doubly sequenceable, doubly R-sequenceable, doubly harmonious and doubly #-harmonious sequences for all 583 groups of order 4 to 64 (2,332 sequences), randomized search in C. Certified: every sequence accepted by a GAP verifier working on SmallGroup directly and by a Python verifier on the Cayley tables | Above the published computer check, which covers \|G\| ≤ 12 plus six dihedral and dicyclic groups up to order 36 (the paper, Prop. 5.1, v2 2026-11-10). Abelian groups were already proved in general, and the doubly sequenceable case follows from published sequenceability results for non-abelian orders 10–255 (DS10 v3). Checked 2026-12-13 |
@@ -48,7 +49,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 44 entries: 11 attempted (9 with folders here, four of them sharing the sequences folder, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
+As of 2026-12-13 it holds 46 entries: 13 attempted (11 with folders here, six of them sequence rows that point to three sequences folders, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
 
 ## Layout
 
@@ -60,7 +61,9 @@ conjectures/      checks of conjectures and counterexample searches
   javaheri-double-sequences/
   javaheri-k-frames/
 sequences/        counting sequences compared against the OEIS
+  a232219-x4-y4/
   oeis-scouting-2026-12/
+  power-equation-family/
 optimisations/    constructions compared against published best-known values
   vdw-w-15-3/
   vdw-w-r-3-products/
