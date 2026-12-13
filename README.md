@@ -11,9 +11,9 @@ Last updated: 2026-12-13.
 
 | Place | What it holds | Current contents |
 |---|---|---|
-| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 40 entries |
-| Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24 |
-| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 8 entries |
+| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 44 entries |
+| Problem folders (`conjectures/`, `optimisations/`, `sequences/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24, OEIS scouting of four sequence families |
+| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 13 entries |
 
 The results log is a personal record of work done. It is not a list of new results: most entries are below or equal to published values, and an entry that is above a published value only says so as of the date checked.
 
@@ -25,6 +25,10 @@ Everything this project computed, newest first. "Compared with published" gives 
 |---|---|---|---|---|
 | 2026-12-13 | Javaheri's Conjecture 1.3, orders 65 to 255 (first, partial run) | [conjectures/javaheri-double-sequences](conjectures/javaheri-double-sequences/) | 4-hour run of an annealing search over orders 65–255 (order 128 not reached). 3,996 sequences, all accepted by the GAP and the Python verifier. All four properties found for every group of 38 orders (70 groups, 26 of them non-abelian, e.g. D₉₈); the other orders are incomplete. Certified for those 70 groups only | The published computer check covers \|G\| ≤ 12 plus six dihedral and dicyclic groups up to order 36 (arXiv:2511.19285 v2, Prop. 5.1, 2026-11-10; still the latest version on 2026-12-13). Abelian groups were already proved in general (same paper, Thm 3.7). Checked 2026-12-13 |
 | 2026-12-13 | Javaheri's Conjecture 1.3 (double sequences in groups, [arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2) | [conjectures/javaheri-double-sequences](conjectures/javaheri-double-sequences/) | Explicit doubly sequenceable, doubly R-sequenceable, doubly harmonious and doubly #-harmonious sequences for all 583 groups of order 4 to 64 (2,332 sequences), randomized search in C. Certified: every sequence accepted by a GAP verifier working on SmallGroup directly and by a Python verifier on the Cayley tables | Above the published computer check, which covers \|G\| ≤ 12 plus six dihedral and dicyclic groups up to order 36 (the paper, Prop. 5.1, v2 2026-11-10). Abelian groups were already proved in general, and the doubly sequenceable case follows from published sequenceability results for non-abelian orders 10–255 (DS10 v3). Checked 2026-12-13 |
+| 2026-12-13 | Pairs (x, y) in S_n with xᵃ = yᵇ, 2 ≤ a ≤ b ≤ 8 | [sequences/oeis-scouting-2026-12](sequences/oeis-scouting-2026-12/) | Counts for n ≤ 30 (raw and divided by n!) from a cycle-type formula; brute force over S_n agrees for n ≤ 9 | OEIS snapshot 2026-12-13: 9 of the 56 sequences are in the OEIS (a, b ≤ 4), 47 not found. A232219 (13 terms) agrees with the x⁴ = y⁴ count / n! on all its terms; checked, not proved (2026-12-13) |
+| 2026-12-13 | Pairs (x, y) in the hyperoctahedral group B_n with xᵃ = yᵇ, 2 ≤ a ≤ b ≤ 8 | [sequences/oeis-scouting-2026-12](sequences/oeis-scouting-2026-12/) | Counts for n ≤ 18 (raw and divided by 2ⁿ n!) from signed cycle types; brute force over B_n agrees for n ≤ 6 | OEIS snapshot 2026-12-13: 1 of 56 in the OEIS (x² = y², A000712), 55 not found. Root-enumeration theory in arXiv:2312.08904; no tables of these counts found (2026-12-13) |
+| 2026-12-13 | Words avoiding x·σ(x) (squares, reversed, shifted, shifted-reversed), 2 and 3 letters | [sequences/oeis-scouting-2026-12](sequences/oeis-scouting-2026-12/) | 32 settings, binary to n = 28–40, ternary to n = 17–60, by backtracking; brute force agrees for binary n ≤ 14, ternary n ≤ 9 | OEIS snapshot 2026-12-13: 9 in the OEIS, 19 not found, 4 trivial. Counts may exist in the pseudosquare-avoidance literature (arXiv:1904.09157, arXiv:1911.11704) (2026-12-13) |
+| 2026-12-13 | Elementary cellular automata on C_n, 88 rules: periodic configurations, cycles, Garden-of-Eden configurations | [sequences/oeis-scouting-2026-12](sequences/oeis-scouting-2026-12/) | n ≤ 22 by functional-graph walk; NumPy second method agrees for n ≤ 18 | OEIS snapshot 2026-12-13: 67 in the OEIS, 179 not found, 18 trivial. Cycle lists for n = 13..24 are public with arXiv:2610.10967 (2026-10-09), so most of these are likely derivable from published data (2026-12-13) |
 | 2026-12-13 | Javaheri's k-frames, Conjecture 4.10 of [arXiv:2208.14334](https://arxiv.org/abs/2208.14334) v5 | [conjectures/javaheri-k-frames](conjectures/javaheri-k-frames/) | k-frames (circular sequences of length 2ᵏ⁺² in (Z₂)ᵏ with conditions (F1)–(F4)) for every k from 1 to 11, by the doubling plus F₂ linear-system method the paper describes. Each stored frame is accepted by a separately written checker, so existence for these k is certified by a rerunnable finite check | The paper states frames exist for k ≤ 6 (Prop. 4.9, v5, 2026-11-09); k ≤ 6 here reproduces that, and k = 7 to 11 is beyond the range stated there. No later work found on arXiv, GitHub or Zenodo (2026-12-13) |
 | 2026-12-13 | van der Waerden numbers W(r,3), 18 ≤ r ≤ 24, lower bounds | [optimisations/vdw-w-r-3-products](optimisations/vdw-w-r-3-products/) | Z₃ products of colourings posted by Lodha and Ding, then tabu extension. Colourings with no monochromatic 3-term progression of lengths 6987 (r = 18), 7060 (19), 7245 (20), 8151 (21), 8248 (22), 12280 (23), 12416 (24). Two separate checkers. A SAT search over periodic cell colourings found nothing longer | r = 18, 21: equal to the published 6987 and 8151. r = 19, 20, 22: above the values 6987, 7188 and 8151 that the published tables give by the tripling rule (Lodha, Zenodo, 2026-12-11), by 73, 57 and 97. r = 23, 24: 5 above 12275 (Schubr, Zenodo, 2026-12-11) and 12411 (tripling of Lodha's 16-colouring). The values for r ≥ 18 are corollaries in those sources, not search targets (2026-12-13) |
 | 2026-12-13 | van der Waerden number W(15,3), lower bound | [optimisations/vdw-w-15-3](optimisations/vdw-w-15-3/) | A 15-colouring of {1, …, 2816} with no monochromatic 3-term progression: Z₃ product of Baur's W(10,3) > 938 colouring, plus 2 positions by tabu search. Two separate checkers | Below published values: 2820 follows from Amaru's 10-colouring (Zenodo, 2026-11-25; noted in [arXiv:2611.41715](https://arxiv.org/abs/2611.41715) v2), and W(15,3) > 4091 was posted by Ding (Zenodo, 2026-12-10). First compared only with the 2776 of arXiv:2611.41715 v1, which was out of date (2026-12-13) |
@@ -43,7 +47,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 40 entries: 7 attempted (5 with folders here, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
+As of 2026-12-13 it holds 44 entries: 11 attempted (9 with folders here, four of them sharing the sequences folder, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
 
 ## Layout
 
@@ -54,6 +58,8 @@ conjectures/      checks of conjectures and counterexample searches
   erdos-848/
   javaheri-double-sequences/
   javaheri-k-frames/
+sequences/        counting sequences compared against the OEIS
+  oeis-scouting-2026-12/
 optimisations/    constructions compared against published best-known values
   vdw-w-15-3/
   vdw-w-r-3-products/
@@ -62,6 +68,7 @@ optimisations/    constructions compared against published best-known values
 
 - **conjectures/** holds checks of open conjectures: exhaustive or structured searches, finite-range certificates, and counterexamples if any are found.
 - **optimisations/** holds constructions for quantities with a published best-known value (codes, colourings, graphs and so on), each compared with that value.
+- **sequences/** holds counting sequences computed by two independent methods and compared against a dated OEIS snapshot. "Not found in the OEIS" is only a statement about that snapshot.
 - **catalogue/** is the dated list of every scouted problem.
 
 Each problem folder has its own README with the statement and source, the dates, what was searched, the result, how it was verified independently, prior work, and limitations.
