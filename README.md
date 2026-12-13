@@ -12,26 +12,23 @@ Last updated: 2026-12-13.
 | Place | What it holds | Current contents |
 |---|---|---|
 | [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 26 problems |
-| Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, W(15,3) |
-| [Results table](#results) | Only computed results that go beyond the published values they were compared with, as of the date checked | Cazenave spectral, W(15,3) |
+| Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, W(15,3), W(r,3) for 18 ≤ r ≤ 24 |
+| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 6 entries |
 
-So a problem can have a catalogue row without a folder (for example the constant-weight code and degree–diameter searches, where no table value was exceeded), and a folder without a row in the results table (Erdős #848, where published certificates already cover a much larger range).
+The results log is a personal record of work done. It is not a list of new results: most entries are below or equal to published values, and an entry that is above a published value only says so as of the date checked.
 
-## Results
+## Results log
 
-Results that go beyond the published values they were compared with. Each comparison has the date it was checked; published values change, so a comparison is only as current as its date.
+Everything this project computed, newest first. "Compared with published" gives the published value we compared against, where it is from, and the date we checked it. Published values change, so each comparison is only as current as its date. Nothing here has been reviewed by a human or submitted anywhere.
 
-### Conjectures
-
-| Problem | Folder | Computed | What was computed | Comparison with published results (checked on) |
+| Computed | Problem | Folder | What was computed | Compared with published (checked on) |
 |---|---|---|---|---|
-| Cazenave's open spectral-graph inequalities 6(ii), 6(iii), 6(iv-b), 7 ([arXiv:2611.03879](https://arxiv.org/abs/2611.03879), §7) | [conjectures/cazenave-spectral](conjectures/cazenave-spectral/) | 2026-12-12 | No violation in all connected graphs with n ≤ 11 (about 1.02 billion), plus subcubic, sparse and blow-up families. Floating point, with 50-digit re-checks of the tightest cases, so no certificate | The paper reports exhaustive checks for n ≤ 9 (n ≤ 10 for Conj. 7). n = 10 for 6(ii), 6(iii), 6(iv-b) and n = 11 for all four go past that (2026-12-12) |
-
-### Optimisations
-
-| Problem | Folder | Computed | What was computed | Comparison with published results (checked on) |
-|---|---|---|---|---|
-| van der Waerden number W(15,3), lower bound | [optimisations/vdw-w-15-3](optimisations/vdw-w-15-3/) | 2026-12-13 | A 15-colouring of {1, …, 2816} with no monochromatic 3-term progression, so W(15,3) > 2816. Built as a Z₃ product of Baur's published W(10,3) > 938 colouring (length 2814), then extended by 2 positions with tabu search. Two separate checkers (C and Python) test all 1,981,056 progressions | Published value W(15,3) > 2776 (Roldán-Pensado, Raggi, Garibay, [arXiv:2611.41715](https://arxiv.org/abs/2611.41715), 2026-12-01). 2816 is larger by 40, of which 38 come from combining two published results (2026-12-13) |
+| 2026-12-13 | van der Waerden numbers W(r,3), 18 ≤ r ≤ 24, lower bounds | [optimisations/vdw-w-r-3-products](optimisations/vdw-w-r-3-products/) | Z₃ products of colourings posted by Lodha and Ding, then tabu extension. Colourings with no monochromatic 3-term progression of lengths 6987 (r = 18), 7060 (19), 7245 (20), 8151 (21), 8248 (22), 12280 (23), 12416 (24). Two separate checkers. A SAT search over periodic cell colourings found nothing longer | r = 18, 21: equal to the published 6987 and 8151. r = 19, 20, 22: above the values 6987, 7188 and 8151 that the published tables give by the tripling rule (Lodha, Zenodo, 2026-12-11), by 73, 57 and 97. r = 23, 24: 5 above 12275 (Schubr, Zenodo, 2026-12-11) and 12411 (tripling of Lodha's 16-colouring). The values for r ≥ 18 are corollaries in those sources, not search targets (2026-12-13) |
+| 2026-12-13 | van der Waerden number W(15,3), lower bound | [optimisations/vdw-w-15-3](optimisations/vdw-w-15-3/) | A 15-colouring of {1, …, 2816} with no monochromatic 3-term progression: Z₃ product of Baur's W(10,3) > 938 colouring, plus 2 positions by tabu search. Two separate checkers | Below published values: 2820 follows from Amaru's 10-colouring (Zenodo, 2026-11-25; noted in [arXiv:2611.41715](https://arxiv.org/abs/2611.41715) v2), and W(15,3) > 4091 was posted by Ding (Zenodo, 2026-12-10). First compared only with the 2776 of arXiv:2611.41715 v1, which was out of date (2026-12-13) |
+| 2026-12-13 | Degree–diameter problem, largest graphs N(Δ, D) | none (notes in the [catalogue](catalogue/README.md)) | Search for larger 4-regular route-chart controllers; best found had 144 vertices | Below the 169 to 181 needed to improve entries of the [Comellas table](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html) (last changed 2026-12-11); no entry exceeded (2026-12-13) |
+| 2026-12-13 | Binary constant-weight codes A(n,d,w), lower bounds | none (notes in the [catalogue](catalogue/README.md)) | Tabu search, one-word growth of 17 table codes, and orbit searches under AGL(1,p) and PSL(2,p) | Below or equal to [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html) in every case tried, e.g. A(31,8,6): 155 against 161; A(31,10,7): 62, equal (2026-12-13) |
+| 2026-12-12 | Erdős Problem #848 (ab + 1 never squarefree) | [conjectures/erdos-848](conjectures/erdos-848/) | The 7 (mod 25) answer holds for every N ≤ 500,000: certified for N ≤ 100,000, solver-checked above that | Far below published certificates, which reach about 10⁹ and 4.29 × 10⁹ ([bzanghi/erdos-848](https://github.com/bzanghi/erdos-848), [AstroCat93/erdos-848-verification](https://github.com/AstroCat93/erdos-848-verification)); several unrefereed proofs for all N have been posted (2026-12-13) |
+| 2026-12-12 | Cazenave's open spectral-graph inequalities 6(ii), 6(iii), 6(iv-b), 7 ([arXiv:2611.03879](https://arxiv.org/abs/2611.03879), §7) | [conjectures/cazenave-spectral](conjectures/cazenave-spectral/) | No violation in all connected graphs with n ≤ 11 (about 1.02 billion), plus subcubic, sparse and blow-up families. Floating point, with 50-digit re-checks of the tightest cases, so checked but not certified | The paper reports exhaustive checks for n ≤ 9 (n ≤ 10 for Conj. 7); our range goes further, as of 2026-12-12 (2026-12-12) |
 
 Terms used in the result folders:
 
@@ -54,6 +51,7 @@ conjectures/      checks of conjectures and counterexample searches
   erdos-848/
 optimisations/    constructions compared against published best-known values
   vdw-w-15-3/
+  vdw-w-r-3-products/
   _template/      copy this for a new optimisation result
 ```
 
@@ -69,8 +67,8 @@ Each problem folder has its own README with the statement and source, the dates,
 - **Only if something rerunnable was computed:** add a folder as below.
 - **Conjecture check or counterexample:** add `conjectures/<problem-name>/` and follow the pattern in [conjectures/README.md](conjectures/README.md).
 - **Optimisation:** copy [optimisations/_template](optimisations/_template/) to `optimisations/<problem-name>/`. It needs the published best value with its source and date, our construction in a file, and an independent verifier. See [optimisations/README.md](optimisations/README.md).
-- **Only if the result goes beyond the published value:** add a row to the matching results table above.
-- Describe results factually: what was computed and how it compares with the published value. Don't use labels such as "record", "world record" or "win".
+- **Always, once something was computed:** add a row to the [results log](#results-log), whatever the outcome, with the published value, its source, the date checked, and whether ours is below, equal to or above it.
+- Describe results factually: what was computed and how it compares with the published value. Don't use labels such as "record", "world record", "new" or "win".
 - Keep files in git small (a few MB). Put large certificates in a GitHub release and link them with their SHA-256.
 
 ## Licence and citation

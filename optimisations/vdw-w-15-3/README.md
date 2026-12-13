@@ -6,6 +6,13 @@
 |---|---|
 | 2026-12-13 | 2026-12-13 |
 
+> **Correction (2026-12-13, later the same day).** W(15,3) > 2816 is **below** published values. When this folder was written we compared against version 1 of arXiv:2611.41715 and missed newer work:
+>
+> - L. Amaru, *New lower bounds for van der Waerden, Schur and weak Schur numbers*, Zenodo, 2026-11-25, [doi:10.5281/zenodo.24538011](https://doi.org/10.5281/zenodo.24538011), gives a 10-colouring of length 940. Its Z₃ product gives W(15,3) > 2820, and version 2 of arXiv:2611.41715 (source dated 2026-12-11, Remark "Bounds from the colorings of others") states this. That is the same construction we used, applied to a longer input.
+> - Since then much longer 15-colourings have been posted: W(15,3) > 2911 (S. Schubr, Zenodo, 2026-12-03/05, [doi:10.5281/zenodo.24791336](https://doi.org/10.5281/zenodo.24791336)), W(15,3) > 4090 (A. Lodha, Zenodo, 2026-12-10, [doi:10.5281/zenodo.25031144](https://doi.org/10.5281/zenodo.25031144)) and W(15,3) > 4091 (R. Ding, Zenodo, 2026-12-10, [doi:10.5281/zenodo.25033719](https://doi.org/10.5281/zenodo.25033719)).
+>
+> The colouring and the checks below are still correct; only the comparison was wrong. Checked on 2026-12-13.
+
 ## The problem
 
 W(r,3) is the least N such that every colouring of {1, …, N} with r colours contains a monochromatic 3-term arithmetic progression x, x+d, x+2d (d ≥ 1). A colouring of {1, …, n} with r colours and no such progression shows W(r,3) > n. Here r = 15, and the aim is to make n as large as possible.
@@ -26,7 +33,7 @@ We also checked Mouhib, [arXiv:2611.22205](https://arxiv.org/abs/2611.22205) (20
 | W(15,3) > 2816 | `construction.txt` | `verify.c`, `verify.py` |
 | W(15,3) > 2814 (intermediate) | `construction_2814_product.txt` | same |
 
-**Comparison:** 2816 is larger than the published value 2776 (arXiv:2611.41715, 2026-12-01), by 40.
+**Comparison:** 2816 is larger than the value 2776 in version 1 of arXiv:2611.41715 (2026-12-01), but smaller than the 2820 that follows from Amaru's colouring (2026-11-25) and far below the 4091 of Ding (2026-12-10). See the correction at the top.
 
 File format: one line of 2816 letters `a`–`o`; character i (1-based) is the colour of the integer i.
 
@@ -77,6 +84,6 @@ length 938 colours used 10 mono APs 0 APs checked 219492
 ## Limitations
 
 - Most of the gain (2776 → 2814) comes from combining two existing published results: Baur's colouring and the known Z₃ product construction. Only the last 2 positions come from new search.
-- The comparison is against arXiv preprints and a Zenodo dataset, none of them refereed, all from November–December 2026. Someone else may already have made the same combination; we did not find it on 2026-12-13.
+- The comparison is against arXiv preprints and Zenodo datasets, none of them refereed, all from November–December 2026. The same combination had already been noted, with a longer input (see the correction at the top).
 - This is a lower bound only; nothing is claimed about the exact value of W(15,3).
 - Other routes tried in the same session, with nothing found: a from-scratch tabu search (reached only 121 positions for r = 5, against 170 published) and multiplicatively symmetric colourings of Z_p for r = 10 and primes 463 ≤ p ≤ 620 (none valid). Direct searches for the other r values were not run at useful scale.

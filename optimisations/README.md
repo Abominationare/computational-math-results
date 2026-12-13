@@ -2,11 +2,12 @@
 
 Constructions and numerical bounds (codes, packings, coverings, colourings, graphs, ...) for quantities that have a published best-known value.
 
-A problem gets a folder here only when there is a construction and a verifier to store. Searches that stayed below the published values are recorded in the [catalogue](../catalogue/README.md) instead.
+A problem gets a folder here only when there is a construction and a verifier to store. Every computation, whatever its outcome, also gets a row in the results log of the [top-level README](../README.md#results-log) and in the [catalogue](../catalogue/README.md).
 
 Results so far:
 
-- [vdw-w-15-3](vdw-w-15-3/): a 15-colouring of {1, …, 2816} with no monochromatic 3-term progression (computed 2026-12-13).
+- [vdw-w-15-3](vdw-w-15-3/): a 15-colouring of {1, …, 2816} with no monochromatic 3-term progression (computed 2026-12-13; below published values, see its correction note).
+- [vdw-w-r-3-products](vdw-w-r-3-products/): r-colourings for 18 ≤ r ≤ 24 from Z₃ products of recent colourings plus tabu search (computed 2026-12-13).
 
 To add one, copy [`_template/README.md`](_template/README.md) into a new folder named after the problem (lowercase, hyphens, e.g. `optimisations/vdw-w-5-3/`) and fill it in.
 
