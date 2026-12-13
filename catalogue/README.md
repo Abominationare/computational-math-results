@@ -7,7 +7,7 @@ Every problem this project has looked at, including the ones that were dropped, 
 ## Status words
 
 - **Untried**: scouted, but no computation was run.
-- **Attempted**: computation was run. The result folder says what was found.
+- **Attempted**: computation was run. The result folder says what was found. "In progress" means it has started and no folder exists yet.
 - **Dropped**: decided not to compute, for the reason given.
 
 ## Table
@@ -22,7 +22,7 @@ Dates are YYYY-MM-DD. "Prior result" is the best published value or range we fou
 | Cazenave Conj. 1–5, 6(i), 6(iv-a) (same paper) | Dropped | 2026-12-12 | | Conj. 2 refuted; 1, 3, 4, 5 claimed proved by AI-solver repos; 6(i) and 6(iv-a) follow from Bollobás–Erdős | 2026-12-12 | Already settled or claimed |
 | [Erdős #848](https://www.erdosproblems.com/848) (ab + 1 never squarefree) | Attempted | 2026-12-12 | 2026-12-12 | Certificates to N ≈ 10⁹ and ≈ 4.29 × 10⁹ ([bzanghi/erdos-848](https://github.com/bzanghi/erdos-848), [AstroCat93/erdos-848-verification](https://github.com/AstroCat93/erdos-848-verification)); several unrefereed all-N proof claims. When scouted, the accepted rigorous range was "N up to a few hundred" | 2026-12-13 | [conjectures/erdos-848](../conjectures/erdos-848/) |
 | [Erdős #149](https://www.erdosproblems.com/149) at Δ = 4 (strong edge colouring, sq(G) ≤ 20) | Untried | 2026-12-12 | | sq(G) ≤ 21 for Δ = 4 (Huang–Santana–Yu, [arXiv:1806.07012](https://arxiv.org/abs/1806.07012)); no published exhaustive search found | 2026-12-12 | Plan: all 4-regular graphs n ≤ 15 or 16, DSATUR then SAT |
-| [Erdős #64](https://www.erdosproblems.com/64) (Erdős–Gyárfás: min degree 3 forces a cycle of length 2ᵏ) | Dropped | 2026-12-13 | | Holds for all graphs of order ≤ 40, cubic ≤ 48, bipartite ≤ 66 (Ducoffe–Dumitru, [arXiv:2609.28594](https://arxiv.org/abs/2609.28594), 2026-09-23, no proof certificate); cubic bipartite ≤ 58 certified (Tranquilli, [arXiv:2608.02675](https://arxiv.org/abs/2608.02675)); ≤ 23 with DRAT (Garcia, [arXiv:2609.04686](https://arxiv.org/abs/2609.04686)); all odd-order Cayley graphs (Burkhart, [arXiv:2611.05060](https://arxiv.org/abs/2611.05060)) | 2026-12-13 | The n = 40 run took about 30 core-days. A certified re-run of 24–40 would be new but takes days |
+| [Erdős #64](https://www.erdosproblems.com/64) (Erdős–Gyárfás: min degree 3 forces a cycle of length 2ᵏ) | Dropped | 2026-12-13 | | Holds for all graphs of order ≤ 40, cubic ≤ 48, bipartite ≤ 66 (Ducoffe–Dumitru, [arXiv:2609.28594](https://arxiv.org/abs/2609.28594), 2026-09-23, no proof certificate); cubic bipartite ≤ 58 certified (Tranquilli, [arXiv:2608.02675](https://arxiv.org/abs/2608.02675)); ≤ 23 with DRAT (Garcia, [arXiv:2609.04686](https://arxiv.org/abs/2609.04686)); all odd-order Cayley graphs (Burkhart, [arXiv:2611.05060](https://arxiv.org/abs/2611.05060)) | 2026-12-13 | Ducoffe–Dumitru already checked every graph up to 40 vertices, beyond what a short run can reach. A certified re-run of 24–40 would take days. Notes: [erdos64 report](#erdős-64-notes) |
 | [Erdős #743](https://www.erdosproblems.com/743) (Gyárfás tree packing into Kₙ) | Untried | 2026-12-13 | | Verified for n ≤ 9 (Fishburn, 1983). A 2024 arXiv proof claim (Chalise–Clark–Gnang) is not accepted | 2026-12-13 | Plan: n = 10, about 45 million tree sequences, C backtracker |
 | OEIS "Conjecture:" entries (Z.-W. Sun and others) | Dropped | 2026-12-12 | | Mined heavily by AI agents (open-math-agents issues past 260,000); recent disproofs needed n ≈ 2 × 10¹¹ to 3 × 10¹⁷ | 2026-12-12 | Crowded; easy cases gone |
 | [Erdős #647](https://www.erdosproblems.com/647) | Dropped | 2026-12-12 | | Searched to 9.17 × 10¹⁸ | 2026-12-12 | Out of reach; on the project's do-not-attack list |
@@ -40,8 +40,8 @@ Dates are YYYY-MM-DD. "Prior result" is the best published value or range we fou
 
 | Problem | Status | Scouted | Computed | Prior result (source) | Prior result checked | Folder or reason |
 |---|---|---|---|---|---|---|
-| van der Waerden W(r,3) lower bounds, r = 5–7, 9, 10, 12–16; W(4,4) > 1048 | Untried | 2026-12-13 | | W(8,3) > 522, W(11,3) > 1193, W(17,3) > 3620 (Mouhib, [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), 2026-11-17); other r from Komkov, Rabung–Monroe, Baur (W(10,3) > 938) | 2026-12-13 | Plan: cyclic seed plus tabu search, the method Mouhib used for r = 8, 11, 17 |
-| Binary constant-weight codes A(n,d,w), lower bounds | Untried | 2026-12-13 | | [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html); five 2026 papers changed entries, e.g. A(23,6,10) ≥ 2979, A(24,6,10) ≥ 4214 ([arXiv:2607.19550](https://arxiv.org/abs/2607.19550)), also [2608.13906](https://arxiv.org/abs/2608.13906), [2610.24025](https://arxiv.org/abs/2610.24025), [2611.24958](https://arxiv.org/abs/2611.24958) | 2026-12-13 | Plan: prescribed automorphism groups not used in 2026 papers, max-clique on orbits |
+| van der Waerden W(r,3) lower bounds, r = 5–7, 9, 10, 12–16; W(4,4) > 1048 | Attempted (in progress) | 2026-12-13 | started 2026-12-13 | W(8,3) > 522, W(11,3) > 1193, W(17,3) > 3620 (Mouhib, [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), 2026-11-17); other r from Komkov, Rabung–Monroe, Baur (W(10,3) > 938) | 2026-12-13 | Plan: cyclic seed plus tabu search, the method Mouhib used for r = 8, 11, 17 |
+| Binary constant-weight codes A(n,d,w), lower bounds | Attempted (in progress) | 2026-12-13 | started 2026-12-13 | [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html); five 2026 papers changed entries, e.g. A(23,6,10) ≥ 2979, A(24,6,10) ≥ 4214 ([arXiv:2607.19550](https://arxiv.org/abs/2607.19550)), also [2608.13906](https://arxiv.org/abs/2608.13906), [2610.24025](https://arxiv.org/abs/2610.24025), [2611.24958](https://arxiv.org/abs/2611.24958) | 2026-12-13 | Plan: prescribed automorphism groups not used in 2026 papers, max-clique on orbits |
 | Degree–diameter problem, largest graphs N(Δ, D) | Untried | 2026-12-13 | | Comellas table (2026-01, [arXiv:2406.18994](https://arxiv.org/abs/2406.18994)); N(12,5) ≥ 34,992 and N(16,5) ≥ 147,456 ([arXiv:2606.15860](https://arxiv.org/abs/2606.15860), 2026-06) | 2026-12-13 | Plan: Cayley graphs of semidirect products Z_m ⋊ Z_n |
 | Cubic cages (3,13) = 272, (3,15) = 620, (3,16) ≤ 936 (upper bounds on order) | Dropped | 2026-12-13 | | (3,14) moved 384 → 372 ([arXiv:2611.09000](https://arxiv.org/abs/2611.09000)); (3,13) and (3,15) resisted four methods ([arXiv:2511.07247](https://arxiv.org/abs/2511.07247)) | 2026-12-13 | Low odds; possible later candidate |
 | q-ary covering codes K_q(n,R) | Dropped | 2026-12-13 | | GPU large-neighbourhood search over core-days (Marosi, 2026-09) | 2026-12-13 | Small cells exhausted |
@@ -49,6 +49,10 @@ Dates are YYYY-MM-DD. "Prior result" is the best published value or range we fou
 | Snake-in-the-box | Dropped | 2026-12-13 | | Several papers and posts in 2025–26 | 2026-12-13 | Crowded |
 | Covering arrays CAN | Dropped | 2026-12-13 | | Exact values need about 500 CPU-days ([arXiv:2510.17596](https://arxiv.org/abs/2510.17596)) | 2026-12-13 | Out of reach |
 | Small Ramsey number lower bounds | Dropped | 2026-12-13 | | Mined by RL and LLM groups ([arXiv:2603.09172](https://arxiv.org/abs/2603.09172)) | 2026-12-13 | Crowded |
+
+## Erdős #64 notes
+
+Checked 2026-12-13, before any computation. Further bounds found: an unreviewed AI-generated repository ([mcolsen/erdos-gyarfas](https://github.com/mcolsen/erdos-gyarfas), 2026-07 to 2026-08) reports n ≤ 32 by SAT modulo symmetries and claims n ≥ 36, plus vertex-transitive graphs to 1,280 vertices and arc-transitive graphs to 10,000. Ducoffe–Dumitru's n = 40 general run took about 221,000 s on one core. Open theory questions from their paper: is a minimal counterexample biconnected, does it have at most 3n/2 + o(n) edges, and is the number of vertices of degree ≥ 4 at most n/k for some k > 3?
 
 ## Updating this catalogue
 
