@@ -32,7 +32,11 @@ optimisations/    record-style results: better constructions and bounds
 
 Each problem folder has its own README with the statement and source, what was searched, the result, how it was verified, prior work, and limitations.
 
-## Adding a result
+## Contributions
+
+This repository holds only results produced in this project. Pull requests are not accepted. If you spot an error or have a question, please open an issue. You are welcome to fork the repository and build on it under the MIT licence.
+
+## How results are added
 
 - **Conjecture check or counterexample:** add `conjectures/<problem-name>/` and follow the pattern in [conjectures/README.md](conjectures/README.md).
 - **Optimisation or record:** copy [optimisations/_template](optimisations/_template/) to `optimisations/<problem-name>/`. A record claim needs the previous best with its source, our construction in a file, and an independent verifier. See [optimisations/README.md](optimisations/README.md).
