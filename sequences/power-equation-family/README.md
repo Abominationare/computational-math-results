@@ -70,6 +70,60 @@ Neither A002513 nor A029863 mentions wreath products or real classes; the identi
 
 **A_n.** The same count for A_n is 1, 1, 1, 2, 5, 7, 7, 10, 16, 24, 29, 37, 51, 72, 92, … (n = 1, 2, …), the number of real conjugacy classes (equivalently of real-valued irreducible characters) of A_n. It was **not found in the OEIS snapshot**, nor under the matcher's transforms, nor was the number of non-real classes (A000702 minus it, 0, 0, 2, 2, 0, 0, 2, 4, 2, 0, 2, 6, …). [real_classes.py](real_classes.py) checks it independently from the classical rule (an even cycle type with distinct odd parts splits into two A_n-classes, which are real iff (n − #parts)/2 is even) for n ≤ 60.
 
+## Result 3: when the B_n and D_n counts agree (proved)
+
+Notation: B = B_n, D = D_n = ker δ, where δ(x) ∈ {±1} is the product of all the signs of x (that is, (−1)^(number of negative cycles)). Write v₂ for the exponent of 2, and n ≥ 1.
+
+**Theorem.** Let a be odd and b ≥ 1 arbitrary, and let k = v₂(b) = v₂(ab). Then
+
+  N_D(a,b,n)/|D_n| − N_B(a,b,n)/|B_n| = Δ(n) := (1/|B_n|) Σ_{(x,y) ∈ B_n², xᵃ = yᵇ} δ(y),
+
+and Δ(n) = 0 unless 2^{k+1} divides n. Since N(a,b) = N(b,a), the same holds when b is odd.
+
+*Proof.* Write r_a(g) = #{x ∈ B : xᵃ = g} and R_b(g) = Σ_{y ∈ B, yᵇ = g} δ(y), so that #{y ∈ D : yᵇ = g} = (r_b(g) + R_b(g))/2.
+
+Step 1, reduction to Δ. Because a is odd, δ(x) = δ(x)ᵃ = δ(xᵃ). So x ∈ D exactly when g = xᵃ ∈ D, and
+
+  N_D = Σ_{g ∈ D} r_a(g)(r_b(g) + R_b(g))/2.
+
+- If b is odd, the same argument gives R_b(g) = δ(g) r_b(g). Then 2N_D/|B| − N_B/|B| = (1/|B|)(Σ_{g∈D} 2r_a r_b − Σ_{g∈B} r_a r_b) = (1/|B|) Σ_g δ(g) r_a(g) r_b(g) = (1/|B|) Σ_g r_a(g) R_b(g).
+- If b is even, then δ(yᵇ) = 1, so r_b and R_b vanish off D. Then 2N_D/|B| − N_B/|B| = (1/|B|)(Σ_{g∈D} r_a(r_b + R_b) − Σ_{g∈D} r_a r_b) = (1/|B|) Σ_g r_a(g) R_b(g).
+
+Since |D_n| = |B_n|/2 for n ≥ 1, in both cases the difference is (1/|B|) Σ_g r_a(g) R_b(g), which is Δ(n).
+
+Step 2, a product for Δ. Δ(n) is the same class sum as in the theorem of Result 1, with R_b in place of r_b, so it is enough to compute R_b on a class. A root y of g is built from blocks: d cycles of g of type (m, s) are merged into one cycle (dm, e) of y. The merge needs gcd(dm, b) = d and e·(b/d) ≡ s (mod 2), and each allowed e gives (d−1)!(2m)^{d−1} ways. The factor δ(y) multiplies (−1)^e over the cycles of y.
+- If b/d is even, then s must be 0 and e is free, so the two choices contribute (+1) + (−1) = 0. Such blocks drop out.
+- If b/d is odd, then e = s, and the block contributes (−1)^s.
+
+So R_b(g) = ∏_{(m,s)} P_{m,s}(c_{m,s}), where P_{m,s}(c) is the sum over set partitions of the c cycles of type (m,s) into blocks of sizes d with d | b, v₂(d) = k and gcd(dm,b) = d, each block weighted (d−1)!(2m)^{d−1}(−1)^s. Every block size is 2^k times an odd number, so P_{m,s}(c) = 0 unless 2^k | c, and then the number of blocks has the parity of c/2^k. Hence
+
+  P_{m,1}(c) = (−1)^{c/2^k} P_{m,0}(c).
+
+For a odd the a-th root counts do not depend on s: every merge has e = s and the same weight. Write A_m(c) for this common value.
+
+Step 3, parity. As in Result 1,
+
+  Δ(n) = [tⁿ] ∏_m F_m(t^{m2^k}) · F_m(−t^{m2^k}),  F_m(w) = Σ_j A_m(2^k j) P_{m,0}(2^k j) w^j / ((2m)^{2^k j} (2^k j)!).
+
+The two factors come from the types (m, +) and (m, −). Each product F_m(w)F_m(−w) is an even function of w, so it is a power series in t^{m·2^{k+1}}. Hence [tⁿ] = 0 unless 2^{k+1} | n. ∎
+
+**What the theorem does not give.** It is not an "if and only if". At some multiples of 2^{k+1}, Δ(n) is still 0. In the computed range (n ≤ 200, all 30 pairs) this happens only at small n:
+
+| (a,b) | n with Δ(n) = 0 although 2^{v₂(ab)+1} \| n |
+|---|---|
+| (3,3), (3,9), (9,9) | 2 |
+| (3,5), (5,5), (5,9) | 2, 4 |
+| (3,7), (5,7), (7,7), (7,9) | 2, 4, 6 |
+| (2,5), (2,7), (5,6), (5,10), (6,7), (7,10) | 4 |
+
+Every other multiple of 2^{v₂(ab)+1} up to 200 has Δ(n) ≠ 0. These small exceptions are not explained here.
+
+**Check.** [bd_difference.py](bd_difference.py) computes Δ(n) from the product in Step 3. That code was written separately from formula.py. Results ([check/bd_difference.txt](check/bd_difference.txt)):
+- Δ(n) equals the D_n minus B_n difference in the tables for all 30 pairs and 1 ≤ n ≤ 100. Those table values agree with brute force and GAP for n ≤ 8, and with the class sums for n ≤ 22.
+- Δ(n) = 0 whenever 2^{v₂(ab)+1} ∤ n, for n ≤ 200.
+
+**Literature (2026-12-13).** Adin–Hegedüs–Roichman ([arXiv:2312.08904](https://arxiv.org/abs/2312.08904), v3 2024-10-30, latest) is still the only paper found on root enumeration in types B and D. A recheck of arXiv for roots or power maps in hyperoctahedral, signed-permutation and type-D groups turned up nothing newer. The theorem above is an elementary consequence of the standard root-counting product and was not found stated anywhere. That only means it was not found, and it is not claimed to be new.
+
 ## Matches with the OEIS
 
 Snapshot: [oeis/oeisdata](https://github.com/oeis/oeisdata), shallow clone of 2026-12-13 (402,718 entries), with the matcher from the scouting run (8 consecutive terms, at least 6 distinct values, up to 4 leading terms dropped, seven transforms). Terms from n = 1 to 30 were matched.
@@ -85,7 +139,7 @@ Snapshot: [oeis/oeisdata](https://github.com/oeis/oeisdata), shallow clone of 20
 
 All 13 hits: the five x² = y² cases in the table above, A053529 (n!·p(n), the raw S_n x² = y² count), and the S_n cases already in the scouting run (A239837, A239838, A239839, A255515, A255516, A232207, A232219). No hit was to an entry outside these explanations. 527 sequences were not found in the snapshot; they are listed in [data/not_found.tsv](data/not_found.tsv), and all match details are in [data/match_results.json](data/match_results.json). "Not found" means not found in that snapshot by that matcher, as of 2026-12-13; it does not mean the sequence is new.
 
-**Within-family coincidence (checked, not proved).** For every pair with a or b odd, the normalized B_n and D_n counts agree except when n is a multiple of 2^{v₂(ab)+1} (for example x³ = y⁸: they differ exactly at n = 16, 32, 48, …), checked for all 30 such pairs and n ≤ 100. When a and b are both even they differ for every n ≥ 1. No proof was attempted; it is presumably a consequence of how the irreducible characters of B_n restrict to D_n (χ_{(λ,μ)} and χ_{(μ,λ)} restrict to the same character, and χ_{(λ,λ)} splits).
+**B_n versus D_n (proved 2026-12-13; see [Result 3](#result-3-when-the-b_n-and-d_n-counts-agree-proved)).** For every pair with a or b odd, the normalized B_n and D_n counts agree unless n is a multiple of 2^{v₂(ab)+1}. For example, for x³ = y⁸ they differ exactly at n = 16, 32, 48, …. When a and b are both even, they differ for every n with 1 ≤ n ≤ 100 (checked, not proved).
 
 ## Verification
 
@@ -114,7 +168,8 @@ Also: formula.py reproduces all 112 S_n and B_n sequences of the scouting run (w
 - **Proved** (short proofs above, standard material): the product formula for Z_r ≀ S_n and its group-ring version for A_n, D_n and G(r,p,n); integrality of N/|H|; N(2,2)/|H| = number of real classes; the five explanations of OEIS hits in the table of Result 2.
 - **Checked by four methods:** all 2640 values in the brute-force range above. **By two exact methods** (formula and class sums): n ≤ 45 for S and A, ≤ 22 for B and D, ≤ 14 for G3, ≤ 11 for G4.
 - **One method only:** the remaining terms up to n = 100 in data/, from formula.py. The formula is proved and the arithmetic is exact, but these values rest on one implementation.
-- **Checked, not proved:** the B_n / D_n agreement pattern.
+- **Proved:** for a or b odd, the normalized B_n and D_n counts agree unless 2^{v₂(ab)+1} divides n (Result 3).
+- **Checked, not proved:** that B_n and D_n differ for every n ≤ 100 when a and b are both even, and the list of small exceptional zeros of Δ(n) for n ≤ 200.
 - Nothing here is formally certified.
 
 ## Files

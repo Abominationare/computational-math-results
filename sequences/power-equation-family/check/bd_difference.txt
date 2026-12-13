@@ -1,0 +1,19 @@
+30 pairs with a or b odd: Delta from the product = D - B in the tables (n <= 100): True
+Delta(n) = 0 whenever 2^(v2(ab)+1) does not divide n, n <= 200: True
+pairs and n (multiples of 2^(v2(ab)+1)) where nevertheless Delta(n) = 0:
+  (2, 5) [4]
+  (2, 7) [4]
+  (3, 3) [2]
+  (3, 5) [2, 4]
+  (3, 7) [2, 4, 6]
+  (3, 9) [2]
+  (5, 5) [2, 4]
+  (5, 6) [4]
+  (5, 7) [2, 4, 6]
+  (5, 9) [2, 4]
+  (5, 10) [4]
+  (6, 7) [4]
+  (7, 7) [2, 4, 6]
+  (7, 9) [2, 4, 6]
+  (7, 10) [4]
+  (9, 9) [2]
