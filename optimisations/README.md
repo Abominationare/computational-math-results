@@ -2,7 +2,11 @@
 
 Constructions and numerical bounds (codes, packings, coverings, colourings, graphs, ...) for quantities that have a published best-known value.
 
-This folder is empty so far. Copy [`_template/README.md`](_template/README.md) into a new folder named after the problem (lowercase, hyphens, e.g. `optimisations/vdw-w-5-3/`) and fill it in.
+Results so far:
+
+- [vdw-w-15-3](vdw-w-15-3/): a 15-colouring of {1, …, 2816} with no monochromatic 3-term progression (computed 2026-12-13).
+
+To add one, copy [`_template/README.md`](_template/README.md) into a new folder named after the problem (lowercase, hyphens, e.g. `optimisations/vdw-w-5-3/`) and fill it in.
 
 ## What a result needs
 
