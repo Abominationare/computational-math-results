@@ -15,7 +15,7 @@ Last updated: 2026-12-13.
 | Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, W(15,3) |
 | [Results table](#results) | Only computed results that go beyond the published values they were compared with, as of the date checked | Cazenave spectral, W(15,3) |
 
-So a problem can have a catalogue row without a folder (for example the constant-weight code search, where no table value was exceeded), and a folder without a row in the results table (Erdős #848, where published certificates already cover a much larger range).
+So a problem can have a catalogue row without a folder (for example the constant-weight code and degree–diameter searches, where no table value was exceeded), and a folder without a row in the results table (Erdős #848, where published certificates already cover a much larger range).
 
 ## Results
 
@@ -43,7 +43,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 26 problems: 4 attempted (3 with folders here, plus constant-weight codes, where no table value was exceeded), 3 untried and 19 dropped.
+As of 2026-12-13 it holds 26 problems: 5 attempted (3 with folders here, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 2 untried and 19 dropped.
 
 ## Layout
 
