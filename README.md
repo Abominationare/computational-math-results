@@ -7,16 +7,25 @@ Last updated: 2026-12-13.
 > **Everything in this repository was generated and verified by AI, and has not been reviewed by a human.**
 > The searches, code, certificates and write-ups were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. Each result was checked by separately written AI code, as described in its folder. No human mathematician has reviewed any of it. Please treat every result as unreviewed, and check the verifier yourself before relying on it.
 
+## What goes where
+
+| Place | What it holds | Current contents |
+|---|---|---|
+| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 26 problems |
+| Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, W(15,3) |
+| [Results table](#results) | Only computed results that go beyond the published values they were compared with, as of the date checked | Cazenave spectral, W(15,3) |
+
+So a problem can have a catalogue row without a folder (for example the constant-weight code search, where no table value was exceeded), and a folder without a row in the results table (Erdős #848, where published certificates already cover a much larger range).
+
 ## Results
 
-Results are described by what was computed and how it compares with published values, with the date each comparison was checked. Published values change, so a comparison is only as current as its date.
+Results that go beyond the published values they were compared with. Each comparison has the date it was checked; published values change, so a comparison is only as current as its date.
 
 ### Conjectures
 
 | Problem | Folder | Computed | What was computed | Comparison with published results (checked on) |
 |---|---|---|---|---|
-| Cazenave's open spectral-graph inequalities 6(ii), 6(iii), 6(iv-b), 7 ([arXiv:2611.03879](https://arxiv.org/abs/2611.03879), §7) | [conjectures/cazenave-spectral](conjectures/cazenave-spectral/) | 2026-12-12 | No violation in all connected graphs with n ≤ 11 (about 1.02 billion), plus subcubic, sparse and blow-up families. Floating point, with 50-digit re-checks of the tightest cases, so no certificate | The paper reports n ≤ 9 (n ≤ 10 for Conj. 7) (2026-12-12) |
-| [Erdős #848](https://www.erdosproblems.com/848) (ab + 1 never squarefree) | [conjectures/erdos-848](conjectures/erdos-848/) | 2026-12-12 | Maximum equals the 7 (mod 25) count for all N ≤ 500,000. Certificate checked by two separate checkers for N ≤ 100,000 | Others report certificates to N ≈ 10⁹ and ≈ 4.29 × 10⁹, and several unrefereed proofs for all N (2026-12-13) |
+| Cazenave's open spectral-graph inequalities 6(ii), 6(iii), 6(iv-b), 7 ([arXiv:2611.03879](https://arxiv.org/abs/2611.03879), §7) | [conjectures/cazenave-spectral](conjectures/cazenave-spectral/) | 2026-12-12 | No violation in all connected graphs with n ≤ 11 (about 1.02 billion), plus subcubic, sparse and blow-up families. Floating point, with 50-digit re-checks of the tightest cases, so no certificate | The paper reports exhaustive checks for n ≤ 9 (n ≤ 10 for Conj. 7). n = 10 for 6(ii), 6(iii), 6(iv-b) and n = 11 for all four go past that (2026-12-12) |
 
 ### Optimisations
 
@@ -34,7 +43,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 26 problems: 4 attempted (3 with result folders here, plus constant-weight codes, where no table entry was exceeded), 3 untried and 19 dropped.
+As of 2026-12-13 it holds 26 problems: 4 attempted (3 with folders here, plus constant-weight codes, where no table value was exceeded), 3 untried and 19 dropped.
 
 ## Layout
 
@@ -56,9 +65,11 @@ Each problem folder has its own README with the statement and source, the dates,
 
 ## Adding a result
 
+- **Always:** add or update the problem's row in the [catalogue](catalogue/README.md), even if nothing was found.
+- **Only if something rerunnable was computed:** add a folder as below.
 - **Conjecture check or counterexample:** add `conjectures/<problem-name>/` and follow the pattern in [conjectures/README.md](conjectures/README.md).
 - **Optimisation:** copy [optimisations/_template](optimisations/_template/) to `optimisations/<problem-name>/`. It needs the published best value with its source and date, our construction in a file, and an independent verifier. See [optimisations/README.md](optimisations/README.md).
-- Add a row to the matching table above and update the problem's entry in the [catalogue](catalogue/README.md).
+- **Only if the result goes beyond the published value:** add a row to the matching results table above.
 - Describe results factually: what was computed and how it compares with the published value. Don't use labels such as "record", "world record" or "win".
 - Keep files in git small (a few MB). Put large certificates in a GitHub release and link them with their SHA-256.
 
