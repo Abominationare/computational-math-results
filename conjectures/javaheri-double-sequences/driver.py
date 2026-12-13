@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Parallel, checkpointed driver for search_sa.
 
+DS cases go to search_sa on even passes and to search (the depth-first search of search.c)
+on odd passes; DR, DH and DSH always go to search_sa.
+
 Works through groups in order of size (ORDERS below). For each order it first writes the
 Cayley tables with GAP (tables/<n>/<n>_<i>.txt, one file per group, export running a few
 orders ahead), then runs search_sa for every (group, property) not yet solved.
@@ -53,12 +56,17 @@ def main():
     ap.add_argument("--hi", type=int, default=255)
     ap.add_argument("--last", default="192,128", help="orders moved to the end, in this order")
     ap.add_argument("--passes", default="60,600,3600,100000")
+    ap.add_argument("--seed", type=int, default=None, help="base seed; default: from the clock, so a resumed run tries new random choices")
+    ap.add_argument("--retry-first", action="store_true",
+                    help="first retry, in random order, every case that an earlier run tried and did not solve")
+    ap.add_argument("--ds-search", default="./search", help="program for DS (the older DFS, search.c); others use ./search_sa")
     args = ap.parse_args()
     deadline = time.time() + args.hours * 3600
     last = [int(x) for x in args.last.split(",") if x]
     orders = [n for n in range(args.lo, args.hi + 1) if n not in last] + [n for n in last if args.lo <= n <= args.hi]
     passes = [float(x) for x in args.passes.split(",")]
     nr = nr_groups(orders)
+    base_seed = args.seed if args.seed is not None else int(time.time()) % 1000000
     os.makedirs("tables", exist_ok=True)
 
     solved = set()
@@ -94,8 +102,10 @@ def main():
         n, i, prop = job
         limit = min(passes[pidx], deadline - time.time())
         if limit < 5: return False
-        seed = 1000 * pidx + 1
-        p = subprocess.Popen(["./search_sa", f"tables/{n}/{n}_{i}.txt", str(n), str(i), prop, str(limit), str(seed)],
+        seed = base_seed + 1000 * pidx + 1
+        # DS: the annealing search on even passes, the DFS on odd passes; others: annealing
+        prog = args.ds_search if (prop == "DS" and pidx % 2 == 1) else "./search_sa"
+        p = subprocess.Popen([prog, f"tables/{n}/{n}_{i}.txt", str(n), str(i), prop, str(limit), str(seed)],
                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         running[p] = (n, i, prop, pidx, time.time(), limit)
         return True
@@ -122,6 +132,17 @@ def main():
         return done_any
 
     pending = [deque() for _ in passes]   # pending[k]: jobs waiting for pass k
+    queued = set()
+    if args.retry_first and os.path.exists("attempts.tsv"):
+        import random
+        tried = set()
+        for line in open("attempts.tsv"):
+            w = line.split("\t")
+            if len(w) >= 6: tried.add((int(w[0]), int(w[1]), w[2]))
+        retry = sorted(j for j in tried if j not in solved and j[0] in nr)
+        random.Random(base_seed).shuffle(retry)
+        pending[0].extend(retry); queued.update(retry)
+        status(f"retrying {len(retry)} earlier unsolved cases first, in random order")
     next_order = 0
     last_report = 0
     try:
@@ -133,7 +154,7 @@ def main():
                 n = orders[next_order]
                 for i in range(1, nr[n] + 1):
                     for prop in PROPS:
-                        if (n, i, prop) not in solved: pending[0].append((n, i, prop))
+                        if (n, i, prop) not in solved and (n, i, prop) not in queued: pending[0].append((n, i, prop))
                 next_order += 1
             while len(running) < args.workers:
                 k = next((k for k in range(len(passes)) if pending[k]), None)
