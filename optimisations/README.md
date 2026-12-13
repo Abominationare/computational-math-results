@@ -2,6 +2,8 @@
 
 Constructions and numerical bounds (codes, packings, coverings, colourings, graphs, ...) for quantities that have a published best-known value.
 
+A problem gets a folder here only when there is a construction and a verifier to store. Searches that stayed below the published values are recorded in the [catalogue](../catalogue/README.md) instead.
+
 Results so far:
 
 - [vdw-w-15-3](vdw-w-15-3/): a 15-colouring of {1, …, 2816} with no monochromatic 3-term progression (computed 2026-12-13).
@@ -13,4 +15,4 @@ To add one, copy [`_template/README.md`](_template/README.md) into a new folder 
 1. **The published best value with a source and a date.** Link where it was published (paper, table, OEIS entry, website) and give the date you checked it. Tables change often, so the date matters.
 2. **Our value, in a file.** The construction itself must be in the folder (coordinates, a set, a matrix, a graph in graph6, ...), not just the number.
 3. **An independent verifier.** A short program, written separately from the search code, that reads the construction and recomputes the value from scratch. Prefer exact arithmetic (integers, rationals) over floating point.
-4. **A factual comparison.** Say whether our value is larger than, equal to, or smaller than the published value, and by how much. Don't use labels such as "record", "world record" or "win". Results that fall short are worth recording too, so the next search can skip them.
+4. **A factual comparison.** Say whether our value is larger than, equal to, or smaller than the published value, and by how much. Don't use labels such as "record", "world record" or "win". Searches that fall short still get a catalogue row, so the next search can skip them.
