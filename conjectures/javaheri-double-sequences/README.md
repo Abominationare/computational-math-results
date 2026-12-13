@@ -70,6 +70,46 @@ $ python3 check_paper_examples.py
 D6 DS: passes ... D10 DSH: passes   (all 7 rows of the paper's Table 2 tried)
 ```
 
+## Orders 65 to 255: first run (partial)
+
+| Computed | Prior work checked |
+|---|---|
+| 2026-12-13 | 2026-12-13 |
+
+A 4-hour run on a desktop PC (Ryzen 9 9950X, 28 worker processes, WSL2 Ubuntu 24.04, gcc 13.3 `-O3 -march=native`, GAP 4.12.1 with SmallGrp 1.5.3) worked through orders 65 to 255, with orders 192 and 128 queued last. It did not finish: each (group, property) case got one try of at most 60 s, and the time ran out before any case got a second, longer try. Order 128 was not reached.
+
+| | Count |
+|---|---|
+| Sequences found | 3,996 (DS 498, DR 1,192, DH 1,158, DSH 1,148) |
+| Accepted by `verify.g` (GAP) | 3,996 of 3,996 |
+| Accepted by `verify_py.py` (Python) | 3,996 of 3,996 (1,420 group tables checked for the group axioms) |
+| Orders with all four properties found for every group | 38 orders, 70 groups: 65, 66, 67, 68, 69, 70, 71, 73, 74, 76, 77, 78, 79, 82, 83, 85, 86, 87, 89, 91, 92, 95, 97, 98, 99, 101, 103, 105, 106, 107, 109, 115, 119, 121, 123, 127, 137, 185 |
+
+So, for the 70 groups of those 38 orders, the four double properties are **certified** in the same sense as for orders 4 to 64 (stored sequences accepted by both verifiers; `CheckCoverage` run for each of these orders reports 0 missing). For every other order from 65 to 255 the run is incomplete: `certificates/coverage_65_255_run1.tsv` gives, per order, how many groups have a sequence for each property. A case that was not solved says nothing about the group; it only timed out.
+
+Of these 70 groups, 44 are abelian, where all four properties were already proved in general (see below). The other 26 are non-abelian: SmallGroup(66, 1–3), (68, 1), (68, 3), (68, 4), (70, 1–3), (74, 1), (76, 1), (76, 3), (78, 1–5), (82, 1), (86, 1), (92, 1), (92, 3), (98, 1), (98, 3), (98, 4), (105, 1) and (106, 1).
+
+The weak spot of the new search is the doubly sequenceable property (`DS`, the one with linear rather than cyclic quotients): only 498 of the sequences found are `DS`, and it often failed even for cyclic groups of prime order. The older depth-first search (`search.c`) found `DS` easily up to order 64, so a follow-up run should use both searches for `DS`.
+
+### The search: `search_sa.c`
+
+Simulated annealing on arrangements of the multiset (every element of A twice). A move swaps two positions; the cost counts derived values (quotients or products) that fall outside A or occur more than twice, and cost 0 is a valid sequence. Moves are biased towards positions next to a bad derived value (min-conflicts), and each restart runs 30·L² moves with the temperature falling from 0.6 to 0.05. On the cases where `search.c` had stalled it did better in a test with a 30 s limit: D₉₈ (`DS`, `DR`, `DH`, `DSH`), SmallGroup(90, 3) (`DS`, `DR`, `DH`, `DSH`) and SmallGroup(100, 1) (`DS`, `DH`, `DSH`) were all solved, and SmallGroup(100, 1) `DR` was not.
+
+`driver.py` runs it in parallel. It exports the Cayley table of each group with GAP (one file per group, `tables/<n>/<n>_<i>.txt`, same format as `export.g`), and appends each sequence to `certs.txt` as soon as it is found, so the run can be stopped and resumed without losing solved cases. `attempts.tsv` logs every try (`certificates/attempts_run1.tsv` for this run). `run_pc.sh HOURS WORKERS` starts it in tmux.
+
+### Verifying this run
+
+```
+$ gunzip -k certificates/certificates_65_255_run1.txt.gz
+$ python3 verify_py.py tables -- certificates/certificates_65_255_run1.txt
+3996 ok, 0 failed, 1420 group tables checked for group axioms
+$ gap -q    # Read("verify.g"); VerifyFile(...); CheckCoverage(..., n, n) for each complete order
+certificates_65_255_run1.txt: 3996 ok, 0 failed
+coverage n..n: ..., 0 missing        (all 38 complete orders)
+```
+
+`verify_py.py` now also accepts a directory of per-group table files, and checks associativity with NumPy when it is installed (all n³ triples, as before). Both verifiers rejected all 40 of 40 corrupted certificates (two unequal entries swapped) drawn from this run.
+
 ## Files
 
 | File | Purpose |
@@ -82,10 +122,15 @@ D6 DS: passes ... D10 DSH: passes   (all 7 rows of the paper's Table 2 tried)
 | `verify_py.py` | Python verifier, including group-axiom checks of the tables |
 | `check_paper_examples.py` | Applies our tests to rows of the paper's Table 2 |
 | `run_all.sh` | Reruns export, search and both verifiers |
+| `search_sa.c` | Annealing search used for orders 65 to 255 |
+| `driver.py`, `run_pc.sh` | Parallel, checkpointed runner for `search_sa.c`, and its tmux launcher |
+| `certificates/certificates_65_255_run1.txt.gz` | The 3,996 sequences of the first order-65-to-255 run, same line format. SHA-256 of the unzipped file `c2a0329666a9bd8c4684e857d55fbb0b9f5fe9fa4f87090ad259f2dc6e9f1372` |
+| `certificates/coverage_65_255_run1.tsv` | Per order: number of groups, sequences found for each property, and whether the order is complete |
+| `certificates/attempts_run1.tsv` | Every try of that run: order, id, property, pass, seconds, result |
 
 ## Limitations
 
 - The indices refer to `AsSSortedList` of SmallGroup(n, i) in GAP 4.12.1 / SmallGrp 1.5.3. Another version could in principle order the elements differently; the readable file and `verify.g` would then show the mismatch.
 - Completeness of the list of groups relies on the SmallGroups library, which is the standard source for groups of these orders.
 - Both verifiers implement our reading of Definition 1.1. The check against the paper's own examples supports that reading, but a reader should confirm it.
-- We also tried a few groups of order 90 to 100 with the same search and 100 s per job. It stalled on D₉₈ (`DR`, `DH`, `DSH`) and on SmallGroup(90,3) (`DS`, `DH`). This says nothing about those groups; the simple search just does not scale there. Orders 65 to 100 are not covered.
+- We also tried a few groups of order 90 to 100 with the same search and 100 s per job. It stalled on D₉₈ (`DR`, `DH`, `DSH`) and on SmallGroup(90,3) (`DS`, `DH`). This says nothing about those groups; the simple search just does not scale there. Orders 65 to 255 are only partly covered; see the section above.
