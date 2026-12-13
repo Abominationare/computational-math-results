@@ -4,7 +4,7 @@ Computer checks of open conjectures: exhaustive verification up to some size, st
 
 A problem gets a folder here only when something rerunnable was computed. Problems that were only scouted or dropped are listed in the [catalogue](../catalogue/README.md) instead.
 
-Each problem gets its own folder with a README that states the conjecture with a source, the dates (when it was computed and when prior work was checked), what was checked, the result, how it was verified independently, prior work, and limitations. See [`cazenave-spectral/`](cazenave-spectral/) or [`erdos-848/`](erdos-848/) for examples.
+Each problem gets its own folder with a README that states the conjecture with a source, the dates (when it was computed and when prior work was checked), what was checked, the result, how it was verified independently, prior work, and limitations. See [`cazenave-spectral/`](cazenave-spectral/), [`erdos-848/`](erdos-848/) or [`javaheri-k-frames/`](javaheri-k-frames/) for examples.
 
 Describe the result with one of these, plus the range covered:
 
