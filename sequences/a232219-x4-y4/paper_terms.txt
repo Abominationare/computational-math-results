@@ -1,0 +1,15 @@
+# S^(4)_[4](n), n = 1..13, as printed in Ben Geloun & Ramgoolam, arXiv:1307.6490v1, Appendix B (eq. after (B.s44))
+# identical to the DATA field of OEIS A232219 (checked 2026-12-13)
+1 1
+2 2
+3 3
+4 11
+5 27
+6 93
+7 233
+8 978
+9 3156
+10 13280
+11 44476
+12 205611
+13 796091
