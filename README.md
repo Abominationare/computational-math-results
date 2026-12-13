@@ -11,9 +11,9 @@ Last updated: 2026-12-13.
 
 | Place | What it holds | Current contents |
 |---|---|---|
-| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 46 entries |
-| Problem folders (`conjectures/`, `optimisations/`, `sequences/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri double sequences, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24, OEIS scouting of four sequence families, A232219 and x⁴ = y⁴, xᵃ = yᵇ in six permutation groups |
-| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 17 entries |
+| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 47 entries |
+| Problem folders (`conjectures/`, `optimisations/`, `sequences/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri double sequences, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24, OEIS scouting of four sequence families, A232219 and x⁴ = y⁴, xᵃ = yᵇ in six permutation groups, words avoiding twisted repeats |
+| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 18 entries |
 
 The results log is a personal record of work done. It is not a list of new results: most entries are below or equal to published values, and an entry that is above a published value only says so as of the date checked.
 
@@ -23,6 +23,7 @@ Everything this project computed, newest first. "Compared with published" gives 
 
 | Computed | Problem | Folder | What was computed | Compared with published (checked on) |
 |---|---|---|---|---|
+| 2026-12-13 | Words avoiding x·σ(x), \|x\| ≥ m, for reversed twists σ(x) = π(xᴿ) and letterwise twists σ(x) = π(x) (follow-up to the words row below) | [sequences/twisted-repeat-words](sequences/twisted-repeat-words/) | Reversed twists: 41 settings (k = 2–6) with proved rational generating functions, recurrences and growth rates (automaton plus exact recurrence check); proved that an involution π gives the plain-reversal counts; conjectured closed forms for reversal with m = 2, 3 and all k (proved for k ≤ 6). Ternary transposition twist with m = 1 proved equal to self-avoiding walks on the ladder. Letterwise twists: 13 tables to n = 22–62 (antisquares to n = 41 and 36), checked by a second program on the lower range, with proved upper bounds on the growth rates | OEIS snapshot 2026-12-13: all settings with m ≥ 2 not found except binary reversal m = 2 (A245989, explained by the proved recurrence); the ladder case is A038577 (Zeilberger 1995 formula agrees). No count tables for these settings found in arXiv:1911.11704, 1911.12464, 1904.09157, 2209.09223 (checked 2026-12-13) |
 | 2026-12-13 | B_n versus D_n for xᵃ = yᵇ: the both-even case and the small extra agreements | [sequences/power-equation-family](sequences/power-equation-family/) | Proved that the extra agreements happen when n is below the least prime factor of an odd exponent; for n ≤ 200 this accounts for all of them. Both exponents even: the difference is nonzero for all 15 pairs and n ≤ 200 (checked), proved only for x² = y² (a class-count argument). The difference changes sign for x¹⁰ = y¹⁰ at n = 20 | No statement found in the literature (arXiv:2312.08904 v3, checked 2026-12-13) |
 | 2026-12-13 | B_n versus D_n counts of pairs with xᵃ = yᵇ (pattern from the row below) | [sequences/power-equation-family](sequences/power-equation-family/) | Proof that for a or b odd, N_D/\|D_n\| = N_B/\|B_n\| unless 2^{v₂(ab)+1} divides n, via an explicit product for the difference. That product is checked against the tables for all 30 pairs, n ≤ 100, and the vanishing for n ≤ 200. Not an "if and only if": 16 pairs have extra zeros at small n | No statement found in the literature (arXiv:2312.08904 v3, rechecked 2026-12-13) or in the OEIS snapshot of 2026-12-13 |
 | 2026-12-13 | Pairs (x, y) with xᵃ = yᵇ in S_n, A_n, B_n, D_n, Z₃ ≀ S_n, Z₄ ≀ S_n, 2 ≤ a ≤ b ≤ 10 | [sequences/power-equation-family](sequences/power-equation-family/) | Proved product formula over cycle types for Z_r ≀ S_n and its subgroups; 540 sequences (raw and divided by the group order) to n = 100. Formula, class sums, brute force and GAP character tables agree on 2,640 values (n ≤ 6–10); formula and class sums on 8,745 (n ≤ 11–45). Proved: N(2,2)/\|H\| is the number of real classes | OEIS snapshot 2026-12-13: 527 of 540 not found; the 13 hits are the known S_n entries and the x² = y² real-class counts (A000041, A053529, A000712, A234254, A002513, A029863), each explained in the folder. Literature checked 2026-12-13 (arXiv:2312.08904 v3, 1907.00548, 2611.38356 v2): no pair-count tables found |
@@ -51,7 +52,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 46 entries: 13 attempted (11 with folders here, six of them sequence rows that point to three sequences folders, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
+As of 2026-12-13 it holds 47 entries: 14 attempted (12 with folders here, seven of them sequence rows that point to four sequences folders, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 4 untried and 29 dropped.
 
 ## Layout
 
@@ -66,6 +67,7 @@ sequences/        counting sequences compared against the OEIS
   a232219-x4-y4/
   oeis-scouting-2026-12/
   power-equation-family/
+  twisted-repeat-words/
 optimisations/    constructions compared against published best-known values
   vdw-w-15-3/
   vdw-w-r-3-products/

@@ -1,0 +1,2 @@
+ladder SAW counts n <= 30: agree
+closed form on all 45 table terms: agree
