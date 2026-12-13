@@ -15,7 +15,16 @@ for cf in certfiles:
         certs.append((int(w[1]), int(w[2]), w[3], int(w[4]), list(map(int, w[5:]))))
         need.add((int(w[1]), int(w[2])))
 tables = {}
-for tf in tabfiles:
+import os, glob
+expanded = []
+for tf in tabfiles:   # a table file, or a directory tree of per-group files <n>_<i>.txt
+    if os.path.isdir(tf):
+        for path in sorted(glob.glob(os.path.join(tf, '**', '*_*.txt'), recursive=True)):
+            b = os.path.basename(path)[:-4].split('_')
+            if len(b) == 2 and b[0].isdigit() and b[1].isdigit() and (int(b[0]), int(b[1])) in need:
+                expanded.append(path)
+    else: expanded.append(tf)
+for tf in expanded:
     with open(tf) as f:
         while True:
             h = f.readline().split()
@@ -28,7 +37,13 @@ def check_group(T):
     assert len(e) == 1, 'identity'; e = e[0]
     assert all(sorted(r) == list(range(n)) for r in T), 'latin rows'
     assert all(sorted(T[a][b] for a in range(n)) == list(range(n)) for b in range(n)), 'latin cols'
-    assert all(T[T[a][b]][c] == T[a][T[b][c]] for a in range(n) for b in range(n) for c in range(n)), 'assoc'
+    try:
+        import numpy as np
+        M = np.array(T, dtype=np.int32)
+        # (ab)c = M[M[a,b], c] and a(bc) = M[a, M[b,c]], all triples at once
+        assert np.array_equal(M[M, :], M[:, M]), 'assoc'
+    except ImportError:
+        assert all(T[T[a][b]][c] == T[a][T[b][c]] for a in range(n) for b in range(n) for c in range(n)), 'assoc'
     inv = [next(b for b in range(n) if T[a][b] == e) for a in range(n)]
     return e, inv
 ok = bad = 0
