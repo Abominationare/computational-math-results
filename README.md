@@ -11,9 +11,9 @@ Last updated: 2026-12-13.
 
 | Place | What it holds | Current contents |
 |---|---|---|
-| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 26 problems |
-| Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, W(15,3), W(r,3) for 18 ≤ r ≤ 24 |
-| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 6 entries |
+| [Catalogue](catalogue/README.md) | Every problem we have looked at, including dead ends: a dated row with what was done and why we stopped, so no work is repeated | 40 entries |
+| Problem folders (`conjectures/`, `optimisations/`) | Only problems where something was computed that someone else can rerun: a search, a certificate or a construction, with an independent checker | Cazenave spectral, Erdős #848, Javaheri k-frames, W(15,3), W(r,3) for 18 ≤ r ≤ 24 |
+| [Results log](#results-log) | Every computation we ran, whatever came out: the date, what was computed, the published value it was compared with (source and date checked), and whether ours is below, equal to or above it | 7 entries |
 
 The results log is a personal record of work done. It is not a list of new results: most entries are below or equal to published values, and an entry that is above a published value only says so as of the date checked.
 
@@ -23,6 +23,7 @@ Everything this project computed, newest first. "Compared with published" gives 
 
 | Computed | Problem | Folder | What was computed | Compared with published (checked on) |
 |---|---|---|---|---|
+| 2026-12-13 | Javaheri's k-frames, Conjecture 4.10 of [arXiv:2208.14334](https://arxiv.org/abs/2208.14334) v5 | [conjectures/javaheri-k-frames](conjectures/javaheri-k-frames/) | k-frames (circular sequences of length 2ᵏ⁺² in (Z₂)ᵏ with conditions (F1)–(F4)) for every k from 1 to 11, by the doubling plus F₂ linear-system method the paper describes. Each stored frame is accepted by a separately written checker, so existence for these k is certified by a rerunnable finite check | The paper states frames exist for k ≤ 6 (Prop. 4.9, v5, 2026-11-09); k ≤ 6 here reproduces that, and k = 7 to 11 is beyond the range stated there. No later work found on arXiv, GitHub or Zenodo (2026-12-13) |
 | 2026-12-13 | van der Waerden numbers W(r,3), 18 ≤ r ≤ 24, lower bounds | [optimisations/vdw-w-r-3-products](optimisations/vdw-w-r-3-products/) | Z₃ products of colourings posted by Lodha and Ding, then tabu extension. Colourings with no monochromatic 3-term progression of lengths 6987 (r = 18), 7060 (19), 7245 (20), 8151 (21), 8248 (22), 12280 (23), 12416 (24). Two separate checkers. A SAT search over periodic cell colourings found nothing longer | r = 18, 21: equal to the published 6987 and 8151. r = 19, 20, 22: above the values 6987, 7188 and 8151 that the published tables give by the tripling rule (Lodha, Zenodo, 2026-12-11), by 73, 57 and 97. r = 23, 24: 5 above 12275 (Schubr, Zenodo, 2026-12-11) and 12411 (tripling of Lodha's 16-colouring). The values for r ≥ 18 are corollaries in those sources, not search targets (2026-12-13) |
 | 2026-12-13 | van der Waerden number W(15,3), lower bound | [optimisations/vdw-w-15-3](optimisations/vdw-w-15-3/) | A 15-colouring of {1, …, 2816} with no monochromatic 3-term progression: Z₃ product of Baur's W(10,3) > 938 colouring, plus 2 positions by tabu search. Two separate checkers | Below published values: 2820 follows from Amaru's 10-colouring (Zenodo, 2026-11-25; noted in [arXiv:2611.41715](https://arxiv.org/abs/2611.41715) v2), and W(15,3) > 4091 was posted by Ding (Zenodo, 2026-12-10). First compared only with the 2776 of arXiv:2611.41715 v1, which was out of date (2026-12-13) |
 | 2026-12-13 | Degree–diameter problem, largest graphs N(Δ, D) | none (notes in the [catalogue](catalogue/README.md)) | Search for larger 4-regular route-chart controllers; best found had 144 vertices | Below the 169 to 181 needed to improve entries of the [Comellas table](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html) (last changed 2026-12-11); no entry exceeded (2026-12-13) |
@@ -40,7 +41,7 @@ Terms used in the result folders:
 
 The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
 
-As of 2026-12-13 it holds 26 problems: 5 attempted (3 with folders here, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 2 untried and 19 dropped.
+As of 2026-12-13 it holds 40 entries: 6 attempted (4 with folders here, plus constant-weight codes and the degree–diameter table, where no table value was exceeded), 5 untried and 29 dropped.
 
 ## Layout
 
@@ -49,6 +50,7 @@ catalogue/        every scouted problem, with status and dates
 conjectures/      checks of conjectures and counterexample searches
   cazenave-spectral/
   erdos-848/
+  javaheri-k-frames/
 optimisations/    constructions compared against published best-known values
   vdw-w-15-3/
   vdw-w-r-3-products/
