@@ -2,10 +2,14 @@
 
 Computer searches on open math problems: conjecture checks, counterexample searches, and constructions compared against published bounds.
 
+Last updated: 2026-12-13.
+
 > **Everything in this repository was generated and verified by AI, and has not been reviewed by a human.**
 > The searches, code, certificates and write-ups were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. Each result was checked by separately written AI code, as described in its folder. No human mathematician has reviewed any of it. Please treat every result as unreviewed, and check the verifier yourself before relying on it.
 
 ## Results
+
+Results are described by what was computed and how it compares with published values, with the date each comparison was checked. Published values change, so a comparison is only as current as its date.
 
 | Problem | Folder | Computed | What was computed | Comparison with published results (checked on) |
 |---|---|---|---|---|
@@ -18,7 +22,11 @@ Terms used in the result folders:
 - **Checked**: a search found no violation, but there is no certificate.
 - **Counterexample**: a stored object that violates the statement, with a separate checker.
 
-Every problem we have looked at, including those we dropped, is listed with dates in the [catalogue](catalogue/README.md).
+## Catalogue
+
+The [catalogue](catalogue/README.md) lists every problem this project has scouted, so the repository also records what has already been looked at and ruled out. Each entry gives a status (untried, attempted, or dropped with the reason), the date it was scouted or computed, the best published result with its source, and the date that result was checked. Entries go stale, so re-check the literature before starting on one.
+
+As of 2026-12-13 it holds 26 problems: 2 with results in this repository, 2 in progress, 3 untried and 19 dropped.
 
 ## Layout
 
@@ -31,7 +39,11 @@ optimisations/    constructions compared against published best-known values
   _template/      copy this for a new optimisation result
 ```
 
-Each problem folder has its own README with the statement and source, the dates, what was searched, the result, how it was verified, prior work, and limitations.
+- **conjectures/** holds checks of open conjectures: exhaustive or structured searches, finite-range certificates, and counterexamples if any are found.
+- **optimisations/** holds constructions for quantities with a published best-known value (codes, colourings, graphs and so on), each compared with that value. It is empty so far.
+- **catalogue/** is the dated list of every scouted problem.
+
+Each problem folder has its own README with the statement and source, the dates, what was searched, the result, how it was verified independently, prior work, and limitations.
 
 ## Adding a result
 
