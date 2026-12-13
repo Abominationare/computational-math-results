@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#define MX 160
+#define MX 260
 static int n, T[MX][MX], INV[MX], L, prop, inA[MX];
 static int seq[2*MX], ce[MX], cd[MX];
 static unsigned long long rs;
