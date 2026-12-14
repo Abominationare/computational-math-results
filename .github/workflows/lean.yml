@@ -1,0 +1,24 @@
+# AI-generated. Builds the Lean 4 formalisations in lean/ on every push and pull request.
+# The build fails if any proof is missing or broken, if a statement check (#guard) disagrees
+# with the repository tables, or if a main theorem uses an axiom other than propext,
+# Classical.choice and Quot.sound (see lean/CmrLean/Axioms.lean).
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: No sorry, admit, native_decide or added axioms in the sources
+        run: |
+          if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*axiom\b' lean/CmrLean lean/CmrLean.lean; then
+            echo "Forbidden keyword found"; exit 1
+          fi
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean

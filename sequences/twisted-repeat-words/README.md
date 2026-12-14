@@ -16,9 +16,9 @@ Fix an alphabet {0, …, k−1}, a minimum length m and a twist σ. Count the wo
 | Part | What is shown | Status |
 |---|---|---|
 | All reversed twists, k = 2..4, m ≤ 4 (k = 2 also m = 5; reversal for k = 5, 6, m = 2, 3) | Exact rational generating function, recurrence, growth rate (41 settings, 31 of them with m ≥ 2) | **Proved** (computer proof: finite automaton plus an exact recurrence check, see below) |
-| Reversed twist with π an involution | Same counts as plain reversal | **Proved** (short bijection, below) |
+| Reversed twist with π an involution | Same counts as plain reversal | **Proved** (short bijection, below), and machine-checked in Lean 4 (2026-12-14, [lean/](../../lean/README.md)) |
 | Reversal, m = 2 and m = 3, general k | Closed forms for the denominator | Proved for each k = 2..6; **conjectured** for all k |
-| Transposition (0 1) on 3 letters, m = 1 | Equal to self-avoiding walks on the ladder Z × {0, 1}, [A038577](https://oeis.org/A038577) | **Proved** (bijection, below); also checked to n = 44 |
+| Transposition (0 1) on 3 letters, m = 1 | Equal to self-avoiding walks on the ladder Z × {0, 1}, [A038577](https://oeis.org/A038577) | **Proved** (bijection, below), and machine-checked in Lean 4 (2026-12-14, [lean/](../../lean/README.md)); also checked to n = 44 |
 | Letterwise twists, 13 settings | Tables to n = 22–62, certified upper bounds on the growth rate | Counts **checked** by two independent programs; bounds **proved** by an exact eigenvector inequality; no recurrence found |
 
 All reversed and letterwise sequences of this folder with m ≥ 2 were **not found in the OEIS** snapshot of 2026-12-13, apart from the cases listed under "OEIS comparison". That is a statement about the snapshot only.
@@ -116,7 +116,7 @@ Full tables: [data/tables/](data/tables/) (`runs_<k>_<m>_<π>.txt`, terms from n
 | Ladder | `runs.c` | Direct enumeration of self-avoiding walks (`code/ladder.py`) to n = 30; Zeilberger's closed form for all 45 terms | Agree |
 | Earlier scouting tables | | `../oeis-scouting-2026-12/words/words.c` | The 25 settings in common agree on the whole scouting range (`code/compare_scouting.py`) |
 
-So: the generating functions and recurrences of section 1, the involution statement and the ladder identity are **proved** (section 1 by computer, the others by the arguments given); the growth upper bounds in section 3 are **proved** by an exact inequality; the terms in section 3 beyond the method-2 ranges rest on one program and are **checked**, not proved.
+So: the generating functions and recurrences of section 1, the involution statement and the ladder identity are **proved** (the nesting lemma, the involution statement and the ladder identity are also machine-checked in Lean 4, AI-written, see [lean/](../../lean/README.md); the automaton proofs are not) (section 1 by computer, the others by the arguments given); the growth upper bounds in section 3 are **proved** by an exact inequality; the terms in section 3 beyond the method-2 ranges rest on one program and are **checked**, not proved.
 
 ## OEIS comparison (snapshot 2026-12-13)
 
