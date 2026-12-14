@@ -137,6 +137,8 @@ For n ≤ 200, this rule predicts exactly the extra zeros listed in the table ab
 - Δ(n) equals the D_n minus B_n difference in the tables for all 30 pairs and 1 ≤ n ≤ 100. Those table values agree with brute force and GAP for n ≤ 8, and with the class sums for n ≤ 22.
 - Δ(n) = 0 whenever 2^{v₂(ab)+1} ∤ n, for n ≤ 200.
 
+**Lean (2026-12-14).** Part of this theorem is machine-checked in Lean 4 + Mathlib: Step 1, and the case n odd (all b), which is the whole theorem when a and b are both odd. The Lean proof of the odd-n case uses the central sign swap instead of the product. The case b even, n even is not formalised. Details: [lean/README.md](../../lean/README.md).
+
 **Literature (2026-12-13).** Adin–Hegedüs–Roichman ([arXiv:2312.08904](https://arxiv.org/abs/2312.08904), v3 2024-10-30, latest) is still the only paper found on root enumeration in types B and D. A recheck of arXiv for roots or power maps in hyperoctahedral, signed-permutation and type-D groups turned up nothing newer. The theorem above is an elementary consequence of the standard root-counting product and was not found stated anywhere. That only means it was not found, and it is not claimed to be new.
 
 ## Matches with the OEIS
@@ -186,7 +188,7 @@ Also: formula.py reproduces all 112 S_n and B_n sequences of the scouting run (w
 - **Proved:** for a or b odd, the normalized B_n and D_n counts agree unless 2^{v₂(ab)+1} divides n (Result 3).
 - **Proved:** the small extra zeros, that is Δ(n) = 0 when n < p(a) for an odd exponent a, and that Δ(n) < 0 for x² = y² and every n ≥ 1.
 - **Checked, not proved:** that B_n and D_n differ for every n ≤ 200 when a and b are both even (except for x² = y², where it is proved), and that the vanishing rule above accounts for all zeros of Δ(n) with n ≤ 200.
-- Nothing here is formally certified.
+- **Machine-checked in Lean 4 (2026-12-14, AI-written, see [lean/](../../lean/README.md)):** Step 1 of the Result 3 proof, and N_D/\|D_n\| = N_B/\|B_n\| for a odd and n odd. That covers Result 3 completely when a and b are both odd, and its odd-n part when b is even. The rest of Result 3 (b even, n even), Results 1 and 2, and the other proofs here are not formally certified.
 
 ## Files
 
