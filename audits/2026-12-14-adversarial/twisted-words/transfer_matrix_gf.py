@@ -4,7 +4,7 @@ import numpy as np
 from fractions import Fraction
 import os as _os
 ROOT=_os.environ.get('REPO_ROOT') or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..'))
-J=json.load(open(ROOT+'/sequences/twisted-repeat-words/data/regular_results.json'))
+J=json.load(open(ROOT+'/words-and-codes/twisted-repeat-words/data/regular_results.json'))
 def poly(s):
     # parse polynomials like "1 - x - x^3" or "x + 1" with integer coeffs
     s=s.replace(' ','').replace('**','^')

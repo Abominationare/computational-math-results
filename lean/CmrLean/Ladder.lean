@@ -3,7 +3,7 @@ AI-generated and AI-verified (machine-checked by Lean 4 + Mathlib).
 
 # Ternary words avoiding `x · π(x)` with `π = (0 1)` are self-avoiding walks on the ladder
 
-Repository result: `sequences/twisted-repeat-words/README.md`, section 2 (OEIS A038577).
+Repository result: `words-and-codes/twisted-repeat-words/README.md`, section 2 (OEIS A038577).
 
 Read a word over `{0, 1, 2}` as a walk on the ladder `ℤ × ZMod 2` starting at the origin:
 `0` is a step right, `1` a step left, `2` a step to the other row.

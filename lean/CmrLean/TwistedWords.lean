@@ -3,7 +3,7 @@ AI-generated and AI-verified (machine-checked by Lean 4 + Mathlib).
 
 # Words avoiding a block followed by a twisted copy
 
-Repository result: `sequences/twisted-repeat-words/README.md`, section 1.
+Repository result: `words-and-codes/twisted-repeat-words/README.md`, section 1.
 
 A word `w` *contains a twisted repeat* `x · σ(x)` of length at least `m` if some factor
 (contiguous block) of `w` has the form `x ++ σ x` with `|x| ≥ m`. For a reversed twist

@@ -17,7 +17,7 @@ def count(k,perm,m,N):
             if not bad(): go()
             w.pop()
     go(); return cnt
-T=ROOT+'/sequences/twisted-repeat-words/data/tables/'
+T=ROOT+'/words-and-codes/twisted-repeat-words/data/tables/'
 specs=[(2,(1,0),3,24),(2,(1,0),4,24),(3,(1,2,0),1,30),(3,(0,1,2),2,13),(3,(1,0,2),2,13),(3,(1,2,0),2,13),(3,(0,1,2),3,13),(3,(1,0,2),1,26)]
 for k,perm,m,N in specs:
     c=count(k,list(perm),m,N)

@@ -2,7 +2,7 @@
 import sys, numpy as np
 import os as _os
 ROOT=_os.environ.get('REPO_ROOT') or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..'))
-sys.path.insert(0, ROOT+'/sequences/twisted-repeat-words/code')
+sys.path.insert(0, ROOT+'/words-and-codes/twisted-repeat-words/code')
 from autom import patterns, minimal_patterns, ac_dfa, minimise
 k, m, M = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]); perm = tuple(map(int, sys.argv[4].split(',')))
 pats = minimal_patterns(patterns(k, (False, perm), m, M)) if M <= 7 else None
