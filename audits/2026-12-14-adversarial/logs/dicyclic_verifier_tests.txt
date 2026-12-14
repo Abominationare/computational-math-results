@@ -1,0 +1,5 @@
+certificates for m <= 21 rebuilt identically
+good.txt: 10 ok, 0 failed
+bad.txt: 10 ok, 41 failed
+10 ok, 0 failed, 10 group tables checked for group axioms
+10 ok, 41 failed, 11 group tables checked for group axioms
