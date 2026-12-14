@@ -21,6 +21,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 
 namespace CmrLean.Dicyclic
 
@@ -305,18 +306,22 @@ def proj : QuaternionGroup m →* DihedralGroup m where
   toFun
     | a i => r (ZMod.castHom (dvd_mul_left m 2) (ZMod m) i)
     | xa i => sr (ZMod.castHom (dvd_mul_left m 2) (ZMod m) i)
-  map_one' := by simp [QuaternionGroup.one_def, DihedralGroup.one_def]
+  map_one' := by
+    show r (ZMod.castHom (dvd_mul_left m 2) (ZMod m) 0) = r 0
+    rw [map_zero]
   map_mul' := by
     rintro (i | i) (j | j) <;>
-      simp [a_mul_a, a_mul_xa, xa_mul_a, xa_mul_xa, r_mul_r, r_mul_sr, sr_mul_r, sr_mul_sr]
+      simp only [a_mul_a, a_mul_xa, xa_mul_a, xa_mul_xa, r_mul_r, r_mul_sr, sr_mul_r, sr_mul_sr,
+        map_add, map_sub, map_natCast, ZMod.natCast_self, zero_add]
 
 /-- χ(aⁱ) = 1, χ(xa i) = -1 (the paper's χ(a) = 0, χ(b) = 1, written in {±1}). -/
 def chi : QuaternionGroup m →* ℤˣ where
   toFun
     | a _ => 1
     | xa _ => -1
-  map_one' := by simp [QuaternionGroup.one_def]
-  map_mul' := by rintro (i | i) (j | j) <;> simp [a_mul_a, a_mul_xa, xa_mul_a, xa_mul_xa]
+  map_one' := rfl
+  map_mul' := by
+    rintro (i | i) (j | j) <;> simp only [a_mul_a, a_mul_xa, xa_mul_a, xa_mul_xa] <;> decide
 
 /-- The lifted quotients c₁, …, c_{2m-1}. -/
 def stepList : List (QuaternionGroup m) := (List.range (2 * m - 1)).map (step m)
@@ -329,24 +334,294 @@ def seqProducts : List (QuaternionGroup m) := beta m ++ ((beta m).map (zDic m * 
 
 variable {m}
 
+@[simp] theorem cast_ofNat_two_mul (k : ℕ) [k.AtLeastTwo] :
+    (ZMod.cast (OfNat.ofNat k : ZMod (2 * m)) : ZMod m) = (OfNat.ofNat k : ZMod m) := by
+  have := ZMod.cast_natCast (R := ZMod m) (dvd_mul_left m 2) (OfNat.ofNat k)
+  simpa only [Nat.cast_ofNat] using this
+
+theorem proj_a_int (e : ℤ) : proj m (a (e : ZMod (2 * m))) = r (e : ZMod m) := by
+  show r (ZMod.castHom _ _ _) = _
+  rw [map_intCast]
+
+theorem proj_xa_int (e : ℤ) : proj m (xa (e : ZMod (2 * m))) = sr (e : ZMod m) := by
+  show sr (ZMod.castHom _ _ _) = _
+  rw [map_intCast]
+
 theorem proj_step (j : ℕ) : proj m (step m j) = (walk m j)⁻¹ * walk m (j + 1) := by
   rcases (by omega : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3) with h | h | h | h
   · have h1 : (j + 1) % 4 = 1 := by omega
     have h2 : (j + 1) / 4 = j / 4 := by omega
-    simp [step, walk, stepExp, walkExp, h, h1, h2, proj, r_mul_sr]
+    simp only [step, walk, stepExp, walkExp, h, h1, h2, Nat.reduceEqDiff, true_or, or_true,
+      false_or, or_false, ↓reduceIte]
+    simp only [proj_a_int, proj_xa_int]
+    simp [inv_r, r_mul_sr]
+    push_cast
     ring
   · have h1 : (j + 1) % 4 = 2 := by omega
     have h2 : (j + 1) / 4 = j / 4 := by omega
-    simp [step, walk, stepExp, walkExp, h, h1, h2, proj, sr_mul_sr]
+    simp only [step, walk, stepExp, walkExp, h, h1, h2, Nat.reduceEqDiff, true_or, or_true,
+      false_or, or_false, ↓reduceIte]
+    simp only [proj_a_int, proj_xa_int]
+    simp [inv_r, sr_mul_sr]
+    push_cast
     ring
   · have h1 : (j + 1) % 4 = 3 := by omega
     have h2 : (j + 1) / 4 = j / 4 := by omega
-    simp [step, walk, stepExp, walkExp, h, h1, h2, proj, sr_mul_r]
+    simp only [step, walk, stepExp, walkExp, h, h1, h2, Nat.reduceEqDiff, true_or, or_true,
+      false_or, or_false, ↓reduceIte]
+    simp only [proj_a_int, proj_xa_int]
+    simp [inv_r, sr_mul_r]
+    push_cast
     ring
   · have h1 : (j + 1) % 4 = 0 := by omega
     have h2 : (j + 1) / 4 = j / 4 + 1 := by omega
-    simp [step, walk, stepExp, walkExp, h, h1, h2, proj, r_mul_r]
+    simp only [step, walk, stepExp, walkExp, h, h1, h2, Nat.reduceEqDiff, true_or, or_true,
+      false_or, or_false, ↓reduceIte]
+    simp only [proj_a_int, proj_xa_int]
+    simp [inv_r, r_mul_r]
+    push_cast
     ring
+
+theorem cast_eq_cases {n : ℕ} {x y : ℤ} (h : (x : ZMod n) = (y : ZMod n))
+    (h1 : -(4 * n : ℤ) < y - x) (h2 : y - x < 4 * n) :
+    y - x = -3 * n ∨ y - x = -2 * n ∨ y - x = -n ∨ y - x = 0 ∨ y - x = n ∨ y - x = 2 * n ∨
+      y - x = 3 * n :=
+  dvd_cases ((ZMod.intCast_eq_intCast_iff_dvd_sub x y n).1 h) h1 h2
+
+/-- Step 1, first bullet: t₀, …, t_{2m-1} are distinct. -/
+theorem walk_inj {k : ℕ} (hk : m = 2 * k + 1) {i j : ℕ} (hi : i < 2 * m) (hj : j < 2 * m)
+    (h : walk m i = walk m j) : i = j := by
+  unfold walk at h
+  split_ifs at h with h1 h2 h2 <;>
+    simp only [DihedralGroup.sr.injEq, DihedralGroup.r.injEq, reduceCtorEq] at h <;>
+  ( have := cast_eq_cases h (by unfold walkExp; split_ifs <;> omega)
+      (by unfold walkExp; split_ifs <;> omega)
+    unfold walkExp at this; split_ifs at this <;> omega )
+
+theorem step_inv (j : ℕ) : (step m j)⁻¹ = if j % 4 = 0 ∨ j % 4 = 2
+    then xa ((((m : ℤ) + stepExp m j) : ℤ) : ZMod (2 * m)) else a ((-stepExp m j : ℤ) : ZMod (2 * m)) := by
+  unfold step
+  split_ifs
+  · rw [show ((((m : ℤ) + stepExp m j) : ℤ) : ZMod (2 * m)) =
+      (m : ZMod (2 * m)) + (stepExp m j : ZMod (2 * m)) by push_cast; ring]
+    rfl
+  · rw [Int.cast_neg]; rfl
+
+theorem one_eq_a : (1 : QuaternionGroup m) = a ((0 : ℤ) : ZMod (2 * m)) := by
+  rw [Int.cast_zero, a_zero]
+
+/-- Step 2 (distinctness): the cⱼ are distinct. -/
+theorem step_inj {k : ℕ} (hk : m = 2 * k + 1) {i j : ℕ} (hi : i < 2 * m - 1) (hj : j < 2 * m - 1)
+    (h : step m i = step m j) : i = j := by
+  unfold step at h
+  split_ifs at h with h1 h2 h2 <;>
+    simp only [xa.injEq, a.injEq, reduceCtorEq] at h <;>
+  ( have := cast_eq_cases h (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+      (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+    unfold stepExp at this; push_cast at this; split_ifs at this <;> omega )
+
+/-- Step 2 (inverse pairs): no cᵢ is the inverse of any cⱼ (including i = j). -/
+theorem step_ne_inv {k : ℕ} (hk : m = 2 * k + 1) {i j : ℕ} (hi : i < 2 * m - 1)
+    (hj : j < 2 * m - 1) : step m i ≠ (step m j)⁻¹ := by
+  intro h
+  rw [step_inv] at h
+  unfold step at h
+  split_ifs at h with h1 h2 h2 <;>
+    simp only [xa.injEq, a.injEq, reduceCtorEq] at h <;>
+  ( have := cast_eq_cases h (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+      (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+    unfold stepExp at this; push_cast at this; split_ifs at this <;> omega )
+
+/-- No cⱼ is 1 or z. -/
+theorem step_ne_one {k : ℕ} (hk : m = 2 * k + 1) {i : ℕ} (hi : i < 2 * m - 1) :
+    step m i ≠ 1 := by
+  intro h
+  rw [one_eq_a] at h
+  unfold step at h
+  split_ifs at h with h1 <;>
+    simp only [xa.injEq, a.injEq, reduceCtorEq] at h <;>
+  ( have := cast_eq_cases h (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+      (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+    unfold stepExp at this; push_cast at this; split_ifs at this <;> omega )
+
+theorem step_ne_z {k : ℕ} (hk : m = 2 * k + 1) {i : ℕ} (hi : i < 2 * m - 1) :
+    step m i ≠ zDic m := by
+  intro h
+  unfold zDic step at h
+  split_ifs at h with h1 <;>
+    simp only [xa.injEq, a.injEq, reduceCtorEq] at h <;>
+  ( have := cast_eq_cases h (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+      (by unfold stepExp; split_ifs <;> push_cast <;> omega)
+    unfold stepExp at this; push_cast at this; split_ifs at this <;> omega )
+
+/-! ### z = aᵐ, χ, and the projection -/
+
+theorem two_m_eq_zero : ((m : ℤ) : ZMod (2 * m)) + ((m : ℤ) : ZMod (2 * m)) = 0 := by
+  have := ZMod.natCast_self (2 * m)
+  push_cast at this ⊢
+  linear_combination this
+
+theorem zDic_central (g : QuaternionGroup m) : g * zDic m = zDic m * g := by
+  rcases g with i | i
+  · simp only [zDic, a_mul_a, add_comm]
+  · simp only [zDic, xa_mul_a, a_mul_xa]
+    congr 1
+    linear_combination (two_m_eq_zero (m := m))
+
+theorem zDic_mul_self : zDic m * zDic m = 1 := by
+  rw [zDic, a_mul_a, two_m_eq_zero, a_zero]
+
+theorem zDic_ne_one {k : ℕ} (hk : m = 2 * k + 1) : zDic m ≠ 1 := by
+  intro h
+  rw [one_eq_a, zDic, a.injEq] at h
+  have := cast_eq_cases h (by push_cast; omega) (by push_cast; omega)
+  push_cast at this; omega
+
+theorem chi_zDic : chi m (zDic m) = 1 := rfl
+
+theorem proj_zDic : proj m (zDic m) = 1 := by
+  rw [zDic, proj_a_int, Int.cast_natCast, ZMod.natCast_self, DihedralGroup.r_zero]
+
+theorem walk_zero : walk m 0 = 1 := by
+  simp [walk, walkExp, DihedralGroup.r_zero]
+
+/-! ### Assembling the sequencing (Step 3) -/
+
+theorem length_stepList : (stepList m).length = 2 * m - 1 := by simp [stepList]
+
+/-- The images of β₀, …, β_{2m-1} in D_{2m} are t₀, …, t_{2m-1}. -/
+theorem map_proj_beta (hm : 0 < m) :
+    (beta m).map (proj m) = (List.range (2 * m)).map (walk m) := by
+  rw [beta, map_scanl, map_one, stepList, List.map_map]
+  have h1 : (List.range (2 * m - 1)).map (proj m ∘ step m) =
+      quotients ((List.range (2 * m - 1 + 1)).map (walk m)) := by
+    rw [quotients_range_map]
+    exact List.map_congr_left (fun j _ => by simp [proj_step])
+  rw [h1, show 2 * m - 1 + 1 = 2 * m by omega,
+    show 2 * m = (2 * m - 1) + 1 by omega, List.range_succ_eq_map, List.map_cons, ← walk_zero]
+  exact scanl_quotients' _ _
+
+theorem nodup_beta {k : ℕ} (hk : m = 2 * k + 1) : (beta m).Nodup := by
+  apply List.Nodup.of_map (proj m)
+  rw [map_proj_beta (by omega)]
+  exact List.Nodup.map_on (fun i hi j hj h => walk_inj hk (List.mem_range.1 hi)
+    (List.mem_range.1 hj) h) List.nodup_range
+
+theorem nodup_seqProducts {k : ℕ} (hk : m = 2 * k + 1) : (seqProducts m).Nodup := by
+  have hβ := nodup_beta hk
+  have hmap : ((beta m).map (proj m)).Nodup := by
+    rw [map_proj_beta (by omega)]
+    exact List.Nodup.map_on (fun i hi j hj h => walk_inj hk (List.mem_range.1 hi)
+      (List.mem_range.1 hj) h) List.nodup_range
+  rw [seqProducts, List.nodup_append]
+  refine ⟨hβ, List.nodup_reverse.2 (hβ.map (mul_right_injective _)), ?_⟩
+  intro x hx y hy hxy
+  rw [List.mem_reverse, List.mem_map] at hy
+  obtain ⟨w, hw, rfl⟩ := hy
+  have hpw : proj m x = proj m w := by rw [hxy, map_mul, proj_zDic, one_mul]
+  have := List.inj_on_of_nodup_map hmap hx hw hpw
+  subst this
+  apply zDic_ne_one hk
+  have h2 : zDic m * x * x⁻¹ = x * x⁻¹ := by rw [← hxy]
+  simpa using h2
+
+theorem quotients_seqProducts (m : ℕ) :
+    quotients (seqProducts m) = stepList m ++ zDic m :: ((stepList m).map (·⁻¹)).reverse := by
+  have hne : beta m ≠ [] := by simp [beta]
+  obtain ⟨S, x, hβ⟩ : ∃ S x, beta m = S ++ [x] :=
+    ⟨_, _, (List.dropLast_append_getLast hne).symm⟩
+  have hq : quotients (beta m) = stepList m := quotients_scanl _ _
+  have e : seqProducts m = S ++ x :: (zDic m * x) :: (S.map (zDic m * ·)).reverse := by
+    rw [seqProducts, hβ]; simp
+  have e2 : (zDic m * x) :: (S.map (zDic m * ·)).reverse = ((beta m).map (zDic m * ·)).reverse := by
+    rw [hβ]; simp
+  rw [e, quotients_append, ← hβ, e2, quotients_reverse, quotients_map_mul_left, hq,
+    ← zDic_central, inv_mul_cancel_left]
+
+theorem nodup_quotients {k : ℕ} (hk : m = 2 * k + 1) :
+    (stepList m ++ zDic m :: ((stepList m).map (·⁻¹)).reverse).Nodup ∧
+    (1 : QuaternionGroup m) ∉ stepList m ++ zDic m :: ((stepList m).map (·⁻¹)).reverse := by
+  have hzinv : (zDic m)⁻¹ = zDic m := inv_eq_of_mul_eq_one_left zDic_mul_self
+  have hc : (stepList m).Nodup := List.Nodup.map_on (fun i hi j hj h =>
+    step_inj hk (List.mem_range.1 hi) (List.mem_range.1 hj) h) List.nodup_range
+  simp only [stepList, List.map_map] at hc ⊢
+  refine ⟨?_, ?_⟩
+  · rw [List.nodup_append, List.nodup_cons, List.nodup_reverse]
+    refine ⟨hc, ⟨?_, by rw [← List.map_map]; exact hc.map inv_injective⟩, ?_⟩
+    · simp only [List.mem_reverse, List.mem_map, List.mem_range, not_exists, not_and]
+      intro j hj h
+      exact step_ne_z hk hj (by rw [← inv_inv (step m j)]; simp only [Function.comp_apply] at h; rw [h, hzinv])
+    · intro x hx y hy hxy
+      simp only [List.mem_map, List.mem_range] at hx
+      obtain ⟨i, hi, rfl⟩ := hx
+      simp only [List.mem_cons, List.mem_reverse, List.mem_map, List.mem_range,
+        Function.comp_apply] at hy
+      rcases hy with rfl | ⟨j, hj, rfl⟩
+      · exact step_ne_z hk hi hxy
+      · exact step_ne_inv hk hi hj hxy
+  · simp only [List.mem_append, List.mem_cons, List.mem_reverse, List.mem_map, List.mem_range,
+      Function.comp_apply, not_or, not_exists, not_and]
+    refine ⟨fun i hi h => step_ne_one hk hi h, fun h => zDic_ne_one hk h.symm, fun j hj h => ?_⟩
+    exact step_ne_one hk hj (inv_eq_one.1 h)
+
+theorem beta_eq {k : ℕ} (hk : m = 2 * k + 1) :
+    ∃ t, beta m = 1 :: step m 0 :: t := by
+  obtain ⟨t, ht⟩ : ∃ t, stepList m = step m 0 :: t := by
+    unfold stepList
+    rw [show 2 * m - 1 = (2 * m - 2) + 1 by omega, List.range_succ_eq_map]
+    exact ⟨_, rfl⟩
+  unfold beta
+  rw [ht]
+  cases t with
+  | nil => exact ⟨[], by simp⟩
+  | cons d t => exact ⟨List.scanl (· * ·) (step m 0 * d) t, by simp [List.scanl_cons]⟩
+
+theorem length_seqProducts {k : ℕ} (hk : m = 2 * k + 1) : (seqProducts m).length = 4 * m := by
+  simp [seqProducts, beta, length_stepList]; omega
+
+/-- **Step 3.** b₀ = 1, b₁, …, b_{4m-1} are the partial products of a sequencing of Dic₄ₘ,
+with b₁ = `xa 0` and b_{4m-1} = z = aᵐ. -/
+theorem isSequencingProducts {k : ℕ} (hk : m = 2 * k + 1) :
+    IsSequencingProducts (seqProducts m) ∧ (seqProducts m)[1]? = some (xa 0) ∧
+      (seqProducts m).getLast? = some (zDic m) := by
+  have : NeZero m := ⟨by omega⟩
+  obtain ⟨t, ht⟩ := beta_eq hk
+  have hstep0 : step m 0 = xa 0 := by simp [step, stepExp]
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_⟩
+  · simp [seqProducts, ht]
+  · -- all 4m elements, each once
+    have hnd := nodup_seqProducts hk
+    have huniv : (seqProducts m).toFinset = Finset.univ := Finset.eq_univ_of_card _ (by
+      rw [List.toFinset_card_of_nodup hnd, length_seqProducts hk, QuaternionGroup.card])
+    intro x
+    exact List.count_eq_one_of_mem hnd (by rw [← List.mem_toFinset, huniv]; exact Finset.mem_univ _)
+  · rw [quotients_seqProducts]
+    obtain ⟨hnd, h1⟩ := nodup_quotients hk
+    set Q := stepList m ++ zDic m :: ((stepList m).map (·⁻¹)).reverse with hQ
+    have hlen : Q.length = 4 * m - 1 := by simp [hQ, length_stepList]; omega
+    have hsub : Q.toFinset ⊆ Finset.univ.erase 1 := by
+      intro x hx
+      rw [List.mem_toFinset] at hx
+      exact Finset.mem_erase.2 ⟨fun h => h1 (h ▸ hx), Finset.mem_univ _⟩
+    have heq : Q.toFinset = Finset.univ.erase 1 := Finset.eq_of_subset_of_card_le hsub (by
+      rw [List.toFinset_card_of_nodup hnd, hlen, Finset.card_erase_of_mem (Finset.mem_univ _),
+        Finset.card_univ, QuaternionGroup.card])
+    intro x
+    split_ifs with hx
+    · subst hx; exact List.count_eq_zero_of_not_mem h1
+    · exact List.count_eq_one_of_mem hnd (by
+        rw [← List.mem_toFinset, heq]; exact Finset.mem_erase.2 ⟨hx, Finset.mem_univ _⟩)
+  · simp [seqProducts, ht, hstep0]
+  · simp only [seqProducts, ht, List.getLast?_append, List.getLast?_reverse, List.map_cons,
+      List.head?_cons, mul_one, Option.some_or]
+
+/-- **Main theorem.** For every odd m, the dicyclic group Dic₄ₘ = `QuaternionGroup m`
+is DR-sequenceable. (Javaheri's Question 3.10 asks this for odd m ≥ 3; m = 1 gives Z₄.) -/
+theorem dicyclic_drSequenceable (m : ℕ) (hm : Odd m) : DRSequenceable (QuaternionGroup m) := by
+  obtain ⟨k, hk⟩ := hm
+  obtain ⟨hseq, h1, hl⟩ := isSequencingProducts hk
+  exact drSequenceable_of_sequencing (zDic m) (fun g => zDic_central g) zDic_mul_self (chi m)
+    chi_zDic (seqProducts m) hseq (xa 0) h1 hl (by show (-1 : ℤˣ) ≠ 1; decide)
 
 end Construction
 

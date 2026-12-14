@@ -4,4 +4,6 @@ import CmrLean.SignedPermCheck
 import CmrLean.TwistedWords
 import CmrLean.Ladder
 import CmrLean.WordsCheck
+import CmrLean.Dicyclic
+import CmrLean.DicyclicCheck
 import CmrLean.Axioms
