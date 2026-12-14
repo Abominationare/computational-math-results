@@ -13,12 +13,14 @@ For every odd m ≥ 3 the dicyclic group Dic₄ₘ is DR-sequenceable (doubly R-
 | Kind | What | |
 |---|---|---|
 | Proved | Every odd m ≥ 3 (Steps 1–4 below with the paper's Lemma 3.5 and Corollary 3.6) | Audited 2026-12-14: passed |
-| Lean proof | Every odd m (also m = 1), including the paper's Lemma 3.5 and Corollary 3.6: [lean/CmrLean/Dicyclic.lean](../../lean/CmrLean/Dicyclic.lean), see [lean/README.md, section 4](../../lean/README.md#4-dic₄ₘ-is-dr-sequenceable-for-odd-m-from-pr-23). Built by the CI with no `sorry`, no `native_decide`, standard axioms only (2026-12-14). Formalising found no error in Steps 1–4. Separate statement review: not yet done | |
+| Lean proof | Every odd m (also m = 1), including the paper's Lemma 3.5 and Corollary 3.6: [lean/CmrLean/Dicyclic.lean](../../lean/CmrLean/Dicyclic.lean), see [lean/README.md, section 4](../../lean/README.md#4-dic₄ₘ-is-dr-sequenceable-for-odd-m-from-pr-23). Built by the CI with no `sorry`, no `native_decide`, standard axioms only (2026-12-14). Formalising found no error in Steps 1–4. Statement review 2026-12-14: passed ([report](../../audits/2026-12-14-dic4m-lean-statements/README.md)) | |
 | Certified | Odd m ≤ 499 (orders 12–1996): stored DR-sequences accepted by the unchanged GAP verifier; m ≤ 175 also by the unchanged Python verifier | |
 | Checked | Odd m ≤ 9999 by `check_formula.py` (shares the construction code) | |
 | Checked | 41 of 56 groups Dic₄ₘ with 65 ≤ m ≤ 175 by the unrelated `search_plex` search (120 s each) | |
 
 Audit (2026-12-14, passed): a separate AI session that had not seen the original reasoning re-derived Steps 1–4 and re-checked the paper's Lemma 3.5 and Corollary 3.6 against the arXiv:2511.19285 v2 source; it found no gap. Its own check in a matrix representation of Dic₄ₘ (odd m ≤ 401) agrees with `construct.py`, the stored certificates for m ≤ 21 rebuild identically, and both verifiers reject all 41 corrupted certificates tried. Details: [audit report](../../audits/2026-12-14-adversarial/README.md). The audit is AI work and has not been reviewed by a person.
+
+Lean statement review (2026-12-14, passed): a separate AI session compared the Lean definitions (P_k, cyclic quotients, DR-sequenceable, sequencing) and the statements of Lemma 3.5, Corollary 3.6 and the main theorem with Definition 1.1 and the statements in arXiv:2511.19285 v2, and checked that Mathlib's `QuaternionGroup m` is Dic₄ₘ of order 4m; it found no mismatch. The Lean Corollary 3.6 assumes only "z central, z² = 1", which the paper's hypotheses imply. Details: [review](../../audits/2026-12-14-dic4m-lean-statements/README.md).
 
 ### Depends on
 
