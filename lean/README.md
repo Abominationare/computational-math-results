@@ -14,7 +14,7 @@ Lean 4 + Mathlib proofs of seven theorems from [permutation-counts/power-equatio
 |---|---|
 | Lean-checked | The seven theorems of sections 1–3 and the four of section 4; no `sorry`, no `native_decide`, only `propext`, `Classical.choice`, `Quot.sound` (enforced in the build) |
 | Checked | `#guard` evaluations that the Lean definitions reproduce the repository tables for small n, and accept the paper's own sequencings (Table 3) and the repository's DR-sequence for m = 3 |
-| Audit | Statement review 2026-12-14 of sections 1–3: passed. Section 4 (added 2026-12-14) has not had a separate statement review yet |
+| Audit | Statement review 2026-12-14 of sections 1–3: passed. Section 4: separate statement review 2026-12-14, passed ([report](../audits/2026-12-14-dic4m-lean-statements/README.md)) |
 
 Statement review (2026-12-14, passed): a separate AI session compared each Lean statement and its definitions (`B`, `D`, `N`, `HasTwist`, `revTwist`, `countAvoid`, `step`, `SelfAvoiding`, `countSAW`) with the English claims in the table below and found no mismatch. It did not rebuild the project; the Lean workflow on `main` at `9d3968a` passed. Details: [audit report](../audits/2026-12-14-adversarial/README.md#6-lean-statements-pr-24-light-review). The review is AI work and has not been reviewed by a person.
 
