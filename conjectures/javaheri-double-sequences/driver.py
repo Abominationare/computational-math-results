@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Parallel, checkpointed driver for search_sa.
+"""Parallel, checkpointed driver for the searches.
 
-DS cases go to search_sa on even passes and to search (the depth-first search of search.c)
-on odd passes; DR, DH and DSH always go to search_sa.
+Every case goes to search_plex (2-plex local search plus Euler circuit) on even passes and to
+search_sa (annealing) on odd passes. --sa-only restores the earlier assignment (DS to search_sa
+on even passes and to search on odd passes; DR, DH and DSH always to search_sa).
 
 Works through groups in order of size (ORDERS below). For each order it first writes the
 Cayley tables with GAP (tables/<n>/<n>_<i>.txt, one file per group, export running a few
@@ -59,7 +60,9 @@ def main():
     ap.add_argument("--seed", type=int, default=None, help="base seed; default: from the clock, so a resumed run tries new random choices")
     ap.add_argument("--retry-first", action="store_true",
                     help="first retry, in random order, every case that an earlier run tried and did not solve")
-    ap.add_argument("--ds-search", default="./search", help="program for DS (the older DFS, search.c); others use ./search_sa")
+    ap.add_argument("--ds-search", default="./search", help="program for DS on odd passes with --sa-only (the older DFS, search.c)")
+    ap.add_argument("--sa-only", action="store_true", help="do not use search_plex (the assignment of the earlier runs)")
+    ap.add_argument("--no-verify", action="store_true", help="skip running verify_py.py on certs.txt at the end")
     args = ap.parse_args()
     deadline = time.time() + args.hours * 3600
     last = [int(x) for x in args.last.split(",") if x]
@@ -103,8 +106,11 @@ def main():
         limit = min(passes[pidx], deadline - time.time())
         if limit < 5: return False
         seed = base_seed + 1000 * pidx + 1
-        # DS: the annealing search on even passes, the DFS on odd passes; others: annealing
-        prog = args.ds_search if (prop == "DS" and pidx % 2 == 1) else "./search_sa"
+        if args.sa_only:
+            # DS: the annealing search on even passes, the DFS on odd passes; others: annealing
+            prog = args.ds_search if (prop == "DS" and pidx % 2 == 1) else "./search_sa"
+        else:
+            prog = "./search_plex" if pidx % 2 == 0 else "./search_sa"
         p = subprocess.Popen([prog, f"tables/{n}/{n}_{i}.txt", str(n), str(i), prop, str(limit), str(seed)],
                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         running[p] = (n, i, prop, pidx, time.time(), limit)
@@ -171,7 +177,7 @@ def main():
                 cur = orders[min(next_order, len(orders) - 1)]
                 status(f"solved {len(solved)}, running {len(running)}, waiting {[len(q) for q in pending]}, "
                        f"queued up to order {cur}, exporting {sorted(exporting)}")
-            time.sleep(0.2)
+            time.sleep(0.02)
     except KeyboardInterrupt:
         status("interrupted")
     for p in running: p.kill()
@@ -184,6 +190,10 @@ def main():
     unsolved = [(n, i, pr) for n in orders[:next_order] for i in range(1, nr[n] + 1) for pr in PROPS if (n, i, pr) not in solved]
     with open("unsolved_attempted.txt", "w") as f:
         for u in unsolved: f.write("%d %d %s\n" % u)
+    if not args.no_verify:
+        # Every certificate is checked by the separate verifier; the run's own output is only a candidate.
+        r = subprocess.run([sys.executable, "verify_py.py", "tables", "--", "certs.txt"], capture_output=True, text=True)
+        status("verify_py.py on certs.txt: " + (r.stdout.strip().splitlines() or ["no output"])[-1] + f" (exit {r.returncode})")
 
 if __name__ == "__main__":
     main()
