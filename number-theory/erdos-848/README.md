@@ -12,7 +12,7 @@
 
 | Kind | What |
 |---|---|
-| Certified | N ≤ 10,000 (certificate in this repository, accepted by both checkers); N ≤ 100,000 (certificate accepted by both C checkers when produced; 50 MB, not in git) |
+| Certified | N ≤ 10,000 (certificate in this repository, accepted by both checkers); N ≤ 100,000 (certificate accepted by both C checkers when produced; 50 MB, in the release `data-erdos-848`) |
 | Checked | 100,000 < N ≤ 500,000 by the solver only (certificates not kept) |
 | Proved | Nothing new |
 | Lean-checked | No |
@@ -31,6 +31,13 @@ gcc -O3 -o verify verify.c && ./verify certificates/c10000.bin
 python3 verify_py.py certificates/c10000.bin            # needs numpy
 gcc -O3 -march=native -fopenmp -o solve solve.c
 ./solve 100000 L cert c100000.bin && ./verify c100000.bin   # about 1.3 GB of RAM
+```
+
+Or download the stored M = 100,000 certificate from the release and check it (from the repository root):
+
+```sh
+scripts/fetch_release_asset.sh data-erdos-848 c100000.bin.gz f96afd1682c68b53cb72e3006314992f28ad7985110f3df81939b0c007a70230 number-theory/erdos-848
+cd number-theory/erdos-848 && gunzip -k c100000.bin.gz && ./verify c100000.bin
 ```
 
 ### Prior published values (checked 2026-12-13)
@@ -59,7 +66,7 @@ The class n ≡ 7 (mod 25) is itself valid, because 25 divides ab + 1 for any tw
 For every N from 1 to 500,000, the maximum equals #{n ≤ N : n ≡ 7 (mod 25)}.
 
 - **N ≤ 10,000:** certificate in this repository (`certificates/c10000.bin`), accepted by both checkers.
-- **N ≤ 100,000:** certificate accepted by both C checkers when it was produced. The file is 50 MB compressed, so it is not in git. It is available on request, and may be added later as a release asset.
+- **N ≤ 100,000:** certificate accepted by both C checkers when it was produced. The file is 50 MB compressed, so it is not in git; it is a release asset ([`data-erdos-848`](https://github.com/Abominationare/computational-math-results/releases/tag/data-erdos-848), SHA-256 `f96afd16…0a70230`).
 - **100,000 < N ≤ 500,000:** solver result only. The certificates (1.5 GB and 4 GB) were not kept.
 
 ## Prior work
@@ -127,5 +134,5 @@ If a² + 1 need not be non-squarefree, the answer is "no" for small N. For every
 
 ## Limitations
 
-- Certified only for N ≤ 100,000, and only N ≤ 10,000 can be re-checked from this repository alone.
+- Certified only for N ≤ 100,000. N ≤ 10,000 can be re-checked from the git tree alone; N ≤ 100,000 needs the release asset.
 - The checkers were written by the same AI system as the solver, though separately and with different sieves.

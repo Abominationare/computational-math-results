@@ -30,7 +30,7 @@ Files kept outside git:
 
 | File | Size | SHA-256 | Where | Folder |
 |---|---|---|---|---|
-| `c100000.bin.gz` (Erdős #848 certificate, M = 100,000) | 50 MB | `f96afd1682c68b53cb72e3006314992f28ad7985110f3df81939b0c007a70230` | Not published yet (planned: release `data-erdos-848`) | [number-theory/erdos-848](number-theory/erdos-848/) |
+| `c100000.bin.gz` (Erdős #848 certificate, M = 100,000) | 50 MB | `f96afd1682c68b53cb72e3006314992f28ad7985110f3df81939b0c007a70230` | Release [`data-erdos-848`](https://github.com/Abominationare/computational-math-results/releases/tag/data-erdos-848) | [number-theory/erdos-848](number-theory/erdos-848/) |
 
 ## For new large runs
 
