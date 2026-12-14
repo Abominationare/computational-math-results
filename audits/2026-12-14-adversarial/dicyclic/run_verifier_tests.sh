@@ -2,7 +2,7 @@
 # Audit 2026-12-14: rebuild the Dic_4m certificates for m <= 21 with the repository's own scripts, compare with the
 # stored ones, and feed corrupted certificates to the unchanged verifiers. Needs GAP 4.12 with SmallGrp, Python 3, NumPy.
 set -e
-HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/../../..; D=$R/conjectures/javaheri-dicyclic-dr; V=$R/conjectures/javaheri-double-sequences
+HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/../../..; D=$R/group-sequencings/javaheri-dicyclic-dr; V=$R/group-sequencings/javaheri-double-sequences
 W=$(mktemp -d); cd "$W"
 zcat $D/certificates/certificates_dic_DR_m3_499.txt.gz | head -10 > good.txt
 echo "MAXM:=21;; Read(\"$D/export_dic.g\");" | gap -q 2>/dev/null

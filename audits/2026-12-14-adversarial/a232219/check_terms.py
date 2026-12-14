@@ -4,7 +4,7 @@ sys.path.insert(0,_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..
 from formula_reimpl import normalized
 ROOT=_os.environ.get('REPO_ROOT') or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..'))
 mine=normalized(4,4,200,1,1,False)
-F=ROOT+'/sequences/a232219-x4-y4/'
+F=ROOT+'/permutation-counts/a232219-x4-y4/'
 th={}
 for line in open(F+'a232219_gf_1_200.txt'):
     if line.strip() and not line.startswith('#'): n,v=map(int,line.split()); th[n]=v

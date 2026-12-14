@@ -4,7 +4,7 @@ AI-generated and AI-verified.
 Statement validation for `CmrLean.SignedPerm`: Lean evaluates `N_B(a,b)/|B_n|` and
 `N_D(a,b)/|D_n|` from the definitions used in the theorems, for `n = 1, 2, 3` and all
 `2 ≤ a ≤ b ≤ 10`, and for `n = 4` and six pairs, and compares them with the repository tables
-`sequences/power-equation-family/data/B_normalized.txt` and `D_normalized.txt`.
+`permutation-counts/power-equation-family/data/B_normalized.txt` and `D_normalized.txt`.
 
 These `#guard` checks run compiled code. They are not part of any proof; they only
 confirm that the definitions mean what the README says. A mismatch fails the build.

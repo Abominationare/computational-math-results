@@ -2,7 +2,7 @@
 from math import factorial
 import os as _os
 ROOT=_os.environ.get('REPO_ROOT') or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..'))
-D=ROOT+'/sequences/power-equation-family/data/'
+D=ROOT+'/permutation-counts/power-equation-family/data/'
 def load(f):
     out={}
     for line in open(f):

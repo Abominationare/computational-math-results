@@ -3,7 +3,7 @@ AI-generated and AI-verified.
 
 Statement validation for `CmrLean.TwistedWords` and `CmrLean.Ladder`: Lean evaluates the
 counts from the definitions used in the theorems and compares them with the repository
-tables (`sequences/twisted-repeat-words/data/verify_spec.json`, `data/tables/runs_3_1_102.txt`)
+tables (`words-and-codes/twisted-repeat-words/data/verify_spec.json`, `data/tables/runs_3_1_102.txt`)
 and with OEIS A038577 (self-avoiding walks on the ladder: 1, 3, 6, 12, 20, 36, 58, 100, 160,
 268, 430, 708, 1140, …).
 

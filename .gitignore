@@ -2,11 +2,11 @@
 *.o
 *.out
 a.out
-conjectures/cazenave-spectral/code/sweep
-conjectures/cazenave-spectral/code/sweep2
-conjectures/cazenave-spectral/code/blowup
-conjectures/erdos-848/solve
-conjectures/erdos-848/verify
+graphs/cazenave-spectral/code/sweep
+graphs/cazenave-spectral/code/sweep2
+graphs/cazenave-spectral/code/blowup
+number-theory/erdos-848/solve
+number-theory/erdos-848/verify
 
 # Run output
 out/

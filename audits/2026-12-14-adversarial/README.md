@@ -8,16 +8,16 @@ Audited on 2026-12-14, against `main` at commit `9d3968a`. The audit changed not
 
 | Claim | Source | Kind of audit | Outcome |
 |---|---|---|---|
-| Dic₄ₘ (m odd ≥ 3) is DR-sequenceable, by an explicit construction and the paper's Lemma 3.5 and Corollary 3.6 | [conjectures/javaheri-dicyclic-dr](../../conjectures/javaheri-dicyclic-dr/) (PR 23) | Full | **Passed**, with two minor notes on the code comments and the rerun script |
-| Product formula over cycle types for N_H(a,b) in Z_r ≀ S_n and its subgroups A_n, D_n, G(r,p,n) | [sequences/power-equation-family](../../sequences/power-equation-family/) (PR 18) | Full | **Passed**, with one note on how integrality is justified and one citation version |
+| Dic₄ₘ (m odd ≥ 3) is DR-sequenceable, by an explicit construction and the paper's Lemma 3.5 and Corollary 3.6 | [group-sequencings/javaheri-dicyclic-dr](../../group-sequencings/javaheri-dicyclic-dr/) (PR 23) | Full | **Passed**, with two minor notes on the code comments and the rerun script |
+| Product formula over cycle types for N_H(a,b) in Z_r ≀ S_n and its subgroups A_n, D_n, G(r,p,n) | [permutation-counts/power-equation-family](../../permutation-counts/power-equation-family/) (PR 18) | Full | **Passed**, with one note on how integrality is justified and one citation version |
 | N(2,2)/\|H\| = number of real classes, and the links to A002513 (cubic partitions), A029863, A234254 | same (PR 18) | Full | **Passed** |
 | B_n/D_n: for a odd, the ratios agree unless 2^{v₂(ab)+1} divides n | same, Result 3 (PR 19) | Full | **Passed** |
 | B_n/D_n: Δ(n) = 0 when n is below the least prime factor of an odd exponent | same (PR 20) | Full | **Passed** |
 | B_n/D_n: Δ(n) < 0 for x² = y² and every n ≥ 1 | same (PR 20) | Full | **Passed** |
-| Reversed twists: nesting lemma, 41 rational generating functions, involution bijection | [sequences/twisted-repeat-words](../../sequences/twisted-repeat-words/) (PR 21) | Full | **Passed** |
+| Reversed twists: nesting lemma, 41 rational generating functions, involution bijection | [words-and-codes/twisted-repeat-words](../../words-and-codes/twisted-repeat-words/) (PR 21) | Full | **Passed** |
 | Ladder words = self-avoiding ladder walks (A038577) | same (PR 21) | Full | **Passed**; one wording issue in the closed form quoted from Zeilberger (wrong at n = 1) |
 | Letterwise twists: growth-rate upper bounds by Collatz–Wielandt | same (PR 21) | Full | **Passed** |
-| A232219(n) = #{(x, y) ∈ S_n² : x⁴ = y⁴}/n!, and the terms to n = 200 | [sequences/a232219-x4-y4](../../sequences/a232219-x4-y4/) (PR 17) | Full | **Passed** |
+| A232219(n) = #{(x, y) ∈ S_n² : x⁴ = y⁴}/n!, and the terms to n = 200 | [permutation-counts/a232219-x4-y4](../../permutation-counts/a232219-x4-y4/) (PR 17) | Full | **Passed** |
 | Lean statements in [lean/](../../lean/) (PR 24) | | Light statement review | **Passed**: each Lean statement and its definitions say what the English claim says |
 
 No proof gap, definition mismatch or verifier bug was found. The issues found are wording, comments and one citation version. They are listed under [Issues found](#issues-found) and are left for the owning work to fix.
@@ -86,11 +86,11 @@ No mismatch found.
 
 None of these affects a proof or a computed value.
 
-1. `conjectures/javaheri-dicyclic-dr/construct.py`, docstring: "the doubling of Lemma 3.8 / Cor. 3.9 of the paper". In v2 these are Lemma 3.5 and Corollary 3.6 (the README has the right numbers).
-2. `conjectures/javaheri-dicyclic-dr/README.md` says `check_formula.py` was run for odd m from 3 to 9999; `run_all.sh` runs 3 to 3001. The 9999 range is not reproduced by the rerun script (the audit did not rerun it either; its own check covers m ≤ 401).
-3. `sequences/power-equation-family/README.md` cites Adin–Hegedüs–Roichman, arXiv:2312.08904, as "v3, 2024-10-30, latest" (twice), and the catalogue row for the xᵃ = yᵇ family says v3 as well. The arXiv API lists v2 (2024-10-30) as the latest version on 2026-12-14.
+1. `group-sequencings/javaheri-dicyclic-dr/construct.py`, docstring: "the doubling of Lemma 3.8 / Cor. 3.9 of the paper". In v2 these are Lemma 3.5 and Corollary 3.6 (the README has the right numbers).
+2. `group-sequencings/javaheri-dicyclic-dr/README.md` says `check_formula.py` was run for odd m from 3 to 9999; `run_all.sh` runs 3 to 3001. The 9999 range is not reproduced by the rerun script (the audit did not rerun it either; its own check covers m ≤ 401).
+3. `permutation-counts/power-equation-family/README.md` cites Adin–Hegedüs–Roichman, arXiv:2312.08904, as "v3, 2024-10-30, latest" (twice), and the catalogue row for the xᵃ = yᵇ family says v3 as well. The arXiv API lists v2 (2024-10-30) as the latest version on 2026-12-14.
 4. Same README: "N_H(a,b)/\|H\| is an integer because ν_a(χ) is an algebraic integer" gives no reason for that step. It holds because x ↦ χ(xᵃ) is a virtual character (Adams operation), so ν_a(χ) is even a rational integer. The claim is true; the justification is incomplete.
-5. `sequences/twisted-repeat-words/README.md`, section 2: "a(n) = 8F(n) − n for even n ≥ 2 and 8F(n) − 4 for odd n … which agrees with all 45 computed terms". The odd formula fails at n = 1 (8F(1) − 4 = 4, but a(1) = 3), and `ladder.py` checks the formula only for 2 ≤ n ≤ 44 (43 terms). Correct wording: for n ≥ 2.
+5. `words-and-codes/twisted-repeat-words/README.md`, section 2: "a(n) = 8F(n) − n for even n ≥ 2 and 8F(n) − 4 for odd n … which agrees with all 45 computed terms". The odd formula fails at n = 1 (8F(1) − 4 = 4, but a(1) = 3), and `ladder.py` checks the formula only for 2 ≤ n ≤ 44 (43 terms). Correct wording: for n ≥ 2.
 6. Same README, section 1: "61 terms of each" in `data/regular_results.json`; the stored lists have 49, 51, 53 or 61 terms.
 7. Same README, section 3, observation: for ternary squares and the (0 1) twist with m = 3, the last ratio a(23)/a(22) (2.8805186451 and 2.8821068890) is slightly above the proved upper bound (2.880518624 and 2.882106888). This is consistent (finite-n ratios of these languages can exceed the growth rate, and the README says so), but it means the "ratio at the end" column is not a lower estimate.
 

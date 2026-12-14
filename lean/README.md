@@ -2,7 +2,41 @@
 
 > **AI-generated and AI-verified (machine-checked by Lean).** The Lean statements and proofs were written by an AI system (Claude, by Anthropic). The Lean 4 kernel checks the proofs. No human has reviewed whether the Lean statements say the same thing as the English ones; the side-by-side statements and the evaluation checks below are there so that a reader can check this.
 
-> **Statement review (2026-12-14): passed.** A separate AI session compared each Lean statement and its definitions (`B`, `D`, `N`, `HasTwist`, `revTwist`, `countAvoid`, `step`, `SelfAvoiding`, `countSAW`) with the English claims in the table below and found no mismatch. It did not rebuild the project; the Lean workflow on `main` at `9d3968a` passed. Details: [audit report](../audits/2026-12-14-adversarial/README.md#6-lean-statements-pr-24-light-review). The review is AI work and has not been reviewed by a person.
+## At a glance
+
+### Statement
+
+Lean 4 + Mathlib proofs of seven theorems from [permutation-counts/power-equation-family](../permutation-counts/power-equation-family/) (Result 3, Step 1 and the odd-n case) and [words-and-codes/twisted-repeat-words](../words-and-codes/twisted-repeat-words/) (nesting lemma, involution statement, ladder identity with A038577), listed side by side with their English statements below.
+
+### Status
+
+| Kind | What |
+|---|---|
+| Lean-checked | The seven theorems below; no `sorry`, no `native_decide`, only `propext`, `Classical.choice`, `Quot.sound` (enforced in the build) |
+| Checked | `#guard` evaluations that the Lean definitions reproduce the repository tables for small n |
+| Audit | Statement review 2026-12-14: passed |
+
+Statement review (2026-12-14, passed): a separate AI session compared each Lean statement and its definitions (`B`, `D`, `N`, `HasTwist`, `revTwist`, `countAvoid`, `step`, `SelfAvoiding`, `countSAW`) with the English claims in the table below and found no mismatch. It did not rebuild the project; the Lean workflow on `main` at `9d3968a` passed. Details: [audit report](../audits/2026-12-14-adversarial/README.md#6-lean-statements-pr-24-light-review). The review is AI work and has not been reviewed by a person.
+
+### Depends on
+
+- Lean `leanprover/lean4:v4.36.0` and Mathlib `v4.36.0` (commit `fc4f59e5…`), pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json): trusted, not checked here.
+- The repository tables used in the `#guard` checks: [power-equation-family/data](../permutation-counts/power-equation-family/data/) and [twisted-repeat-words/data](../words-and-codes/twisted-repeat-words/data/).
+
+### How to rerun
+
+```sh
+cd lean
+lake exe cache get && lake build   # about 2 minutes after the cache
+```
+
+The GitHub Action [lean.yml](../.github/workflows/lean.yml) runs the same build on every push and pull request.
+
+### Prior published values
+
+Not applicable: these are formal proofs of the repository's own statements. A038577 and Zeilberger's closed form (arXiv:math/9506214) are the published side of the ladder identity.
+
+---
 
 Written 2026-12-14. Toolchain `leanprover/lean4:v4.36.0` ([lean-toolchain](lean-toolchain)); Mathlib tag `v4.36.0`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` ([lake-manifest.json](lake-manifest.json)).
 
@@ -20,7 +54,7 @@ What the certificate does not cover: that Lean, Mathlib and the compiler are cor
 
 ## 1. B_n and D_n: pairs with xᵃ = yᵇ (from PRs 19–20)
 
-Source: [sequences/power-equation-family](../sequences/power-equation-family/README.md), Result 3. File: [CmrLean/SignedPerm.lean](CmrLean/SignedPerm.lean).
+Source: [permutation-counts/power-equation-family](../permutation-counts/power-equation-family/README.md), Result 3. File: [CmrLean/SignedPerm.lean](CmrLean/SignedPerm.lean).
 
 **Definitions.** A signed permutation of {1..n} is a permutation of `Fin n × Bool` (`(i, false)` = +i, `(i, true)` = −i) that commutes with the sign swap. D_n is the set of those with an even number of i sent to a negative value. N_S(a, b) = #{(x, y) ∈ S × S : xᵃ = yᵇ}.
 
@@ -50,7 +84,7 @@ def sols (n a b) := (B n ×ˢ B n).filter fun p => p.1 ^ a = p.2 ^ b
 
 ## 2. Ladder words and A038577 (from PR 21)
 
-Source: [sequences/twisted-repeat-words](../sequences/twisted-repeat-words/README.md), section 2. File: [CmrLean/Ladder.lean](CmrLean/Ladder.lean).
+Source: [words-and-codes/twisted-repeat-words](../words-and-codes/twisted-repeat-words/README.md), section 2. File: [CmrLean/Ladder.lean](CmrLean/Ladder.lean).
 
 **Definitions.** Letters 0, 1, 2 are steps right, left, and to the other row of the ladder ℤ × ZMod 2. π swaps 0 and 1 and fixes 2. A word *has a twist* if some factor (contiguous block) is x ++ π(x) with |x| ≥ m.
 
@@ -80,7 +114,7 @@ def countSAW (n : ℕ) : ℕ :=
 
 ## 3. Reversed twists: nesting lemma and involutions (from PR 21)
 
-Source: [sequences/twisted-repeat-words](../sequences/twisted-repeat-words/README.md), section 1. File: [CmrLean/TwistedWords.lean](CmrLean/TwistedWords.lean).
+Source: [words-and-codes/twisted-repeat-words](../words-and-codes/twisted-repeat-words/README.md), section 1. File: [CmrLean/TwistedWords.lean](CmrLean/TwistedWords.lean).
 
 ```lean
 def revTwist (π : α → α) (x : List α) : List α := (x.reverse).map π     -- σ(x) = π(xᴿ)
@@ -105,7 +139,7 @@ def revTwist (π : α → α) (x : List α) : List α := (x.reverse).map π     
 | Generating functions of the 41 reversed-twist settings | Computer proofs from a minimal automaton; formalising them means verifying the automaton construction or replaying recurrences in the kernel for large automata (up to 364 states). The verifiers already cover them |
 | Growth-rate upper bounds for letterwise twists | Exact rational Perron-vector inequalities on automata with up to 2.3 million states; far beyond kernel evaluation |
 | All computed sequences and tables | Covered by the repository's independent verifiers, as agreed |
-| Closed form 8F(n) − n, 8F(n) − 4 for A038577 | A published result (Zeilberger 1995), not one of ours |
+| Closed form 8F(n) − n (n even), 8F(n) − 4 (n odd), n ≥ 2, for A038577 | A published result (Zeilberger 1995), not one of ours |
 
 ## Rerunning
 

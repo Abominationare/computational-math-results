@@ -6,7 +6,7 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/../..
 W=$(mktemp -d); echo "working directory $W"
 # 1. Dic_4m (PR 23)
-python3 -I $HERE/dicyclic/check_dic_independent.py 3 401 $R/conjectures/javaheri-dicyclic-dr/construct.py
+python3 -I $HERE/dicyclic/check_dic_independent.py 3 401 $R/group-sequencings/javaheri-dicyclic-dr/construct.py
 sh $HERE/dicyclic/run_verifier_tests.sh
 # 2. product formula, B_n/D_n, A232219 (PRs 17-20)
 cd $W
@@ -20,7 +20,7 @@ python3 -I $HERE/a232219/check_terms.py
 # 3. twisted-repeat words (PR 21)
 python3 -I $HERE/twisted-words/transfer_matrix_gf.py
 python3 -I $HERE/twisted-words/letterwise_dfs.py
-T=$R/sequences/twisted-repeat-words/data/tables
+T=$R/words-and-codes/twisted-repeat-words/data/tables
 python3 $HERE/twisted-words/upper_dfa_counts.py 3 3 11 0,1,2 $T/runs_3_3_012.txt
 python3 $HERE/twisted-words/upper_dfa_counts.py 3 3 11 1,0,2 $T/runs_3_3_102.txt
 rm -rf $W

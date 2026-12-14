@@ -3,7 +3,7 @@ AI-generated and AI-verified (machine-checked by Lean 4 + Mathlib).
 
 # Pairs `x ^ a = y ^ b` in the hyperoctahedral group `B_n` and in `D_n`
 
-Repository result: `sequences/power-equation-family/README.md`, Result 3.
+Repository result: `permutation-counts/power-equation-family/README.md`, Result 3.
 
 Signed permutations of `{1, …, n}` are encoded as permutations of `Fin n × Bool`
 (`(i, false)` stands for `+i` and `(i, true)` for `−i`) that commute with the sign
