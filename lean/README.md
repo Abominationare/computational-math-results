@@ -2,6 +2,8 @@
 
 > **AI-generated and AI-verified (machine-checked by Lean).** The Lean statements and proofs were written by an AI system (Claude, by Anthropic). The Lean 4 kernel checks the proofs. No human has reviewed whether the Lean statements say the same thing as the English ones; the side-by-side statements and the evaluation checks below are there so that a reader can check this.
 
+> **Statement review (2026-12-14): passed.** A separate AI session compared each Lean statement and its definitions (`B`, `D`, `N`, `HasTwist`, `revTwist`, `countAvoid`, `step`, `SelfAvoiding`, `countSAW`) with the English claims in the table below and found no mismatch. It did not rebuild the project; the Lean workflow on `main` at `9d3968a` passed. Details: [audit report](../audits/2026-12-14-adversarial/README.md#6-lean-statements-pr-24-light-review). The review is AI work and has not been reviewed by a person.
+
 Written 2026-12-14. Toolchain `leanprover/lean4:v4.36.0` ([lean-toolchain](lean-toolchain)); Mathlib tag `v4.36.0`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` ([lake-manifest.json](lake-manifest.json)).
 
 ## What is certified and what is only checked

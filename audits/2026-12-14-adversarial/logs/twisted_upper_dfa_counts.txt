@@ -1,0 +1,2 @@
+['3', '3', '11', '0,1,2'] DFA counts == table for n <= 23 : True
+['3', '3', '11', '1,0,2'] DFA counts == table for n <= 23 : True

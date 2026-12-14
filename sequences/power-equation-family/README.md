@@ -2,6 +2,8 @@
 
 > **AI-generated and AI-verified.** Code, numbers, proofs and write-up were produced by an AI system (Claude, by Anthropic) and checked by separately written AI code and by GAP. No human has reviewed them.
 
+> **Audit (2026-12-14): passed.** A separate AI session re-derived the product formula, Result 2 with the A002513, A029863 and A234254 links, and all three parts of Result 3 (odd-exponent theorem, small-n zeros, x² = y²), and found no gap. Its own re-implementation of the formula matches all 27,270 normalized values (n ≤ 100), its own brute force matches 2,070 values, and its own computation of Δ(n) to n = 200 reproduces every Result 3 claim. Minor notes, not fixed here: arXiv:2312.08904 is at v2 (2024-10-30), not v3; and the integrality step ("ν_a(χ) is an algebraic integer") is true but its reason (x ↦ χ(xᵃ) is a virtual character) is not given. Details: [audit report](../../audits/2026-12-14-adversarial/README.md). The audit is AI work and has not been reviewed by a person.
+
 Computed 2026-12-13. This extends the S_n and B_n part of the [OEIS scouting run](../oeis-scouting-2026-12/) (exponents up to 8, n ≤ 30 and n ≤ 18) and the [A232219 folder](../a232219-x4-y4/).
 
 ## What is counted

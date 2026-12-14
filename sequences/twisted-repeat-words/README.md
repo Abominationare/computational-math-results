@@ -2,6 +2,8 @@
 
 > **AI-generated and AI-verified.** Everything here (code, numbers, proofs, matching, write-up) was produced by an AI system (Claude, by Anthropic) and checked by separately written AI code. No human has reviewed it.
 
+> **Audit (2026-12-14): passed.** A separate AI session re-derived the nesting lemma, the recurrence-check argument, the involution bijection and the ladder bijection, and found no gap. An independent transfer-matrix count confirms all 41 generating functions (exactly for 39, modulo a prime for k = 5, 6 with m = 3), and the growth-bound method was checked. Minor notes, not fixed here: the quoted closed form 8F(n) − 4 for odd n fails at n = 1 (it holds for n ≥ 2, the range `ladder.py` checks, 43 terms rather than 45); `regular_results.json` stores 49–61 terms per setting, not 61; and for ternary squares and the (0 1) twist with m = 3 the last ratio in the section 3 table is slightly above the proved bound (consistent, but it is not a lower estimate). Details: [audit report](../../audits/2026-12-14-adversarial/README.md). The audit is AI work and has not been reviewed by a person.
+
 Computed 2026-12-13. Follow-up to family 3 of the [OEIS scouting folder](../oeis-scouting-2026-12/), where 19 of the 28 non-trivial settings were not found in the OEIS.
 
 ## The question
