@@ -63,6 +63,10 @@ def main():
     ap.add_argument("--ds-search", default="./search", help="program for DS on odd passes with --sa-only (the older DFS, search.c)")
     ap.add_argument("--sa-only", action="store_true", help="do not use search_plex (the assignment of the earlier runs)")
     ap.add_argument("--no-verify", action="store_true", help="skip running verify_py.py on certs.txt at the end")
+    ap.add_argument("--last-after-retries", action="store_true",
+                    help="queue the --last orders only after every other case has had all its passes")
+    ap.add_argument("--drop-after-last-pass", action="store_true",
+                    help="give up on a case after the last pass instead of repeating the last pass")
     args = ap.parse_args()
     deadline = time.time() + args.hours * 3600
     last = [int(x) for x in args.last.split(",") if x]
@@ -132,7 +136,8 @@ def main():
                 certs.write(out if out.endswith("\n") else out + "\n"); certs.flush(); os.fsync(certs.fileno())
                 solved.add((n, i, prop))
             else:
-                pending[pidx + 1 if pidx + 1 < len(passes) else pidx].append((n, i, prop))
+                if pidx + 1 < len(passes): pending[pidx + 1].append((n, i, prop))
+                elif not args.drop_after_last_pass: pending[pidx].append((n, i, prop))
             attempts.write(f"{n}\t{i}\t{prop}\t{pidx}\t{time.time()-t0:.1f}\t{'FOUND' if ok else 'NONE'}\n"); attempts.flush()
             done_any = True
         return done_any
@@ -156,7 +161,8 @@ def main():
             pump_exports()
             reap()
             # feed jobs of orders whose tables are ready (in order; a later order waits for earlier exports)
-            while next_order < len(orders) and os.path.exists(f"tables/{orders[next_order]}/DONE") and len(pending[0]) < 4 * args.workers:
+            while next_order < len(orders) and os.path.exists(f"tables/{orders[next_order]}/DONE") and len(pending[0]) < 4 * args.workers \
+                    and not (args.last_after_retries and orders[next_order] in last and (any(pending) or running)):
                 n = orders[next_order]
                 for i in range(1, nr[n] + 1):
                     for prop in PROPS:

@@ -170,6 +170,16 @@ Both programs also have a `DSQ` mode, which looks for a sequencing (every elemen
 
 The 30-minute run (`run_pc.sh 0.5 28 "--retry-first --passes 120,600,3600"`) retried 553 of the 6,234 open cases for up to 120 s each and solved 126: DS 65 of 189, DR 20 of 126, DH 23 of 106, DSH 18 of 132. By order: 6 of 7 for 50–99, 46 of 81 for 100–149, 52 of 154 for 150–199, 22 of 291 for 200–249, 0 of 20 for 250–255. Both verifiers accept all 126 (`certificates/certificates_65_255_run3.txt.gz`, SHA-256 of the unzipped file `db83582da0c529e1a0250c9be5fe3c30b6cf7714018506dff489ab6b365ff045`). Orders 113 and 139 (cyclic) became complete, so after three runs there are 4,178 sequences and 40 complete orders with 72 groups (`CheckCoverage` reports 0 missing for each); the 26 non-abelian groups listed above are unchanged.
 
+### Fourth run: overnight, orders up to 200 (2026-12-13/14, stopped early)
+
+Started before `search_plex` existed, with the annealing setup of the third run (`search_sa` for everything, `search.c` for `DS` on the second pass; `--sa-only` gives the same assignment in the current `driver.py`). Command: `run_pc.sh 12 28 "--hi 200 --retry-first --passes 120,300 --last-after-retries --drop-after-last-pass"`. The two options added for it hold back the `--last` orders (192, then 128) until every other case has had all its passes, and give up on a case after its last pass. It ran from 18:25 to 05:26 local time (11 hours) and was stopped by hand, once `search_plex` had covered everything; order 128 was never started.
+
+Every open case of order ≤ 200 other than 128 and 192 got a 120 s try and, if needed, a 300 s try; then order 192 got its first tries. 9,000 tries solved 2,358 cases (median 43 s, 90th percentile 116 s). By property, first pass / second pass: DS 792 of 2,252 / 1 of 444 (the DFS on the second pass solved almost nothing), DR 338 of 1,718 / 149 of 370, DH 381 of 1,731 / 153 of 352, DSH 353 of 1,739 / 191 of 394. Order 192: 720 of 4,817 tries.
+
+Both verifiers accept all 2,358 (`certificates/certificates_65_255_run4.txt.gz`, SHA-256 of the unzipped file `72a865f4146225aadbf62e6d022e0445f088e723b3edd4b3c76404e7cefba632`), and all 6,536 annealing-run sequences together (SHA-256 of the sorted union `c809b58fa14f387eb19f944e9e5bac010d999ea5292bce1bbc955e5c4f8f87ef`): `verify_py.py` 6,536 ok on 2,199 checked tables, `verify.g` 6,536 ok. With them, 90 orders (613 groups) of 65 to 200 have all four properties from the annealing runs alone, a second set of sequences found independently of `search_plex` for those groups (`certificates/coverage_65_255_sa_runs.tsv`).
+
+After both tries, 1,031 cases of order ≤ 200 (other than 128 and 192) were still open, in 44 orders, mostly 144, 160, 162, 168, 176, 180 and 200. All 1,031 are in non-abelian groups: every abelian case was solved. 432 are `DS`, 213 `DR`, 191 `DH`, 195 `DSH`, and 300 of them are in groups that fail the Hall–Paige condition. `search_plex` solved every one of these cases in its run, so they were limits of the annealing search, not of the groups.
+
 ### The search: `search_sa.c`
 
 Simulated annealing on arrangements of the multiset (every element of A twice). A move swaps two positions; the cost counts derived values (quotients or products) that fall outside A or occur more than twice, and cost 0 is a valid sequence. Moves are biased towards positions next to a bad derived value (min-conflicts), and each restart runs 30·L² moves with the temperature falling from 0.6 to 0.05. On the cases where `search.c` had stalled it did better in a test with a 30 s limit: D₉₈ (`DS`, `DR`, `DH`, `DSH`), SmallGroup(90, 3) (`DS`, `DR`, `DH`, `DSH`) and SmallGroup(100, 1) (`DS`, `DH`, `DSH`) were all solved, and SmallGroup(100, 1) `DR` was not.
@@ -206,6 +216,8 @@ coverage n..n: ..., 0 missing        (all 38 complete orders)
 | `certificates/certificates_65_255_run1.txt.gz` | The 3,996 sequences of the first order-65-to-255 run, same line format. SHA-256 of the unzipped file `c2a0329666a9bd8c4684e857d55fbb0b9f5fe9fa4f87090ad259f2dc6e9f1372` |
 | `certificates/certificates_65_255_run2.txt.gz`, `certificates/attempts_run2.tsv` | The 56 sequences and the attempts log of the 30-minute retry run |
 | `certificates/certificates_65_255_run3.txt.gz`, `certificates/attempts_run3.tsv` | The 126 sequences and the attempts log of the third run |
+| `certificates/certificates_65_255_run4.txt.gz`, `certificates/attempts_run4.tsv` | The 2,358 sequences and the attempts log of the overnight run |
+| `certificates/coverage_65_255_sa_runs.tsv` | Per order, what the four annealing runs found together |
 | `certificates/coverage_65_255.tsv` | All runs together, per order: number of groups, sequences found for each property, and whether the order is complete |
 | `certificates/attempts_run1.tsv` | Every try of the first run: order, id, property, pass, seconds, result |
 | `search_plex.c` | 2-plex local search plus Euler circuit, used for the complete run of 2026-12-14; `driver.py` now uses it on even passes and `search_sa` on odd passes (`--sa-only` restores the earlier assignment) |
