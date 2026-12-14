@@ -2,6 +2,8 @@
 
 > **AI-generated and AI-verified.** Code, numbers and write-up were produced by an AI system (Claude, by Anthropic) and checked by separately written AI code. No human has reviewed them.
 
+> **Audit (2026-12-14): passed.** A separate AI session read the definition in arXiv:1307.6490 v1 (§5.2 and Appendix B), checked the bijection, and recomputed all 200 terms of the b-file with its own code (brute force agrees for n ≤ 9). No issue found. Details: [audit report](../../audits/2026-12-14-adversarial/README.md). The audit is AI work and has not been reviewed by a person.
+
 ## Question
 
 The [OEIS scouting run](../oeis-scouting-2026-12/) found that all 13 listed terms of [A232219](https://oeis.org/A232219) ("Arises from color-symmetrized counting of tensor invariants", keyword "more") equal

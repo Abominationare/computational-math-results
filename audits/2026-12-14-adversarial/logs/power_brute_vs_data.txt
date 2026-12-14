@@ -1,0 +1,1 @@
+audit brute force vs data: 2070 values, ranges {'S': 9, 'A': 10, 'B': 7, 'D': 8, 'G3': 6, 'G4': 6} mismatches 0

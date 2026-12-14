@@ -2,6 +2,8 @@
 
 > **AI-generated work.** The construction, the proof below, the code and this README were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. The computer checks were run with independently written AI code, described under [What is certified and what is only checked](#what-is-certified-and-what-is-only-checked). No human mathematician has reviewed the proof. Please treat it as unreviewed.
 
+> **Audit (2026-12-14): passed.** A separate AI session that had not seen the original reasoning re-derived Steps 1–4 and re-checked the paper's Lemma 3.5 and Corollary 3.6 against the arXiv:2511.19285 v2 source; it found no gap. Its own check in a matrix representation of Dic₄ₘ (odd m ≤ 401) agrees with `construct.py`, the stored certificates for m ≤ 21 rebuild identically, and both verifiers reject all 41 corrupted certificates tried. Minor notes, not fixed here: the docstring of `construct.py` cites "Lemma 3.8 / Cor. 3.9" (should be Lemma 3.5 / Cor. 3.6), and `run_all.sh` runs `check_formula.py` to m = 3001, not 9999. Details: [audit report](../../audits/2026-12-14-adversarial/README.md). The audit is AI work and has not been reviewed by a person.
+
 | Computed | Prior work checked |
 |---|---|
 | 2026-12-14 | 2026-12-14 |
