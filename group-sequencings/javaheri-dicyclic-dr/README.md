@@ -12,7 +12,8 @@ For every odd m ≥ 3 the dicyclic group Dic₄ₘ is DR-sequenceable (doubly R-
 
 | Kind | What | |
 |---|---|---|
-| Proved | Every odd m ≥ 3 (Steps 1–4 below with the paper's Lemma 3.5 and Corollary 3.6) | Audited 2026-12-14: passed. Not Lean-checked (in progress, not in this repository) |
+| Proved | Every odd m ≥ 3 (Steps 1–4 below with the paper's Lemma 3.5 and Corollary 3.6) | Audited 2026-12-14: passed |
+| Lean proof | Every odd m (also m = 1), including the paper's Lemma 3.5 and Corollary 3.6: [lean/CmrLean/Dicyclic.lean](../../lean/CmrLean/Dicyclic.lean), see [lean/README.md, section 4](../../lean/README.md#4-dic₄ₘ-is-dr-sequenceable-for-odd-m-from-pr-23). Built by the CI with no `sorry`, no `native_decide`, standard axioms only (2026-12-14). Formalising found no error in Steps 1–4. Separate statement review: not yet done | |
 | Certified | Odd m ≤ 499 (orders 12–1996): stored DR-sequences accepted by the unchanged GAP verifier; m ≤ 175 also by the unchanged Python verifier | |
 | Checked | Odd m ≤ 9999 by `check_formula.py` (shares the construction code) | |
 | Checked | 41 of 56 groups Dic₄ₘ with 65 ≤ m ≤ 175 by the unrelated `search_plex` search (120 s each) | |

@@ -8,6 +8,7 @@ the axioms listed: only Lean's standard `propext`, `Classical.choice` and `Quot.
 import CmrLean.SignedPerm
 import CmrLean.TwistedWords
 import CmrLean.Ladder
+import CmrLean.Dicyclic
 
 /-- info: 'CmrLean.SignedPerm.step1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -36,3 +37,19 @@ import CmrLean.Ladder
 /-- info: 'CmrLean.Ladder.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms CmrLean.Ladder.count_eq
+
+/-- info: 'CmrLean.Dicyclic.doubling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CmrLean.Dicyclic.doubling
+
+/-- info: 'CmrLean.Dicyclic.drSequenceable_of_sequencing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CmrLean.Dicyclic.drSequenceable_of_sequencing
+
+/-- info: 'CmrLean.Dicyclic.isSequencingProducts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CmrLean.Dicyclic.isSequencingProducts
+
+/-- info: 'CmrLean.Dicyclic.dicyclic_drSequenceable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CmrLean.Dicyclic.dicyclic_drSequenceable
