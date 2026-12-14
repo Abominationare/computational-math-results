@@ -38,7 +38,7 @@ No group needed an exhaustive or UNSAT argument, because the search found every 
 
 Of these groups, 57 are non-abelian with a cyclic non-trivial Sylow 2-subgroup (they fail the Hall–Paige condition). The paper notes that for such groups the double properties do not follow from the single ones (§5). Nine of the 57 are in the paper's Proposition 5.1 (S₃, D₁₀, Dic₁₂, D₁₄, D₁₈, D₂₂, Dic₂₀, Dic₂₈, Dic₃₆); the other 48 have orders 18 to 62 (there are none of order 64). Their sequences are written out with GAP's element names in `certificates/certificates_non_HP_readable.txt`.
 
-The result also covers the paper's Question 3.10 (is Dic₄ₘ doubly R-sequenceable for every odd m ≥ 3?) for m = 3, 5, 7, 9, 11, 13, 15, i.e. SmallGroup(12,1), (20,1), (28,1), (36,1), (44,1), (52,1), (60,3), where the paper had m ≤ 9.
+The result also covers the paper's Question 3.10 (is Dic₄ₘ doubly R-sequenceable for every odd m ≥ 3?) for m = 3, 5, 7, 9, 11, 13, 15, i.e. SmallGroup(12,1), (20,1), (28,1), (36,1), (44,1), (52,1), (60,3), where the paper had m ≤ 9. For every odd m, see the explicit construction in [../javaheri-dicyclic-dr](../javaheri-dicyclic-dr/) (2026-12-14).
 
 ## What was already known (checked 2026-12-13, rechecked 2026-12-14)
 
