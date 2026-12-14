@@ -1,12 +1,14 @@
-# Javaheri's Conjecture 1.3 (double sequences) for all groups of order 4 to 64
+# Javaheri's Conjecture 1.3 (double sequences) for all groups of order 4 to 255
 
 > **AI-generated work.** The code, the computations and this README were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. The results were checked with independently written AI code, described under [Verification](#verification). No human mathematician has reviewed them. Please treat them as unreviewed.
 
 | Computed | Prior work checked |
 |---|---|
-| 2026-12-13 | 2026-12-13 |
+| 2026-12-13 (orders 4–64), 2026-12-14 (orders 65–255) | 2026-12-14 |
 
-**Summary:** for every one of the 583 groups G with 4 ≤ |G| ≤ 64 in the GAP SmallGroups library, we found an explicit doubly sequenceable arrangement, a double R-sequencing, a doubly harmonious sequence and a doubly #-harmonious sequence. All 2,332 sequences are stored and were accepted by two separately written verifiers. So Conjecture 1.3 holds for all groups of order 4 to 64 (**certified** in the sense of this repository: stored witnesses, checked by separate programs). The published computer check, as of 2026-12-13, covers all groups of order 4 to 12 plus six further dihedral and dicyclic groups.
+**Update 2026-12-14:** a new search (`search_plex.c`, [below](#orders-65-to-255-complete-run-with-search_plex-2026-12-14)) found all four sequences for every one of the 6,426 groups of order 65 to 255 in a 10-minute cloud run. Both verifiers accept all 25,704 sequences and the GAP coverage check reports 0 missing, so with the result for orders 4 to 64 below, Conjecture 1.3 holds for all groups of order 4 to 255 (**certified** in the same sense). The sections on the earlier, partial runs for orders 65 to 255 are kept as a record.
+
+**Summary (orders 4 to 64):** for every one of the 583 groups G with 4 ≤ |G| ≤ 64 in the GAP SmallGroups library, we found an explicit doubly sequenceable arrangement, a double R-sequencing, a doubly harmonious sequence and a doubly #-harmonious sequence. All 2,332 sequences are stored and were accepted by two separately written verifiers. So Conjecture 1.3 holds for all groups of order 4 to 64 (**certified** in the sense of this repository: stored witnesses, checked by separate programs). The published computer check, as of 2026-12-13, covers all groups of order 4 to 12 plus six further dihedral and dicyclic groups.
 
 ## The conjecture
 
@@ -38,11 +40,18 @@ Of these groups, 57 are non-abelian with a cyclic non-trivial Sylow 2-subgroup (
 
 The result also covers the paper's Question 3.10 (is Dic₄ₘ doubly R-sequenceable for every odd m ≥ 3?) for m = 3, 5, 7, 9, 11, 13, 15, i.e. SmallGroup(12,1), (20,1), (28,1), (36,1), (44,1), (52,1), (60,3), where the paper had m ≤ 9.
 
-## What was already known (checked 2026-12-13)
+## What was already known (checked 2026-12-13, rechecked 2026-12-14)
 
-- **Abelian groups:** all four properties are proved for every abelian group of order ≥ 4 ([arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2, Theorem 3.7 and the references [9], [15] there).
+- **Abelian groups:** all four properties are proved for every abelian group of order ≥ 4. Rechecked 2026-12-14 against the sources themselves:
+  - `DS`: every abelian group, every group of odd order, and every sequenceable or R-sequenceable group has a (cyclic) double sequencing (Javaheri, *Doubly sequenceable groups*, J. Combin. Des. 32 (2024) 371–387, [arXiv:2208.14334](https://arxiv.org/abs/2208.14334) v5, abstract).
+  - `DH`: every finite abelian group (De Wolf and Javaheri, [arXiv:2408.16207](https://arxiv.org/abs/2408.16207) v1, Theorem 7; also G × H with |G| odd and H abelian, Theorem 11).
+  - `DSH`: every abelian group of order ≥ 4 (same paper, Theorem 15).
+  - `DR`: every abelian group except Z₂ ([arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2, Theorem 3.7). The theorem is stated for Z_{2^k} × H with |H| odd, which looks narrower, but its last sentence and proof cover all abelian groups: an abelian group with no unique involution is R-sequenceable (Friedlander, Gordon and Miller, the paper's [1]) and repeating an R-sequencing gives a double one, and an abelian group with a unique involution has a cyclic Sylow 2-subgroup, so it is Z_{2^k} × H with H abelian of odd order.
+
+  So abelian groups could be skipped. We did not skip them: with `search_plex` they take well under a second each, and our own stored sequences give a second, independent check of the published proofs for these orders.
 - **Doubly sequenceable:** every sequenceable group is doubly sequenceable (same paper, Lemma 4.12), and all non-abelian groups of order 10 to 255 are sequenceable according to Ollis's survey (*EJC* Dynamic Survey DS10 v3, 2025-02-14, Theorem 13; taken from the survey, not rechecked here). So the `DS` column was already implied for every group here except the non-abelian groups of order 6 and 8, which the paper checks directly.
 - **The other three properties for non-abelian groups:** the paper's computer check (Prop. 5.1) covers |G| ≤ 12 and D₁₄, D₁₈, D₂₂, Dic₂₀, Dic₂₈, Dic₃₆. The paper proves the conjecture for all *sufficiently large* groups (Theorem 4.14), with no explicit bound. For non-abelian groups that satisfy the Hall–Paige condition, some cases may follow from published single-property results via Lemma 4.12; we did not sort out which, and computed every group directly instead.
+- **Recheck 2026-12-14:** 2511.19285 is still at v2 and 2208.14334 at v5. Javaheri's arXiv author listing shows two further recent preprints, *R-harmonious groups* ([arXiv:2512.08830](https://arxiv.org/abs/2512.08830) v2, 2026-11-10) and *Symmetric harmoniousness of odd-order groups* ([arXiv:2511.13430](https://arxiv.org/abs/2511.13430) v2, 2026-11-09); both are about single (not double) sequences. GitHub issue and repository search for "doubly sequenceable", "doubly harmonious" and "doubly R-sequenceable" found only the same arXiv listing issue as before; Zenodo: no records.
 - **Newer work:** arXiv (API, 2026-12-13): no newer version of 2511.19285 (v2 is the latest) or of the companion paper [arXiv:2208.14334](https://arxiv.org/abs/2208.14334) (v5, 2026-11-09), and no follow-up paper on doubly harmonious or doubly R-sequenceable groups. GitHub repository and issue search for "doubly sequenceable", "doubly harmonious", "DR-sequenceable" and the arXiv ids found only an arXiv daily-listing issue (bguanmath/ArXiv_MathNT #448). Zenodo: no records.
 
 ## How it was found
@@ -69,6 +78,62 @@ coverage 4..64: 583 groups, 0 missing
 $ python3 check_paper_examples.py
 D6 DS: passes ... D10 DSH: passes   (all 7 rows of the paper's Table 2 tried)
 ```
+
+## Orders 65 to 255: complete run with `search_plex` (2026-12-14)
+
+| Computed | Prior work checked |
+|---|---|
+| 2026-12-14 | 2026-12-14 |
+
+**Result:** all four sequences for every one of the 6,426 groups of order 65 to 255 in the SmallGroups library (25,704 sequences), including orders 128 and 192. Both verifiers accept all of them, and `CheckCoverage(…, 65, 255)` reports 0 missing. Every case was solved on its first try.
+
+### The search: `search_plex.c`
+
+Read a cyclic sequence g₁, …, g_L as a closed walk whose step gₜ₋₁ → gₜ carries the label dₜ (the quotient gₜ₋₁⁻¹gₜ for `DS` and `DR`, the product gₜ₋₁gₜ for `DH` and `DSH`). Every element of A is visited twice and every label of A is used twice. So the L steps are L cells (x, a) of the table x → x·a (or x → x⁻¹a for products), with every row x, every column a and every entry used exactly twice: a 2-plex of that Latin square. Conversely, if a 2-plex gives a connected digraph, that digraph has in-degree and out-degree 2 at every vertex, so it has an Euler circuit, and the circuit's vertex sequence is a valid sequence.
+
+`search_plex` therefore looks for a 2-plex by tabu local search (it moves a cell within its column to the row that most reduces the number of over-used rows and entries), checks connectivity when it finds one (if the digraph is not connected it perturbs and keeps searching; this never happened in the run), and builds the Euler circuit with Hierholzer's method. Dropping the order of the sequence from the search space is what makes it fast: the order is only fixed at the end, by the Euler circuit.
+
+For `DS` (linear quotients, g₁ = 1) it adds a closing step z → 1 from the last element z = g_L, with label z⁻¹, which is not counted. The label 1 is then used once by real steps (d₁ = g₁ = 1 is its other use), z must lie in the commutator subgroup G′ (see the third run above), the cell (z, z⁻¹) is fixed, and the Euler circuit is rotated so that the closing step comes last. z = 1 is tried on half of the restarts, a random element of G′ on the others.
+
+The program's output is only a candidate. Every sequence is checked by the unchanged verifiers `verify_py.py` and `verify.g`, which do not use any of this reasoning; they test the definitions directly. `driver.py` now also runs `verify_py.py` on `certs.txt` at the end of every run.
+
+### Benchmark against `search_sa`
+
+36 cases (`bench/cases.txt`) drawn with a fixed seed from orders 80 to 135: up to 6 per property that the earlier runs left unsolved, and 3 per property that took the earlier search more than 20 s. Both programs got 60 s per case, 4 cases in parallel, seed 1, on the same 4-core cloud container (Intel Xeon at 2.3 GHz, gcc 13.3 `-O3 -march=native`). Times are wall-clock per case, including start-up.
+
+| | `search_sa` (earlier runs) | `search_plex` |
+|---|---|---|
+| Solved within 60 s | 18 of 36 | 36 of 36 |
+| Median time of the solved cases | 22.9 s | 0.01 s |
+| Slowest solved case | 59.2 s | 0.22 s |
+| Total time for the 36 cases | 1,420 s | 0.9 s |
+
+Per-case results are in `bench/search_sa_60s.tsv` and `bench/search_plex_60s.tsv`; `bench/run_bench.sh` reruns the benchmark and checks every sequence found with `verify_py.py` (36 of 36 and 18 of 18 accepted). As a further check, `search_plex` redid all 2,332 cases of orders 4 to 64 in 3.3 s (30 s limit, 4 in parallel); both verifiers accepted all of them and `CheckCoverage(…, 4, 64)` reported 0 missing (these sequences are not stored, since `certificates_4_64.txt` already covers those orders).
+
+We did not try a SAT encoding, restarts tuning or symmetry breaking, since no case needed them.
+
+### The run
+
+```
+driver.py --lo 65 --hi 255 --workers 4 --exporters 2 --hours 1.5 --passes 60,120,600 --seed 1
+```
+
+on the 4-core cloud container above, with GAP 4.12.1 and SmallGrp 1.5.3 (the same versions as the earlier runs, so the element numbering is the same). From start to the last job took 10 minutes (2026-12-14, 03:51 to 04:01 UTC), most of it exporting the Cayley tables with GAP. Each case got `search_plex` with a 60 s limit and none needed a second try. The slowest case took 6.0 s and the median was under 0.1 s (`certificates/attempts_plex.tsv.gz`, times rounded to 0.1 s).
+
+### Verifying this run
+
+```
+$ gunzip -k certificates/certificates_65_255_plex.txt.gz
+$ python3 verify_py.py tables -- certificates/certificates_65_255_plex.txt
+25704 ok, 0 failed, 6426 group tables checked for group axioms
+$ gap -q    # Read("verify.g"); VerifyFile(...) on three parts of the file; CheckCoverage(..., 65, 255)
+part_00: 12006 ok, 0 failed
+part_01: 7623 ok, 0 failed
+part_02: 6075 ok, 0 failed
+coverage 65..255: 6426 groups, 0 missing
+```
+
+Both verifiers also rejected all 40 of 40 corrupted certificates (two unequal entries swapped) drawn from this file. SHA-256 of the unzipped file: `2935481aae83b0636536e61318bc1eb69dbf619951f51111999ee6465b92a54a`. `certificates/coverage_65_255.tsv` now counts all four runs together and marks every order from 65 to 255 complete.
 
 ## Orders 65 to 255: first run (partial)
 
@@ -143,10 +208,14 @@ coverage n..n: ..., 0 missing        (all 38 complete orders)
 | `certificates/certificates_65_255_run3.txt.gz`, `certificates/attempts_run3.tsv` | The 126 sequences and the attempts log of the third run |
 | `certificates/coverage_65_255.tsv` | All runs together, per order: number of groups, sequences found for each property, and whether the order is complete |
 | `certificates/attempts_run1.tsv` | Every try of the first run: order, id, property, pass, seconds, result |
+| `search_plex.c` | 2-plex local search plus Euler circuit, used for the complete run of 2026-12-14; `driver.py` now uses it on even passes and `search_sa` on odd passes (`--sa-only` restores the earlier assignment) |
+| `certificates/certificates_65_255_plex.txt.gz`, `certificates/attempts_plex.tsv.gz` | The 25,704 sequences of the complete run (sorted by order, id, property) and its attempts log |
+| `bench/` | The benchmark of `search_plex` against `search_sa`: cases, per-case results, and `run_bench.sh` to rerun it |
 
 ## Limitations
 
 - The indices refer to `AsSSortedList` of SmallGroup(n, i) in GAP 4.12.1 / SmallGrp 1.5.3. Another version could in principle order the elements differently; the readable file and `verify.g` would then show the mismatch.
 - Completeness of the list of groups relies on the SmallGroups library, which is the standard source for groups of these orders.
 - Both verifiers implement our reading of Definition 1.1. The check against the paper's own examples supports that reading, but a reader should confirm it.
-- We also tried a few groups of order 90 to 100 with the same search and 100 s per job. It stalled on D₉₈ (`DR`, `DH`, `DSH`) and on SmallGroup(90,3) (`DS`, `DH`). This says nothing about those groups; the simple search just does not scale there. Orders 65 to 255 are only partly covered; see the section above.
+- We also tried a few groups of order 90 to 100 with the same search and 100 s per job. It stalled on D₉₈ (`DR`, `DH`, `DSH`) and on SmallGroup(90,3) (`DS`, `DH`). This says nothing about those groups; the simple search just does not scale there. (`search_plex` later covered all orders 65 to 255; see above.)
+- The 2026-12-14 run was done in the cloud with GAP 4.12.1 and SmallGrp 1.5.3 from Ubuntu 24.04 packages, the same versions as the earlier PC runs. The GAP verifier rebuilds every group itself, so a numbering mismatch would show up as a failure.
