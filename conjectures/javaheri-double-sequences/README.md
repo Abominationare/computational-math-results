@@ -1,12 +1,14 @@
-# Javaheri's Conjecture 1.3 (double sequences) for all groups of order 4 to 255
+# Javaheri's Conjecture 1.3 (double sequences) for all groups of order 4 to 511 (except 512)
 
 > **AI-generated work.** The code, the computations and this README were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. The results were checked with independently written AI code, described under [Verification](#verification). No human mathematician has reviewed them. Please treat them as unreviewed.
 
 | Computed | Prior work checked |
 |---|---|
-| 2026-12-13 (orders 4–64), 2026-12-14 (orders 65–255) | 2026-12-14 |
+| 2026-12-13 (orders 4–64), 2026-12-14 (orders 65–511) | 2026-12-14 |
 
-**Update 2026-12-14:** a new search (`search_plex.c`, [below](#orders-65-to-255-complete-run-with-search_plex-2026-12-14)) found all four sequences for every one of the 6,426 groups of order 65 to 255 in a 10-minute cloud run. Both verifiers accept all 25,704 sequences and the GAP coverage check reports 0 missing, so with the result for orders 4 to 64 below, Conjecture 1.3 holds for all groups of order 4 to 255 (**certified** in the same sense). The sections on the earlier, partial runs for orders 65 to 255 are kept as a record.
+**Update 2026-12-14 (orders 256 to 511):** a PC run of the same search found all four sequences for all 85,792 groups of order 256 to 511 in the SmallGroups library (order 512 is not in the library). Both verifiers accept all 343,168 sequences. See [below](#orders-256-to-511-pc-run-2026-12-14).
+
+**Update 2026-12-14 (orders 65 to 255):** a new search (`search_plex.c`, [below](#orders-65-to-255-complete-run-with-search_plex-2026-12-14)) found all four sequences for every one of the 6,426 groups of order 65 to 255 in a 10-minute cloud run. Both verifiers accept all 25,704 sequences and the GAP coverage check reports 0 missing, so with the result for orders 4 to 64 below, Conjecture 1.3 holds for all groups of order 4 to 255 (**certified** in the same sense). The sections on the earlier, partial runs for orders 65 to 255 are kept as a record.
 
 **Summary (orders 4 to 64):** for every one of the 583 groups G with 4 ≤ |G| ≤ 64 in the GAP SmallGroups library, we found an explicit doubly sequenceable arrangement, a double R-sequencing, a doubly harmonious sequence and a doubly #-harmonious sequence. All 2,332 sequences are stored and were accepted by two separately written verifiers. So Conjecture 1.3 holds for all groups of order 4 to 64 (**certified** in the sense of this repository: stored witnesses, checked by separate programs). The published computer check, as of 2026-12-13, covers all groups of order 4 to 12 plus six further dihedral and dicyclic groups.
 
@@ -135,6 +137,60 @@ coverage 65..255: 6426 groups, 0 missing
 
 Both verifiers also rejected all 40 of 40 corrupted certificates (two unequal entries swapped) drawn from this file. SHA-256 of the unzipped file: `2935481aae83b0636536e61318bc1eb69dbf619951f51111999ee6465b92a54a`. `certificates/coverage_65_255.tsv` now counts all four runs together and marks every order from 65 to 255 complete.
 
+## Orders 256 to 511 (PC run, 2026-12-14)
+
+| Computed | Prior work checked |
+|---|---|
+| 2026-12-14 | 2026-12-14 |
+
+**Result:** all four sequences for every group of order 256 to 511 in the SmallGroups library, 85,792 groups and 343,168 sequences. That is 56,092 groups of order 256, 20,169 of order 384 and 9,531 of the other orders. Order 512 is not in the library and is left out. Every sequence was accepted by both unchanged verifiers, `verify_py.py` and `verify.g`. The GAP coverage check `CheckCoverage` reports 0 missing for 256, for 384, and for 257–383 and 385–511 (56,092 + 20,169 + 4,320 + 5,211 groups). Together with the sections above, Conjecture 1.3 holds for every group of order 4 to 511 except the groups of order 512 (**certified** in the same sense as above).
+
+### How it was run
+
+The search is the same `search_plex.c` as for orders 65 to 255, without changes. `driver.py` writes every Cayley table of an order with one GAP process and keeps them all on disk. For order 256 that would be about 15 GB, so a new driver, `driver_chunks.py`, splits each order into chunks of group ids (200 per chunk, 50 for order 384). Each chunk goes to one worker, which does four things in turn:
+
+1. It exports the chunk's tables with GAP, in the same format and element numbering as `export.g`.
+2. It runs `search_plex` on every (group, property) with a 60 s limit, up to three tries with new seeds.
+3. It runs both verifiers on the chunk's sequences. `verify.g` rebuilds each group in GAP and does not read the tables.
+4. If both verifiers accept every sequence, it stores the chunk's sequences, writes a done marker with the verifiers' output, and deletes the tables.
+
+A rerun skips chunks that are done and reuses sequences already found, so the run can be stopped and resumed at any time.
+
+It ran on a 16-core desktop PC (AMD Ryzen 9 9950X, WSL2 Ubuntu 24.04, gcc 13 `-O3 -march=native`, GAP 4.12.1, SmallGrp 1.5.3, 26 workers at low priority):
+
+| Part | Groups | Wall time | Note |
+|---|---|---|---|
+| Orders 257–511 except 384 | 9,531 | 5.9 h (06:13–12:07 CET) | Chunks of 200; a few chunks of slow groups ran alone at the end. 94 cases were still open after three 60 s tries |
+| Sample of 256 and 384 | 3,600 + 2,400 | 4 min and 53 min | Run alongside the part above, on the spare cores |
+| Order 256 | 56,092 | 43 min | |
+| Order 384 | 20,169 | 2.7 h | Chunks of 50 |
+| Retry of the 94 open cases | | 21 min | 600 s limit, new seeds; all 94 found |
+
+Of the 343,168 cases, 829 needed more than one try (590 groups, all non-abelian, spread over the four properties). 94 needed the 600 s retry. These include the dihedral groups D₄₃₄, D₄₄₂ and D₄₅₄, and several groups of order 432 to 510. The median search time was 0.24 s, the 99th percentile 21.5 s, and the slowest case took 369 s (SmallGroup(474,5), `DSH`). Every try is logged in `certificates/attempts_256_511.tsv.xz` (order, id, property, try, seconds, result; tries are numbered from 0 within each of the two runs).
+
+### Where the sequences are
+
+The three files are too large for git: 131.6 MB, 76.0 MB and 37.1 MB with `xz -9`. They are attached to the repository's release `javaheri-256-511` rather than committed. Their SHA-256 hashes (of the uncompressed files) are:
+
+| File | Sequences | SHA-256 of the uncompressed file |
+|---|---|---|
+| `certificates_256.txt.xz` | 224,368 | `b28328847e2d3337c1e147360fd51ab392b7779a1dbc155725e7d1e2dba7ce4f` |
+| `certificates_384.txt.xz` | 80,676 | `4fe80f771c6d346b53b5e39dff41c9c805e96b384de5e413d23dab9dd3a0c84b` |
+| `certificates_257_511.txt.xz` | 38,124 | `ec72558a756b2777414bd28c128208b6b2e55aa2b7feab56a99d1cb3d204634c` |
+
+The line format is the same as the other certificate files, sorted by order, id and property.
+
+### Verifying this run
+
+Each chunk was checked as it finished. All 936 done markers record `0 failed` from both verifiers, and together they accept 343,168 sequences each. To recheck from the release files:
+
+```
+$ unxz -k certificates_384.txt.xz
+$ gap -q    # Read("verify.g"); VerifyFile("certificates_384.txt"); CheckCoverage("certificates_384.txt", 384, 384);
+```
+
+`verify.g` needs no tables, so it is the simpler full recheck. For `verify_py.py`, export the tables of a range of ids with the GAP code in `driver_chunks.py` (`EXPORT_G`) and check that range, a few hundred groups at a time to keep memory small.
+
 ## Orders 65 to 255: first run (partial)
 
 | Computed | Prior work checked |
@@ -222,6 +278,9 @@ coverage n..n: ..., 0 missing        (all 38 complete orders)
 | `certificates/attempts_run1.tsv` | Every try of the first run: order, id, property, pass, seconds, result |
 | `search_plex.c` | 2-plex local search plus Euler circuit, used for the complete run of 2026-12-14; `driver.py` now uses it on even passes and `search_sa` on odd passes (`--sa-only` restores the earlier assignment) |
 | `certificates/certificates_65_255_plex.txt.gz`, `certificates/attempts_plex.tsv.gz` | The 25,704 sequences of the complete run (sorted by order, id, property) and its attempts log |
+| `driver_chunks.py` | Chunked, resumable driver for orders 256 to 511: export, search and both verifiers per chunk of group ids |
+| `certificates/attempts_256_511.tsv.xz` | Every try of the orders 256 to 511 run |
+| Release `javaheri-256-511` | `certificates_256.txt.xz`, `certificates_384.txt.xz`, `certificates_257_511.txt.xz` (too large for git; SHA-256 above) |
 | `bench/` | The benchmark of `search_plex` against `search_sa`: cases, per-case results, and `run_bench.sh` to rerun it |
 
 ## Limitations
