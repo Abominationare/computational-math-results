@@ -30,6 +30,9 @@ Files kept outside git:
 
 | File | Size | SHA-256 | Where | Folder |
 |---|---|---|---|---|
+| `certificates_256.txt.xz` (Javaheri double sequences, order 256) | 132 MB | `4f31da063c61eae4da1e0291b1010d8655e2d98658fd835800eef0455e0713aa` | Release [`data-javaheri-double-sequences`](https://github.com/Abominationare/computational-math-results/releases/tag/data-javaheri-double-sequences) | [group-sequencings/javaheri-double-sequences](group-sequencings/javaheri-double-sequences/) |
+| `certificates_384.txt.xz` (Javaheri double sequences, order 384) | 76 MB | `2cffa0a5e468e418919bd44693ad8db8d9e2c4f48f1a302c3bbf106392b9cdc1` | Release [`data-javaheri-double-sequences`](https://github.com/Abominationare/computational-math-results/releases/tag/data-javaheri-double-sequences) | [group-sequencings/javaheri-double-sequences](group-sequencings/javaheri-double-sequences/) |
+| `certificates_257_511.txt.xz` (Javaheri double sequences, orders 257–511 except 384) | 37 MB | `ec197354fd1ae4b1cdcef3a98a5a1c65743b6b8a68629041c65a0f76145f2c38` | Release [`data-javaheri-double-sequences`](https://github.com/Abominationare/computational-math-results/releases/tag/data-javaheri-double-sequences) | [group-sequencings/javaheri-double-sequences](group-sequencings/javaheri-double-sequences/) |
 | `c100000.bin.gz` (Erdős #848 certificate, M = 100,000) | 50 MB | `f96afd1682c68b53cb72e3006314992f28ad7985110f3df81939b0c007a70230` | Release [`data-erdos-848`](https://github.com/Abominationare/computational-math-results/releases/tag/data-erdos-848) | [number-theory/erdos-848](number-theory/erdos-848/) |
 
 ## For new large runs

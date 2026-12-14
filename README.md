@@ -13,7 +13,7 @@ One line per result folder. Status words: **certified** (stored witnesses accept
 
 | Topic | Result | Status |
 |---|---|---|
-| [Group sequencings](group-sequencings/) | [Javaheri's double sequences, all groups of order 4–255](group-sequencings/javaheri-double-sequences/) | Certified |
+| [Group sequencings](group-sequencings/) | [Javaheri's double sequences, all groups of order 4–511 except 512](group-sequencings/javaheri-double-sequences/) | Certified |
 | | [Dic₄ₘ is DR-sequenceable for odd m](group-sequencings/javaheri-dicyclic-dr/) | Proved (audited); Lean-checked (statement reviewed); certified m ≤ 499 |
 | | [Javaheri's k-frames, k ≤ 11](group-sequencings/javaheri-k-frames/) | Certified |
 | [Permutation counts](permutation-counts/) | [xᵃ = yᵇ in S_n, A_n, B_n, D_n, Z_r ≀ S_n](permutation-counts/power-equation-family/) | Proved (audited), partly Lean-checked; tables checked |

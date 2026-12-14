@@ -1,0 +1,8 @@
+# SHA-256 of the order 256-511 certificate files (AI-generated, AI-verified).
+# Compressed files are assets of release data-javaheri-double-sequences; check them with
+# scripts/fetch_release_asset.sh, then 'xz -dc FILE | sha256sum' for the uncompressed hash.
+# file  sha256(compressed)  sha256(uncompressed)  sequences
+certificates_256.txt.xz 4f31da063c61eae4da1e0291b1010d8655e2d98658fd835800eef0455e0713aa b28328847e2d3337c1e147360fd51ab392b7779a1dbc155725e7d1e2dba7ce4f 224368
+certificates_384.txt.xz 2cffa0a5e468e418919bd44693ad8db8d9e2c4f48f1a302c3bbf106392b9cdc1 4fe80f771c6d346b53b5e39dff41c9c805e96b384de5e413d23dab9dd3a0c84b 80676
+certificates_257_511.txt.xz ec197354fd1ae4b1cdcef3a98a5a1c65743b6b8a68629041c65a0f76145f2c38 ec72558a756b2777414bd28c128208b6b2e55aa2b7feab56a99d1cb3d204634c 38124
+certificates_257_300_sample.txt.xz 4881fd7d8780535c7bbd1b149b185d9127a7b507a4944fce32644b264982602d fbfa819c1534985812d658415a9b0a5409959e9bba7171fb0bbadfb74b01763f 5608 (in git)

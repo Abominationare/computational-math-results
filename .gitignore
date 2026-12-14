@@ -29,3 +29,8 @@ __pycache__/
 .vscode/
 .idea/
 *~
+
+# Javaheri double sequences 256-511: full files live in release data-javaheri-double-sequences (see DATA.md)
+group-sequencings/javaheri-double-sequences/certificates/certificates_256.txt*
+group-sequencings/javaheri-double-sequences/certificates/certificates_384.txt*
+group-sequencings/javaheri-double-sequences/certificates/certificates_257_511.txt*

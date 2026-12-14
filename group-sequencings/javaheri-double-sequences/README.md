@@ -1,4 +1,4 @@
-# Javaheri's Conjecture 1.3 (double sequences) for all groups of order 4 to 255
+# Javaheri's Conjecture 1.3 (double sequences) for all groups of order 4 to 511 (except 512)
 
 > **AI-generated work.** The code, the computations and this README were produced by an AI system (Claude, by Anthropic) at the request of the repository owner. The results were checked with independently written AI code, described under [Verification](#verification). No human mathematician has reviewed them. Please treat them as unreviewed.
 
@@ -6,13 +6,13 @@
 
 ### Statement
 
-Javaheri's Conjecture 1.3 ([arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2): every group of order at least 4 is doubly sequenceable (`DS`), doubly R-sequenceable (`DR`), doubly harmonious (`DH`) and doubly #-harmonious (`DSH`). Here: explicit sequences for every group of order 4 to 255 in the GAP SmallGroups library.
+Javaheri's Conjecture 1.3 ([arXiv:2511.19285](https://arxiv.org/abs/2511.19285) v2): every group of order at least 4 is doubly sequenceable (`DS`), doubly R-sequenceable (`DR`), doubly harmonious (`DH`) and doubly #-harmonious (`DSH`). Here: explicit sequences for every group of order 4 to 511 in the GAP SmallGroups library (order 512 is not in the library).
 
 ### Status
 
 | Kind | What |
 |---|---|
-| Certified | All four properties for all 583 groups of order 4–64 (2,332 sequences) and all 6,426 groups of order 65–255 (25,704 sequences): stored sequences accepted by both verifiers, GAP coverage check 0 missing |
+| Certified | All four properties for all 583 groups of order 4–64 (2,332 sequences) and all 6,426 groups of order 65–255 (25,704 sequences) and all 85,792 groups of order 256–511 except 512 (343,168 sequences, full files in release `data-javaheri-double-sequences`): stored sequences accepted by both verifiers, GAP coverage check 0 missing |
 | Proved | Nothing new; this folder is a finite computation |
 | Lean-checked | No |
 | Audit | Not part of the 2026-12-14 proof audit (no proof here). That audit did exercise both verifiers: they rejected all 41 corrupted Dic₄ₘ certificates |
@@ -32,6 +32,7 @@ cd group-sequencings/javaheri-double-sequences
 ./run_all.sh                               # orders 4-64: export, search, both verifiers (about 25 min on 4 cores)
 python3 driver.py --lo 65 --hi 255 --workers 4 --exporters 2 --hours 1.5 --passes 60,120,600 --seed 1   # orders 65-255
 python3 verify_py.py tables -- certs.txt   # then verify.g and CheckCoverage as shown below
+python3 driver_chunks.py --orders 257-511 --exclude 384,512 --workers 26   # orders 256-511 (then --orders 256, --orders 384 --chunk 50)
 ```
 
 Results for further orders (for example 257–511) go in this folder: certificates as `certificates/certificates_<lo>_<hi>_<run>.txt.gz`, attempts logs as `certificates/attempts_<run>.tsv[.gz]`, a new section in this README, and a row in [RESULTS_LOG.md](../../RESULTS_LOG.md). Large dumps go to a GitHub release with only a sample and SHA-256 manifest in git (see [DATA.md](../../DATA.md)).
@@ -48,9 +49,11 @@ Results for further orders (for example 257–511) go in this folder: certificat
 
 | Computed | Prior work checked |
 |---|---|
-| 2026-12-13 (orders 4–64), 2026-12-14 (orders 65–255) | 2026-12-14 |
+| 2026-12-13 (orders 4–64), 2026-12-14 (orders 65–511) | 2026-12-14 |
 
-**Update 2026-12-14:** a new search (`search_plex.c`, [below](#orders-65-to-255-complete-run-with-search_plex-2026-12-14)) found all four sequences for every one of the 6,426 groups of order 65 to 255 in a 10-minute cloud run. Both verifiers accept all 25,704 sequences and the GAP coverage check reports 0 missing, so with the result for orders 4 to 64 below, Conjecture 1.3 holds for all groups of order 4 to 255 (**certified** in the same sense). The sections on the earlier, partial runs for orders 65 to 255 are kept as a record.
+**Update 2026-12-14 (orders 256 to 511):** a PC run of the same search found all four sequences for all 85,792 groups of order 256 to 511 in the SmallGroups library (order 512 is not in the library). Both verifiers accept all 343,168 sequences. See [below](#orders-256-to-511-pc-run-2026-12-14).
+
+**Update 2026-12-14 (orders 65 to 255):** a new search (`search_plex.c`, [below](#orders-65-to-255-complete-run-with-search_plex-2026-12-14)) found all four sequences for every one of the 6,426 groups of order 65 to 255 in a 10-minute cloud run. Both verifiers accept all 25,704 sequences and the GAP coverage check reports 0 missing, so with the result for orders 4 to 64 below, Conjecture 1.3 holds for all groups of order 4 to 255 (**certified** in the same sense). The sections on the earlier, partial runs for orders 65 to 255 are kept as a record.
 
 **Summary (orders 4 to 64):** for every one of the 583 groups G with 4 ≤ |G| ≤ 64 in the GAP SmallGroups library, we found an explicit doubly sequenceable arrangement, a double R-sequencing, a doubly harmonious sequence and a doubly #-harmonious sequence. All 2,332 sequences are stored and were accepted by two separately written verifiers. So Conjecture 1.3 holds for all groups of order 4 to 64 (**certified** in the sense of this repository: stored witnesses, checked by separate programs). The published computer check, as of 2026-12-13, covers all groups of order 4 to 12 plus six further dihedral and dicyclic groups.
 
@@ -179,6 +182,70 @@ coverage 65..255: 6426 groups, 0 missing
 
 Both verifiers also rejected all 40 of 40 corrupted certificates (two unequal entries swapped) drawn from this file. SHA-256 of the unzipped file: `2935481aae83b0636536e61318bc1eb69dbf619951f51111999ee6465b92a54a`. `certificates/coverage_65_255.tsv` now counts all four runs together and marks every order from 65 to 255 complete.
 
+## Orders 256 to 511 (PC run, 2026-12-14)
+
+| Computed | Prior work checked |
+|---|---|
+| 2026-12-14 | 2026-12-14 |
+
+**Result:** all four sequences for every group of order 256 to 511 in the SmallGroups library, 85,792 groups and 343,168 sequences. That is 56,092 groups of order 256, 20,169 of order 384 and 9,531 of the other orders. Order 512 is not in the library and is left out. Every sequence was accepted by both unchanged verifiers, `verify_py.py` and `verify.g`. The GAP coverage check `CheckCoverage` reports 0 missing for 256, for 384, and for 257–383 and 385–511 (56,092 + 20,169 + 4,320 + 5,211 groups). Together with the sections above, Conjecture 1.3 holds for every group of order 4 to 511 except the groups of order 512 (**certified** in the same sense as above).
+
+### How it was run
+
+The search is the same `search_plex.c` as for orders 65 to 255, without changes. `driver.py` writes every Cayley table of an order with one GAP process and keeps them all on disk. For order 256 that would be about 15 GB, so a new driver, `driver_chunks.py`, splits each order into chunks of group ids (200 per chunk, 50 for order 384). Each chunk goes to one worker, which does four things in turn:
+
+1. It exports the chunk's tables with GAP, in the same format and element numbering as `export.g`.
+2. It runs `search_plex` on every (group, property) with a 60 s limit, up to three tries with new seeds.
+3. It runs both verifiers on the chunk's sequences. `verify.g` rebuilds each group in GAP and does not read the tables.
+4. If both verifiers accept every sequence, it stores the chunk's sequences, writes a done marker with the verifiers' output, and deletes the tables.
+
+A rerun skips chunks that are done and reuses sequences already found, so the run can be stopped and resumed at any time.
+
+It ran on a 16-core desktop PC (AMD Ryzen 9 9950X, WSL2 Ubuntu 24.04, gcc 13 `-O3 -march=native`, GAP 4.12.1, SmallGrp 1.5.3, 26 workers at low priority):
+
+| Part | Groups | Wall time | Note |
+|---|---|---|---|
+| Orders 257–511 except 384 | 9,531 | 5.9 h (06:13–12:07 CET) | Chunks of 200; a few chunks of slow groups ran alone at the end. 94 cases were still open after three 60 s tries |
+| Sample of 256 and 384 | 3,600 + 2,400 | 4 min and 53 min | Run alongside the part above, on the spare cores |
+| Order 256 | 56,092 | 43 min | |
+| Order 384 | 20,169 | 2.7 h | Chunks of 50 |
+| Retry of the 94 open cases | | 21 min | 600 s limit, new seeds; all 94 found |
+
+Of the 343,168 cases, 829 needed more than one try (590 groups, all non-abelian, spread over the four properties). 94 needed the 600 s retry. These include the dihedral groups D₄₃₄, D₄₄₂ and D₄₅₄, and several groups of order 432 to 510. The median search time was 0.24 s, the 99th percentile 21.5 s, and the slowest case took 369 s (SmallGroup(474,5), `DSH`). Every try is logged in `certificates/attempts_256_511.tsv.xz` (order, id, property, try, seconds, result; tries are numbered from 0 within each of the two runs).
+
+### Where the sequences are
+
+The full files are too large for git (131.6 MB, 76.0 MB and 37.1 MB with `xz -9`), so they are assets of the release [`data-javaheri-double-sequences`](https://github.com/Abominationare/computational-math-results/releases/tag/data-javaheri-double-sequences), as described in [DATA.md](../../DATA.md). In git are:
+
+- `certificates/SHA256SUMS_256_511.txt`: SHA-256 of every file, compressed and uncompressed, with the number of sequences.
+- `certificates/certificates_257_300_sample.txt.xz`: a sample, all 5,608 sequences of orders 257 to 300 (3.8 MB).
+- `certificates/coverage_256_511.tsv`: per order, the number of groups and of sequences found for each property, and whether the order is complete (all 256 orders are).
+
+| File | Sequences | SHA-256 of the uncompressed file |
+|---|---|---|
+| `certificates_256.txt.xz` | 224,368 | `b28328847e2d3337c1e147360fd51ab392b7779a1dbc155725e7d1e2dba7ce4f` |
+| `certificates_384.txt.xz` | 80,676 | `4fe80f771c6d346b53b5e39dff41c9c805e96b384de5e413d23dab9dd3a0c84b` |
+| `certificates_257_511.txt.xz` | 38,124 | `ec72558a756b2777414bd28c128208b6b2e55aa2b7feab56a99d1cb3d204634c` |
+
+The line format is the same as the other certificate files, sorted by order, id and property. To fetch them (from the repository root):
+
+```sh
+scripts/fetch_release_asset.sh data-javaheri-double-sequences certificates_256.txt.xz 4f31da063c61eae4da1e0291b1010d8655e2d98658fd835800eef0455e0713aa group-sequencings/javaheri-double-sequences/certificates
+scripts/fetch_release_asset.sh data-javaheri-double-sequences certificates_384.txt.xz 2cffa0a5e468e418919bd44693ad8db8d9e2c4f48f1a302c3bbf106392b9cdc1 group-sequencings/javaheri-double-sequences/certificates
+scripts/fetch_release_asset.sh data-javaheri-double-sequences certificates_257_511.txt.xz ec197354fd1ae4b1cdcef3a98a5a1c65743b6b8a68629041c65a0f76145f2c38 group-sequencings/javaheri-double-sequences/certificates
+```
+
+### Verifying this run
+
+Each chunk was checked as it finished. All 936 done markers record `0 failed` from both verifiers, and together they accept 343,168 sequences each. To recheck from the release files:
+
+```
+$ unxz -k certificates_384.txt.xz
+$ gap -q    # Read("verify.g"); VerifyFile("certificates_384.txt"); CheckCoverage("certificates_384.txt", 384, 384);
+```
+
+`verify.g` needs no tables, so it is the simpler full recheck. For `verify_py.py`, export the tables of a range of ids with the GAP code in `driver_chunks.py` (`EXPORT_G`) and check that range, a few hundred groups at a time to keep memory small.
+
 ## Orders 65 to 255: first run (partial)
 
 | Computed | Prior work checked |
@@ -213,6 +280,16 @@ For `DS` the derived values multiply, in order, to the last element g_L (the quo
 Both programs also have a `DSQ` mode, which looks for a sequencing (every element and quotient once) a₁, …, aₙ and prints the `DS` sequence (a₁, …, aₙ, aₙa₁, …, aₙaₙ): its quotients are those of the sequencing twice plus two identities. It works, and the verifiers accept its output, but finding sequencings was no easier for either search above order 100 (2 of 10 hard cases in 60 s), so the driver does not use it.
 
 The 30-minute run (`run_pc.sh 0.5 28 "--retry-first --passes 120,600,3600"`) retried 553 of the 6,234 open cases for up to 120 s each and solved 126: DS 65 of 189, DR 20 of 126, DH 23 of 106, DSH 18 of 132. By order: 6 of 7 for 50–99, 46 of 81 for 100–149, 52 of 154 for 150–199, 22 of 291 for 200–249, 0 of 20 for 250–255. Both verifiers accept all 126 (`certificates/certificates_65_255_run3.txt.gz`, SHA-256 of the unzipped file `db83582da0c529e1a0250c9be5fe3c30b6cf7714018506dff489ab6b365ff045`). Orders 113 and 139 (cyclic) became complete, so after three runs there are 4,178 sequences and 40 complete orders with 72 groups (`CheckCoverage` reports 0 missing for each); the 26 non-abelian groups listed above are unchanged.
+
+### Fourth run: overnight, orders up to 200 (2026-12-13/14, stopped early)
+
+Started before `search_plex` existed, with the annealing setup of the third run (`search_sa` for everything, `search.c` for `DS` on the second pass; `--sa-only` gives the same assignment in the current `driver.py`). Command: `run_pc.sh 12 28 "--hi 200 --retry-first --passes 120,300 --last-after-retries --drop-after-last-pass"`. The two options added for it hold back the `--last` orders (192, then 128) until every other case has had all its passes, and give up on a case after its last pass. It ran from 18:25 to 05:26 local time (11 hours) and was stopped by hand, once `search_plex` had covered everything; order 128 was never started.
+
+Every open case of order ≤ 200 other than 128 and 192 got a 120 s try and, if needed, a 300 s try; then order 192 got its first tries. 9,000 tries solved 2,358 cases (median 43 s, 90th percentile 116 s). By property, first pass / second pass: DS 792 of 2,252 / 1 of 444 (the DFS on the second pass solved almost nothing), DR 338 of 1,718 / 149 of 370, DH 381 of 1,731 / 153 of 352, DSH 353 of 1,739 / 191 of 394. Order 192: 720 of 4,817 tries.
+
+Both verifiers accept all 2,358 (`certificates/certificates_65_255_run4.txt.gz`, SHA-256 of the unzipped file `72a865f4146225aadbf62e6d022e0445f088e723b3edd4b3c76404e7cefba632`), and all 6,536 annealing-run sequences together (SHA-256 of the sorted union `c809b58fa14f387eb19f944e9e5bac010d999ea5292bce1bbc955e5c4f8f87ef`): `verify_py.py` 6,536 ok on 2,199 checked tables, `verify.g` 6,536 ok. With them, 90 orders (613 groups) of 65 to 200 have all four properties from the annealing runs alone, a second set of sequences found independently of `search_plex` for those groups (`certificates/coverage_65_255_sa_runs.tsv`).
+
+After both tries, 1,031 cases of order ≤ 200 (other than 128 and 192) were still open, in 44 orders, mostly 144, 160, 162, 168, 176, 180 and 200. All 1,031 are in non-abelian groups: every abelian case was solved. 432 are `DS`, 213 `DR`, 191 `DH`, 195 `DSH`, and 300 of them are in groups that fail the Hall–Paige condition. `search_plex` solved every one of these cases in its run, so they were limits of the annealing search, not of the groups.
 
 ### The search: `search_sa.c`
 
@@ -250,10 +327,16 @@ coverage n..n: ..., 0 missing        (all 38 complete orders)
 | `certificates/certificates_65_255_run1.txt.gz` | The 3,996 sequences of the first order-65-to-255 run, same line format. SHA-256 of the unzipped file `c2a0329666a9bd8c4684e857d55fbb0b9f5fe9fa4f87090ad259f2dc6e9f1372` |
 | `certificates/certificates_65_255_run2.txt.gz`, `certificates/attempts_run2.tsv` | The 56 sequences and the attempts log of the 30-minute retry run |
 | `certificates/certificates_65_255_run3.txt.gz`, `certificates/attempts_run3.tsv` | The 126 sequences and the attempts log of the third run |
+| `certificates/certificates_65_255_run4.txt.gz`, `certificates/attempts_run4.tsv` | The 2,358 sequences and the attempts log of the overnight run |
+| `certificates/coverage_65_255_sa_runs.tsv` | Per order, what the four annealing runs found together |
 | `certificates/coverage_65_255.tsv` | All runs together, per order: number of groups, sequences found for each property, and whether the order is complete |
 | `certificates/attempts_run1.tsv` | Every try of the first run: order, id, property, pass, seconds, result |
 | `search_plex.c` | 2-plex local search plus Euler circuit, used for the complete run of 2026-12-14; `driver.py` now uses it on even passes and `search_sa` on odd passes (`--sa-only` restores the earlier assignment) |
 | `certificates/certificates_65_255_plex.txt.gz`, `certificates/attempts_plex.tsv.gz` | The 25,704 sequences of the complete run (sorted by order, id, property) and its attempts log |
+| `driver_chunks.py` | Chunked, resumable driver for orders 256 to 511: export, search and both verifiers per chunk of group ids |
+| `certificates/attempts_256_511.tsv.xz` | Every try of the orders 256 to 511 run |
+| Release `data-javaheri-double-sequences` | `certificates_256.txt.xz`, `certificates_384.txt.xz`, `certificates_257_511.txt.xz` (too large for git) |
+| `certificates/SHA256SUMS_256_511.txt`, `certificates/certificates_257_300_sample.txt.xz`, `certificates/coverage_256_511.tsv` | SHA-256 manifest, sample of orders 257–300, and per-order coverage of the orders 256 to 511 run |
 | `bench/` | The benchmark of `search_plex` against `search_sa`: cases, per-case results, and `run_bench.sh` to rerun it |
 
 ## Limitations
